@@ -29,7 +29,7 @@ Ayrıca `404.html`: bulunmayan adreslerde görünür, ana sayfaya döndürür.
 
 1. Üst menü
 2. Giriş: ekranı dolduran sessiz video, en çok 8 kelimelik başlık, bir satır yazı, bir ana düğme
-3. Tanıtım filmi: maket kapağı ve düğme; film tam ekran pencerede sesli açılır, ekran dikse dikey sürüm
+3. Tanıtım filmi: ekrana gelince sessiz başlar; sağ üstte ses ve duraklatma düğmesi. Altındaki düğme filmi tam ekran, sesli ve altyazı seçeneğiyle açar. Telefonda dikey sürüm; hareket azaltma açıksa kendiliğinden başlamaz
 4. Proje hakkında: solda görsel, sağda en çok iki kısa paragraf
 5. Daire tipleri ve kat planları: süzgeç ve kartlar
 6. Rakamlarla proje: 312, 6 blok, 22 dönüm, 2028

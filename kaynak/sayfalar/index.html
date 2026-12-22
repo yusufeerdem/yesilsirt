@@ -15,11 +15,16 @@
 </section>
 
 <section class="bolum kap film" id="tanitim-filmi">
-  <div class="bolum-basi"><h2>Tanıtım filmi</h2><p>Yamaç, park, ortak alanlar ve daireler 30 saniyede. Film seslidir, Türkçe altyazısı oynatıcıdan açılır.</p></div>
-  <div class="film-kapak">
+  <div class="bolum-basi"><h2>Tanıtım filmi</h2><p>Yamaç, park, ortak alanlar ve daireler 30 saniyede. Film sessiz başlar, sesini düğmeden açabilirsiniz. Türkçe altyazı tam ekranda seçilir.</p></div>
+  <div class="film-kapak" data-film>
     <img src="varlik/dis/maket.webp" srcset="varlik/dis/maket-800.webp 800w, varlik/dis/maket.webp 1600w" sizes="(min-width: 1240px) 1240px, 100vw" width="1600" height="900" alt="Beyaz zeminde Yeşilsırt'ın mimari maketi: yamaçta altı blok, ortada park" loading="lazy">
-    <button class="dugme" type="button" data-ac="film-penceresi"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Tanıtım filmini izleyin</button>
+    <video muted playsinline preload="none" aria-label="Yeşilsırt tanıtım filmi" data-yatay="varlik/video/tanitim-yatay.mp4" data-dikey="varlik/video/tanitim-dikey.mp4"></video>
+    <div class="film-dugmeler koyu" data-film-dugmeler hidden>
+      <button class="dugme" type="button" data-film-ses><span data-durum="kapali"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h4l5 4v-13l-5 4zM17 9.500l5 5M22 9.500l-5 5"/></svg>Sesi açın</span><span data-durum="acik" hidden><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h4l5 4v-13l-5 4zM16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg>Sesi kapatın</span></button>
+      <button class="film-oynat" type="button" data-film-oynat aria-label="Filmi oynatın"><span data-durum="kapali"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span data-durum="acik" hidden><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5v14M15.500 5v14"/></svg></span></button>
+    </div>
   </div>
+  <button class="dugme ikincil-dugme" type="button" data-ac="film-penceresi">Tam ekran izleyin</button>
 </section>
 
 <section class="bolum kap hakkinda">

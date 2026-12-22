@@ -429,11 +429,18 @@ button.kare { cursor: zoom-in; }
 @media (prefers-reduced-motion: reduce) { .harita .nokta, .cubuk span { transition: none; } }
 
 /* Tanıtım filmi */
-.film-kapak { position: relative; margin-top: var(--b-32); background: var(--beyaz); border: var(--ince) solid var(--cizgi); border-radius: var(--kose); overflow: hidden; }
-.film-kapak img { display: block; width: 100%; height: auto; }
-.film-kapak .dugme { margin: 0 var(--b-16) var(--b-16); }
-.film-kapak .simge { fill: currentColor; stroke: none; }
-@media (min-width: 760px) { .film-kapak .dugme { position: absolute; left: var(--b-32); bottom: var(--b-32); margin: 0; } }
+.film-kapak { position: relative; margin-block: var(--b-32) var(--b-16); aspect-ratio: 16 / 9; background: var(--beyaz); border: var(--ince) solid var(--cizgi); border-radius: var(--kose); overflow: hidden; }
+.film-kapak :is(img, video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.film-kapak video { opacity: 0; transition: opacity .4s ease; }
+.film-kapak.basladi video { opacity: 1; }
+.film-dugmeler { position: absolute; top: var(--b-12); right: var(--b-12); display: flex; gap: var(--b-8); }
+.film-dugmeler span { display: flex; align-items: center; gap: var(--b-8); }
+.film-dugmeler .dugme { padding-inline: var(--b-16); }
+.film-oynat { display: grid; place-items: center; width: var(--dokunma); height: var(--dokunma); border: 0; border-radius: var(--kose); background: var(--murekkep); color: var(--beyaz); }
+/* Telefonda dikey sürüm (js aynı koşulu kullanır) */
+@media (max-width: 759px) and (orientation: portrait) { .film-kapak { aspect-ratio: 9 / 16; } }
+@media (min-width: 760px) { .film-dugmeler { top: var(--b-24); right: var(--b-24); } }
+@media (prefers-reduced-motion: reduce) { .film-kapak video { transition: none; } }
 .film-penceresi { position: fixed; inset: 0; width: 100%; height: 100%; background: var(--murekkep); color: var(--beyaz); }
 .film-icerik { display: flex; flex-direction: column; height: 100%; padding: 0 var(--b-16) var(--b-16); }
 .film-penceresi video { flex: 1; min-height: 0; width: 100%; background: var(--murekkep); object-fit: contain; }
