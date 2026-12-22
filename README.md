@@ -2,6 +2,8 @@
 
 Hayali bir konut projesi için hazırlanmış çok sayfalı tanıtım sitesi. Portföy çalışmasıdır; proje, yer adları ve rakamlar gerçek değildir. Görseller yapay zekâ ile üretilmiştir.
 
+**Canlı site:** https://yusufeerdem.github.io/yesilsirt/
+
 ## Sayfalar
 
 | Sayfa | Durum |
@@ -30,7 +32,7 @@ Node.js 18 ya da üstü yeterlidir, paket kurulumu gerekmez.
 node derle.mjs
 ```
 
-Komut `site/` klasörünü üretir. `site/index.html` dosyasını tarayıcıda açın.
+Komut `site/` klasörünü üretir. `site/index.html` dosyasını tarayıcıda açın. Canlı site, bu klasörün kopyasını tutan `gh-pages` dalından yayımlanır.
 
 ## Klasörler
 
