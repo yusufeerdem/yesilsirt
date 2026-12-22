@@ -92,6 +92,11 @@ main { background: var(--tas); }
   .hareketli .hikaye-adimlar li { display: flex; flex-direction: column; justify-content: center; min-height: 62svh; }
 }
 
+/* Sonraki bölüm de beyazdır: arada tek bölüm boşluğu kalır, son adım gereksiz uzamaz */
+.olanaklar { padding-bottom: 0; }
+.hikaye-adimlar li:last-child { border-bottom: 0; }
+@media (max-width: 1099.98px) { .hikaye .hikaye-adimlar li:last-child { min-height: 0; padding-bottom: 0; } }
+
 /* Nedenler */
 .nedenler { margin: 0; padding: 0; list-style: none; counter-reset: neden; }
 .nedenler li { counter-increment: neden; display: grid; grid-template-columns: var(--b-64) 1fr; padding-block: var(--b-32); border-top: var(--ince) solid var(--cizgi); }
