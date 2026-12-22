@@ -8,6 +8,10 @@ import { bolumler, disFoto } from './kaynak/bolumler.mjs';
 const kok = dirname(fileURLToPath(import.meta.url));
 const oku = (...yol) => readFileSync(join(kok, 'kaynak', ...yol), 'utf8').trim();
 
+// Yayın adresi: paylaşım etiketleri ve 404 sayfası tam adres ister
+const yayin = 'https://yusufeerdem.github.io';
+const altDizin = '/yesilsirt/';
+
 const sayfalar = [
   { ad: 'Ana sayfa', dosya: 'index', koyuGiris: true, bolumlu: true, baslik: 'Yeşilsırt Konutları', aciklama: 'Ormana bakan yamaçta 6 blok, 312 konut ve 22 dönüm park. 1+1\'den 4+1\'e dört daire tipi, planlanan teslim 2028.' },
   { ad: 'Proje', dosya: 'proje', bolumlu: true, aciklama: 'Yeşilsırt Konutları\'nın yerleşimi, peyzajı ve sosyal olanakları.' },
@@ -16,6 +20,9 @@ const sayfalar = [
   { ad: 'Konum', dosya: 'konum', bolumlu: true, aciklama: 'Kuzeykent ilçesi, Yeşilsırt mahallesi: projenin yeri ve çevresi.' },
   { ad: 'İletişim', dosya: 'iletisim', bolumlu: true, aciklama: 'Yeşilsırt Konutları için bilgi talebi ve satış ofisi.' },
 ];
+
+// GitHub Pages bulunmayan her adreste bunu gösterir; adres derinde de olabilir, bağlantılar kökten yazılır
+const bulunamadi = { ad: 'Sayfa bulunamadı', dosya: '404', kokten: true, aciklama: 'Aradığınız sayfa bulunamadı.' };
 
 const baglantilar = (liste, etkin) => liste
   .map((s) => `<li><a href="${s.dosya}.html"${s === etkin ? ' aria-current="page"' : ''}>${s.ad}</a></li>`)
@@ -28,9 +35,31 @@ const bolme = (html) => html.replace(/(\d) (m²|dönüm|konut)/g, '$1\u00a0$2');
 const surumle = (html) => html.replace(/(["\s])(varlik\/(?:[\w-]+\.(?:css|js)|video\/[\w.-]+))(?=["\s])/g, (_, on, yol) =>
   `${on}${yol}?s=${createHash('md5').update(readFileSync(join(kok, 'kaynak', yol))).digest('hex').slice(0, 8)}`);
 
+const kokten = (html) => html.replace(/((?:href|src)=")(?=[\w-]+\.html|varlik\/)/g, `$1${altDizin}`);
+
+// Bağlantı mesajlaşma uygulamasında paylaşılınca görünen başlık, metin ve görsel
+const paylasim = (sayfa, baslik) => {
+  if (sayfa.kokten) return '\n<meta name="robots" content="noindex">';
+  const adres = `${yayin}${altDizin}${sayfa.dosya === 'index' ? '' : `${sayfa.dosya}.html`}`;
+  return `
+<link rel="canonical" href="${adres}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Yeşilsırt Konutları">
+<meta property="og:title" content="${baslik}">
+<meta property="og:description" content="${sayfa.aciklama}">
+<meta property="og:url" content="${adres}">
+<meta property="og:image" content="${yayin}${altDizin}varlik/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">`;
+};
+
 function derle(sayfa) {
+  const baslik = sayfa.baslik ?? `${sayfa.ad} | Yeşilsırt Konutları`;
   const degerler = {
-    baslik: sayfa.baslik ?? `${sayfa.ad} | Yeşilsırt Konutları`,
+    baslik,
+    paylasim: paylasim(sayfa, baslik),
     aciklama: sayfa.aciklama,
     icerik: oku('sayfalar', `${sayfa.dosya}.html`),
     'ust-menu-sinifi': sayfa.koyuGiris ? ' koyu' : '',
@@ -48,11 +77,12 @@ function derle(sayfa) {
     if (!(ad in degerler)) throw new Error(`${sayfa.dosya}: bilinmeyen alan {{${ad}}}`);
     return doldur(degerler[ad]);
   });
-  writeFileSync(join(kok, 'site', `${sayfa.dosya}.html`), surumle(bolme(doldur(oku('kalip.html')))) + '\n');
+  const html = surumle(bolme(doldur(oku('kalip.html'))));
+  writeFileSync(join(kok, 'site', `${sayfa.dosya}.html`), (sayfa.kokten ? kokten(html) : html) + '\n');
 }
 
 if (existsSync(join(kok, 'site'))) rmSync(join(kok, 'site'), { recursive: true });
 mkdirSync(join(kok, 'site'));
 cpSync(join(kok, 'kaynak', 'varlik'), join(kok, 'site', 'varlik'), { recursive: true });
-sayfalar.forEach(derle);
-console.log(`${sayfalar.length} sayfa derlendi.`);
+[...sayfalar, bulunamadi].forEach(derle);
+console.log(`${sayfalar.length} sayfa ve 404 derlendi.`);

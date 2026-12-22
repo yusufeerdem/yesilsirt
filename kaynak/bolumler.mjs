@@ -59,7 +59,7 @@ export const bolumler = {
     const liste = odalar(t).sort((a, b) => b.ad.startsWith('Salon') - a.ad.startsWith('Salon'));
     return `<article class="kart daire" data-oda="${t.oda}" data-kaydirici>
   <div class="kaydirma-alani"><div class="kaydirma" tabindex="0" role="group" aria-label="${t.ad} oda görselleri">${liste.map((o) => `<button class="kare" type="button" data-buyut data-ad="${o.ad}" aria-label="${o.ad}, tam ekran açın">${foto(o, '(min-width: 760px) 50vw, 100vw')}</button>`).join('')}<div class="kare plan-karesi" data-ad="Kat planı">${plan(t)}</div></div></div>
-  <div class="galeri-alt"><p><span class="sayac"><b data-sira>01</b> / ${iki(liste.length + 1)}</span><span data-gosterilen>${liste[0].ad}</span></p>${oklar()}</div>
+  <div class="galeri-alt"><p><span class="sayac"><b data-sira>01</b> / ${iki(liste.length + 1)}</span><span data-gosterilen aria-live="polite">${liste[0].ad}</span></p>${oklar()}</div>
   <div class="daire-bilgi">
     <h3>${t.ad} <span>${t.oda}</span></h3>
     <dl><div><dt>Brüt</dt><dd>${t.brut} m²</dd></div><div><dt>Net</dt><dd>${t.net} m²</dd></div><div><dt>Adet</dt><dd>${t.adet}</dd></div><div><dt>Başlangıç fiyatı</dt><dd>₺${sayi(t.fiyat)}</dd></div></dl>
@@ -155,7 +155,7 @@ ${nokta.map(([x, y], i) => `<g class="nokta"><circle cx="${x}" cy="${y}" r="21"/
 <div class="galeri-alt"><p><span class="sayac"><b data-sira>01</b> / ${iki(g.length)}</span><span data-gosterilen aria-live="polite">${g[0].ad}</span></p>${oklar()}</div>
 <div class="onizleme">${g.map((x, i) => `<button type="button" data-git="${i}" aria-current="${!i}" aria-label="${x.ad}"><img src="${x.kucuk}" width="640" height="480" alt="" loading="lazy"></button>`).join('')}</div></div>`;
   },
-  tamEkran: () => `<dialog class="tam-ekran koyu" id="tam-ekran" aria-label="Görsel, tam ekran"><div class="pencere-ust"><p data-buyuk-ad></p><button class="metin-dugme" type="button" data-kapat>Kapat ${simge('kapat')}</button></div><img alt="" width="1152" height="864"><div class="galeri-alt"><span class="sayac"><b data-buyuk-sira></b></span>${oklar()}</div></dialog>`,
+  tamEkran: () => `<dialog class="tam-ekran koyu" id="tam-ekran" aria-label="Görsel, tam ekran"><div class="pencere-ust"><p data-buyuk-ad></p><button class="metin-dugme" type="button" data-kapat>Kapat ${simge('kapat')}</button></div><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1152" height="864"><div class="galeri-alt"><span class="sayac"><b data-buyuk-sira></b></span>${oklar()}</div></dialog>`,
 
   harita: () => `<svg class="harita" viewBox="0 0 640 560" role="img" aria-label="Şematik konum haritası: kuzeyde orman, ortada Yeşilsırt Konutları, çevresinde numaralı sekiz yer">
 <rect class="zemin" width="640" height="560"/>

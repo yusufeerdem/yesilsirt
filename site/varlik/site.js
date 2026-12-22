@@ -21,6 +21,12 @@
     const acik = bul('dialog[open]');
     if (acik) acik.close();
     const pencere = document.getElementById(dugme.dataset.ac);
+    // Gönderilmiş form yeniden açılınca boş hâliyle gelir
+    const form = bul('.talep-formu', pencere);
+    if (form?.hidden) {
+      form.hidden = false;
+      form.nextElementSibling.hidden = true;
+    }
     if (dugme.dataset.tip) bul('[name=tip]', pencere).value = dugme.dataset.tip;
     pencere.showModal();
   }));
@@ -36,7 +42,7 @@
   // Talep formu
   const kurallar = {
     ad: (d) => d.trim() ? '' : 'Adınızı yazın.',
-    telefon: (d) => /^\d{10,13}$/.test(d.replace(/[\s()+-]/g, '')) ? '' : 'Telefon numaranızı alan koduyla yazın.',
+    telefon: (d) => /^\d{10,13}$/.test(d.replace(/[\s().+-]/g, '')) ? '' : 'Telefon numaranızı alan koduyla yazın.',
     eposta: (d) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.trim()) ? '' : 'E-posta adresini ad@ornek.com biçiminde yazın.',
     izin: (d, alan) => alan.checked ? '' : 'Size dönebilmemiz için bu izni verin.',
   };
@@ -90,7 +96,14 @@
       dugmeler.forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.yer === no)));
       hepsi('.nokta', harita).forEach((n) => n.classList.toggle('secili', n.dataset.yer === no));
     };
-    dugmeler.forEach((d) => d.addEventListener('click', () => sec(d.getAttribute('aria-pressed') === 'true' ? null : d.dataset.yer)));
+    dugmeler.forEach((d) => d.addEventListener('click', () => {
+      sec(d.getAttribute('aria-pressed') === 'true' ? null : d.dataset.yer);
+      // Telefonda harita listenin üstünde kalır; seçilen yer ekrana gelir
+      bul('.nokta.secili', harita)?.scrollIntoView({
+        block: matchMedia('(min-width: 1100px)').matches ? 'nearest' : 'center',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
+    }));
     hepsi('.nokta', harita).forEach((n) => n.addEventListener('click', () => sec(n.dataset.yer)));
   }
 

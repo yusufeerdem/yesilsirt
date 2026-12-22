@@ -21,6 +21,8 @@ Kurumsal güven, çağdaş mimarlık rahatlığı. Bilgi dolu ve düzenli; aynı
 | Konum | `konum.html` | Nerede, neye yakın? |
 | İletişim | `iletisim.html` | Kime, nasıl ulaşırım? |
 
+Ayrıca `404.html`: bulunmayan adreslerde görünür, ana sayfaya döndürür.
+
 ### Ana sayfanın bölüm sırası
 
 1. Üst menü
@@ -75,7 +77,7 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok.
 
 - Ölçek: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px (`--b-4` … `--b-128`)
 - Bölüm arası `--bolum`: telefonda 64, geniş ekranda 128 px
-- İçerik genişliği en çok 1240 px; kenar 20 / 32 / 40 px
+- İçerik genişliği en çok 1240 px; kenar telefonda 20, 760 px üstünde 56 px (sağdaki 48 px'lik "Bilgi alın" sekmesi içeriği örtmesin)
 - 12 sütun, ara 24 px; kırılma noktaları 760 ve 1100 px
 
 ## 6. Şekil
@@ -113,7 +115,7 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok.
 ## 9. Görseller
 
 - Fotogerçekçi mimari render: orta yükseklikte bloklar, açık taş cephe, ahşap ayrıntı, geniş balkon, orman manzarası, doğal ışık. Tabela, logo, okunur yazı yok.
-- Girişte 16:9 (telefonda 9:16), kartlarda 4:3. Küçük 640 px, büyük 1600 px (oda görselleri 1152 px, WebP).
+- Girişte 16:9 (telefonda 9:16), kartlarda 4:3. WebP; küçük 640 px, büyük 1152–1248 px, geniş akşam görünümü 1920 px.
 - İlk ekran dışında `loading="lazy"`, her görselde anlamlı alt metin.
 - Simgeler tek set: 24 px, çizgi, 1,5 px kalınlık. Emoji yok.
 
@@ -137,8 +139,11 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok.
 7. **Oda görselleri tek ana görselden türedi.** Fidan'ın salonu malzemeyi belirledi; diğer 31 görsel onu ya da ondan türeyen odaları referans aldı. Ortak malzemeler: mat meşe zemin ve kapı, yosun yeşili kapak, açık bej taş, mat siyah doğrama, ormana bakan ön cephe. Yeni oda görseli üretilirken aynı yol izlenir.
 8. **Görsel, plan ve oda listesi birlikte ilerler.** Daire tipleri sayfasında gösterilen oda kat planında safran zeminle, listede kalın yazıyla işaretlenir.
 9. **Girişte üç video kendiliğinden döner.** Akşam yamaç, park yolu ve salon. Üçü tek dosyada yumuşak geçişle birleşik, sonu başına bağlı; böylece telefonda video değiştirirken takılma olmaz. Telefon için ayrı dikey sürüm var. Video HTML içindeki `autoplay` ile, sayfa inerken başlar; altındaki sabit görsel videonun ilk karesidir. İlk denemede kamera kaydırmaya bağlıydı; gerçek telefonda donduğu için bırakıldı. Video açılamazsa (düşük güç modu, hareket azaltma) görsel kalır.
+    Üst ve alttaki koyu geçiş, videonun en açık karesinde bile menü yazısına 4,5:1, başlığa 3:1 karşıtlık verir.
     Giriş sade tutulur: bir başlık, bir satır, bir düğme. Oynatma düğmesi ve sayaç yoktur.
-10. **Hareket bilgi taşır.** Sosyal olanakların görseli metinle birlikte değişir, rakamlar sayarak gelir, ilerleme çubukları dolar. Hareket azaltma tercihi açıksa sayfa ilk sahneyle düz görünür.
+10. **Hareket bilgi taşır.** Sosyal olanakların görseli metinle birlikte değişir, rakamlar sayarak gelir, ilerleme çubukları dolar. Hareket azaltma tercihi açıksa sayfa ilk sahneyle düz görünür. Sıradaki olanakların yazısı %65 opaklıkta bekler; daha soluğu 4,5:1 karşıtlığı sağlamaz.
+11. **Seçilen şey ekrana gelir.** Telefonda "Kat planını görün" düğmesi ve konum listesindeki yerler, plan ya da harita ekran dışındaysa sayfayı oraya kaydırır.
+12. **Yatay telefonda ölçü küçülür.** Giriş ekrana sığsın diye başlık `--yazi-buyuk` olur; olanak görseli ekranın en çok yarısını kaplar, yazıyı örtmez.
 
 ## 12. Dosya düzeni
 
@@ -150,10 +155,13 @@ kaynak/
   kalip.html           her sayfanın iskeleti
   veri.mjs             bütün rakamlar ve örnek değerler
   bolumler.mjs         veriden üretilen bölümler
-  gorseller.mjs        oda görsellerinin alt metinleri
+  gorseller.mjs        görsellerin alt metinleri
   simgeler.mjs         simge seti
-  parcalar/            üst menü, alt bilgi, talep formu, logo
+  parcalar/            menüler, alt bilgi, talep formu ve paneli, logo
   sayfalar/            yalnızca sayfaya özgü içerik
-  varlik/              degiskenler.css, ortak.css, site.js
+  varlik/              degiskenler.css, ortak.css, bolumler.css
+                       site.js, kaydirici.js, ana-sayfa.js
+                       daire/, dis/, video/, yazi/
+                       simge.svg, simge-180.png, paylasim.jpg
 site/                  yayımlanan sonuç (elle değiştirilmez)
 ```
