@@ -1,9 +1,12 @@
 <section class="giris koyu">
   <picture>
     <source media="(max-width: 759px)" srcset="varlik/video/giris-dikey.webp">
-    <img class="giris-gorsel" src="varlik/video/giris.webp" width="1920" height="1080" alt="Akşam ışığında yamaca sıralanmış altı blok, arkada orman" fetchpriority="high">
+    <img class="giris-gorsel" src="varlik/video/giris.webp" width="1920" height="1080" alt="Akşam ışığında yamaca sıralanmış bloklar, önde çam ağaçları, arkada orman" fetchpriority="high">
   </picture>
-  <video class="giris-gorsel" muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1" data-yatay="varlik/video/giris.mp4" data-dikey="varlik/video/giris-dikey.mp4"></video>
+  <video class="giris-gorsel" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1" onplaying="this.classList.add('oynuyor')">
+    <source src="varlik/video/giris-dikey.mp4" type="video/mp4" media="(max-width: 759px)">
+    <source src="varlik/video/giris.mp4" type="video/mp4">
+  </video>
   <div class="kap">
     <h1>Ormana bakan yamaçta altı blok</h1>
     <p>1+1'den 4+1'e dört daire tipi. Planlanan teslim 2028.</p>

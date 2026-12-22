@@ -1,7 +1,8 @@
 /* Giriş: üç video tek dosyada art arda döner; video açılamazsa görsel kalır */
 .giris { position: relative; isolation: isolate; display: flex; align-items: flex-end; height: 100svh; min-height: 560px; background: var(--murekkep); color: var(--beyaz); overflow: hidden; }
 .giris-gorsel { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-video.giris-gorsel { opacity: 0; transition: opacity .6s ease; }
+/* Sabit görsel videonun ilk karesidir; video başlayınca geçiş fark edilmez */
+video.giris-gorsel { opacity: 0; }
 video.giris-gorsel.oynuyor { opacity: 1; }
 .giris::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--murekkep) 6%, color-mix(in srgb, var(--murekkep) 74%, transparent) 34%, transparent 64%), linear-gradient(to bottom, var(--perde), transparent 22%); }
 .giris .kap { padding-bottom: var(--b-64); }

@@ -1,4 +1,5 @@
 // Kalıp + ortak parçalar + sayfa içeriği = site/. Kullanım: node derle.mjs
+import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +24,10 @@ const baglantilar = (liste, etkin) => liste
 // Rakam ile birimi satır sonunda ayrılmasın
 const bolme = (html) => html.replace(/(\d) (m²|dönüm|konut)/g, '$1\u00a0$2');
 
+// Dosya değişince adresi de değişir; tarayıcı eski kopyayı kullanmaz
+const surumle = (html) => html.replace(/(["\s])(varlik\/(?:[\w-]+\.(?:css|js)|video\/[\w.-]+))(?=["\s])/g, (_, on, yol) =>
+  `${on}${yol}?s=${createHash('md5').update(readFileSync(join(kok, 'kaynak', yol))).digest('hex').slice(0, 8)}`);
+
 function derle(sayfa) {
   const degerler = {
     baslik: sayfa.baslik ?? `${sayfa.ad} | Yeşilsırt Konutları`,
@@ -43,7 +48,7 @@ function derle(sayfa) {
     if (!(ad in degerler)) throw new Error(`${sayfa.dosya}: bilinmeyen alan {{${ad}}}`);
     return doldur(degerler[ad]);
   });
-  writeFileSync(join(kok, 'site', `${sayfa.dosya}.html`), bolme(doldur(oku('kalip.html'))) + '\n');
+  writeFileSync(join(kok, 'site', `${sayfa.dosya}.html`), surumle(bolme(doldur(oku('kalip.html')))) + '\n');
 }
 
 if (existsSync(join(kok, 'site'))) rmSync(join(kok, 'site'), { recursive: true });
