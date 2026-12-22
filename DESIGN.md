@@ -71,7 +71,7 @@ Manrope (değişken). Telefon ile geniş ekran arasında `clamp()` ile akışkan
 | `--yazi-kucuk` | 14 px | 1,5 | 500 | 0 |
 | `--yazi-rakam` | 40 → 64 px | 1,0 | 700 | -0,03em, eşit genişlikte rakam |
 
-Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok.
+Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; tek istisna logodaki YEŞİLSIRT yazısıdır (harf aralığı 0,14em).
 
 ## 5. Boşluk ve ızgara
 
