@@ -26,6 +26,32 @@
   }
 }
 
+/* Tanıtım filmi: yalnızca düğmeye basılınca iner. Ekran dikse dikey, değilse yatay sürüm açılır.
+   Esc'i <dialog> kendisi karşılar; kapanınca film durur. Hareket azaltma açıksa oynatmayı kişi başlatır. */
+{
+  const pencere = document.getElementById('film-penceresi');
+  const film = pencere.querySelector('video');
+  const dik = matchMedia('(orientation: portrait)');
+  const sec = () => {
+    const surum = dik.matches ? 'dikey' : 'yatay';
+    if (film.dataset.surum === surum) return;
+    const an = film.currentTime, oynuyordu = !film.paused;
+    film.dataset.surum = surum;
+    film.poster = film.dataset[dik.matches ? 'kapakDikey' : 'kapakYatay'];
+    film.preload = 'auto';
+    film.src = film.dataset[surum];
+    if (an) film.addEventListener('loadedmetadata', () => { film.currentTime = an; if (oynuyordu) film.play().catch(() => {}); }, { once: true });
+  };
+  document.querySelector('[data-ac="film-penceresi"]').addEventListener('click', () => {
+    sec();
+    film.currentTime = 0;
+    film.muted = false;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) film.play().catch(() => { /* tarayıcı izin vermezse oynat düğmesi görünür */ });
+  });
+  dik.addEventListener('change', () => { if (pencere.open) sec(); });
+  pencere.addEventListener('close', () => film.pause());
+}
+
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   const bul = (secici, kok = document) => kok.querySelector(secici);
   const hepsi = (secici, kok = document) => [...kok.querySelectorAll(secici)];

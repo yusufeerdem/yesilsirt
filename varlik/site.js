@@ -10,6 +10,7 @@
     const ayarla = () => {
       const kalan = giris.getBoundingClientRect().bottom;
       ustMenu.classList.toggle('koyu', kalan > ustMenu.offsetHeight);
+      ustMenu.classList.toggle('kaydi', scrollY > 8);
       document.documentElement.classList.toggle('giriste', kalan > innerHeight * .4);
     };
     addEventListener('scroll', ayarla, { passive: true });

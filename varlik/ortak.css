@@ -67,6 +67,7 @@ button { cursor: pointer; }
 }
 .ust-menu .kap { display: flex; align-items: center; justify-content: space-between; height: var(--ust-menu); }
 .ust-menu.koyu { background: transparent; color: var(--beyaz); border-color: transparent; }
+.ust-menu.koyu.kaydi { background: var(--murekkep); }
 .ust-menu nav { display: none; }
 .menu-ac svg { width: 28px; }
 @media (min-width: 1100px) {
