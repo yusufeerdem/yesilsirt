@@ -7,7 +7,11 @@
   const ustMenu = bul('.ust-menu');
   if (ustMenu.classList.contains('koyu')) {
     const giris = bul('.giris');
-    const ayarla = () => ustMenu.classList.toggle('koyu', giris.getBoundingClientRect().bottom > ustMenu.offsetHeight);
+    const ayarla = () => {
+      const kalan = giris.getBoundingClientRect().bottom;
+      ustMenu.classList.toggle('koyu', kalan > ustMenu.offsetHeight);
+      document.documentElement.classList.toggle('giriste', kalan > innerHeight * .4);
+    };
     addEventListener('scroll', ayarla, { passive: true });
     ayarla();
   }

@@ -17,7 +17,7 @@ Hayali bir konut projesi için hazırlanmış çok sayfalı tanıtım sitesi. Po
 
 ## Öne çıkanlar
 
-- **Kaydırmayla ilerleyen giriş:** Kamera ağaçların arkasından yükselir, bloklar ortaya çıkar, ışıklar yanar.
+- **Videolu giriş:** Yamaç, park yolu ve salon sırayla, kesintisiz döner. Telefon için ayrı dikey sürüm yüklenir.
 - **Oda oda gezilen daireler:** 4 daire tipi için 32 görsel. Görsel, kat planı ve oda listesi birlikte ilerler.
 - **Tek veri kaynağı:** Fiyat, m², adet ve ilerleme bilgileri `kaynak/veri.mjs` dosyasından gelir.
 - **Kodla çizilen kat planları:** Dış ölçülerin çarpımı dairenin net m² değerine eşittir.
@@ -45,4 +45,4 @@ Komut `site/` klasörünü üretir. `site/index.html` dosyasını tarayıcıda a
 
 ## Nasıl yapıldı
 
-Kod Claude ile, daire ve dış mekân görselleri ile giriş videosu Higgsfield ile üretildi. Kurallar önce `skills/` ve `DESIGN.md` içinde yazıldı, sayfalar bu kurallara göre kuruldu. Önce Fidan'ın salonu üretildi; diğer odalar bu görseli ya da ondan türeyenleri referans aldı, böylece bütün daireler aynı yapıdan görünüyor.
+Kod Claude ile, daire ve dış mekân görselleri ile giriş videoları Higgsfield ile üretildi. Kurallar önce `skills/` ve `DESIGN.md` içinde yazıldı, sayfalar bu kurallara göre kuruldu. Önce Fidan'ın salonu üretildi; diğer odalar bu görseli ya da ondan türeyenleri referans aldı, böylece bütün daireler aynı yapıdan görünüyor.

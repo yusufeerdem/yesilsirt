@@ -24,7 +24,7 @@ Kurumsal güven, çağdaş mimarlık rahatlığı. Bilgi dolu ve düzenli; aynı
 ### Ana sayfanın bölüm sırası
 
 1. Üst menü
-2. Giriş: ekranı dolduran koyu görsel, en çok 8 kelimelik başlık, bir ana düğme, rakam kutusu
+2. Giriş: ekranı dolduran sessiz video, en çok 8 kelimelik başlık, bir satır yazı, bir ana düğme
 3. Proje bilgi şeridi: 4 kutu
 4. Proje hakkında: solda görsel, sağda en çok iki kısa paragraf
 5. Daire tipleri ve kat planları: süzgeç ve kartlar
@@ -136,7 +136,8 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok.
 6. **Dış mekân tek yapıdan türedi.** Cephe, balkon görsellerini referans aldı; yamaç, yürüyüş yolu, oyun alanı, spor salonu ve giriş de cepheyi. Kat planı, vaziyet planı ve harita çizim olarak kalır, çünkü bilgi verirler.
 7. **Oda görselleri tek ana görselden türedi.** Fidan'ın salonu malzemeyi belirledi; diğer 31 görsel onu ya da ondan türeyen odaları referans aldı. Ortak malzemeler: mat meşe zemin ve kapı, yosun yeşili kapak, açık bej taş, mat siyah doğrama, ormana bakan ön cephe. Yeni oda görseli üretilirken aynı yol izlenir.
 8. **Görsel, plan ve oda listesi birlikte ilerler.** Daire tipleri sayfasında gösterilen oda kat planında safran zeminle, listede kalın yazıyla işaretlenir.
-9. **Giriş kaydırmayla ilerler.** 6 saniyelik video 72 kareye ayrıldı; kaydırma hangi karenin çizileceğini seçer. Video oynatmak yerine kare kullanıldı, çünkü telefonlarda ileri geri sarmak takılıyor. Önce seyrek kareler yüklenir, telefonda her ikinci kare yeterlidir.
+9. **Girişte üç video kendiliğinden döner.** Akşam yamaç, park yolu ve salon. Üçü tek dosyada yumuşak geçişle birleşik, sonu başına bağlı; böylece telefonda video değiştirirken takılma olmaz. Telefon için ayrı dikey sürüm var. İlk denemede kamera kaydırmaya bağlıydı; gerçek telefonda donduğu için bırakıldı. Video açılamazsa (düşük güç modu, hareket azaltma) görsel kalır.
+    Giriş sade tutulur: bir başlık, bir satır, bir düğme. Oynatma düğmesi ve sayaç yoktur.
 10. **Hareket bilgi taşır.** Sosyal olanakların görseli metinle birlikte değişir, rakamlar sayarak gelir, ilerleme çubukları dolar. Hareket azaltma tercihi açıksa sayfa ilk sahneyle düz görünür.
 
 ## 12. Dosya düzeni

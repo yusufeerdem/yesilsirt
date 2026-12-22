@@ -145,7 +145,6 @@ ${nokta.map(([x, y], i) => `<g class="nokta"><circle cx="${x}" cy="${y}" r="21"/
   santiye: () => {
     return bloklar.map((b) => `<li class="${durumSinifi[b.durum]}"><strong>${b.ad} blok</strong><span class="cubuk"><span style="width:${b.yuzde}%"></span></span><span class="yuzde">%${b.yuzde}</span><span class="durum-yazisi">${b.durum}</span></li>`).join('');
   },
-  sahneOklari: () => `<div class="oklar"><button class="ok" type="button" data-sahne-adim="-1" aria-label="Önceki sahne">${simge('geri')}</button><button class="ok" type="button" data-sahne-adim="1" aria-label="Sonraki sahne">${simge('ileri')}</button></div>`,
   ilerleme: () => `%${toplamIlerleme}`,
 
   galeri: () => {
