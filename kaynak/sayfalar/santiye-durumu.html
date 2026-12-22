@@ -1,27 +1,27 @@
 <section class="kap santiye-basi">
   <div>
-    <h1>İnşaatın {{bolum:ilerleme}}'ü tamamlandı</h1>
+    <h1>İnşaatın <span data-canli="ilerlemeEki">{{bolum:ilerlemeEki}}</span> tamamlandı</h1>
     <p class="giris-metni">Altı bloğun ilerlemesini, gecikme nedenlerini ve tahmini bitiş tarihlerini burada yazıyoruz.</p>
-    <p class="kucuk ikincil">{{bolum:guncelleme}} {{bolum:santiyeTaslak}}</p>
+    <p class="kucuk ikincil"><span data-canli="guncelleme">{{bolum:guncelleme}}</span> {{bolum:santiyeTaslak}}</p>
   </div>
-  <dl class="durum-ozeti">{{bolum:santiyeOzeti}}</dl>
+  <dl class="durum-ozeti" data-canli="santiyeOzeti">{{bolum:santiyeOzeti}}</dl>
 </section>
 
-<section class="kap" aria-label="Blokların ilerlemesi"><ul class="kuleler">{{bolum:kuleler}}</ul></section>
+<section class="kap" aria-label="Blokların ilerlemesi"><ul class="kuleler" data-canli="kuleler">{{bolum:kuleler}}</ul></section>
 
 <section class="bolum">
   <div class="kap">
     <h2>Tahmini bitiş takvimi</h2>
     <div class="takvim-eksen" aria-hidden="true"><span><span>2027</span><span>2028</span></span></div>
-    <ul class="takvim">{{bolum:bitisTakvimi}}</ul>
-    <p class="kucuk ikincil dipnot">Altı blok aynı anda başladı. Son blok Haziran 2028'de bitiyor, 2028 teslim planı değişmiyor.</p>
+    <ul class="takvim" data-canli="bitisTakvimi">{{bolum:bitisTakvimi}}</ul>
+    <p class="kucuk ikincil dipnot" data-canli="sonBlok">{{bolum:sonBlok}}</p>
   </div>
 </section>
 
 <section class="beyaz-zemin">
   <div class="bolum kap">
     <div class="bolum-basi"><h2>Blok blok durum</h2><p>Her blokta ne yaptık, sırada ne var, neyi bekliyoruz.</p></div>
-    {{bolum:blokAyrintilari}}
+    <div data-canli="blokAyrintilari">{{bolum:blokAyrintilari}}</div>
   </div>
 </section>
 

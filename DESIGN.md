@@ -102,7 +102,7 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok.
 - **Üst menü:** 72 px, sabit. Ana sayfada girişin üstünde şeffaf; girişin sonuna gelince taş zemin ve ince alt çizgi. Diğer sayfalarda baştan taş zemin. 1100 px üstünde bağlantılar ve "Bilgi alın", altında "Menü" ve üç çizgi.
 - **Telefon menüsü:** tam ekran mürekkep zemin, büyük sayfa adları, "Kapat". Esc kapatır, odak içeride kalır, kapanınca düğmeye döner.
 - **Bilgi alın:** sağ kenarda dikey sekme, telefonda altta sabit düğme. Formu yan panelde açar.
-- **Talep formu:** hatalar alanın altında yazılır, odak ilk hataya gider. Sonuç metni yalnızca "Mesajınız alındı".
+- **Talep formu:** hatalar alanın altında yazılır, odak ilk hataya gider. Sonuç metni yalnızca "Mesajınız alındı". Gönderilirken düğme "Gönderiliyor" yazar; gönderilemezse neden düğmenin üstünde yazılır ve alanlar dolu kalır.
 - **Alt bilgi:** mürekkep zemin; logo, kısa cümle, sayfa bağlantıları, satış ofisi saatleri, zorunlu not.
 
 ## 8. Erişilebilirlik ve hareket

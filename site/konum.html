@@ -114,18 +114,19 @@
     <h2 id="talep-basligi">Bilgi alın</h2>
     <p>Sorunuzu ve ilgilendiğiniz daire tipini yazın.</p>
     <form class="talep-formu" method="dialog" novalidate>
-  <div class="alan"><label for="panel-ad">Ad soyad</label><input id="panel-ad" name="ad" autocomplete="name" required aria-describedby="panel-ad-hata"><p class="hata" id="panel-ad-hata" hidden></p></div>
+  <div class="alan"><label for="panel-ad">Ad soyad</label><input id="panel-ad" name="ad" maxlength="80" autocomplete="name" required aria-describedby="panel-ad-hata"><p class="hata" id="panel-ad-hata" hidden></p></div>
   <div class="alan"><label for="panel-telefon">Telefon</label><input id="panel-telefon" name="telefon" type="tel" autocomplete="tel" required aria-describedby="panel-telefon-hata"><p class="hata" id="panel-telefon-hata" hidden></p></div>
-  <div class="alan"><label for="panel-eposta">E-posta</label><input id="panel-eposta" name="eposta" type="email" autocomplete="email" required aria-describedby="panel-eposta-hata"><p class="hata" id="panel-eposta-hata" hidden></p></div>
+  <div class="alan"><label for="panel-eposta">E-posta</label><input id="panel-eposta" name="eposta" type="email" maxlength="120" autocomplete="email" required aria-describedby="panel-eposta-hata"><p class="hata" id="panel-eposta-hata" hidden></p></div>
   <div class="alan"><label for="panel-tip">Daire tipi</label><select id="panel-tip" name="tip"><option>Henüz karar vermedim</option><option>Fidan, 1+1</option><option>Çınar, 2+1</option><option>Meşe, 3+1</option><option>Sedir, 4+1</option></select></div>
-  <div class="alan"><label for="panel-mesaj">Mesaj (isteğe bağlı)</label><textarea id="panel-mesaj" name="mesaj" rows="4"></textarea></div>
+  <div class="alan"><label for="panel-mesaj">Mesaj (isteğe bağlı)</label><textarea id="panel-mesaj" name="mesaj" maxlength="500" rows="4"></textarea></div>
   <div class="onay">
     <label><input id="panel-izin" name="izin" type="checkbox" required aria-describedby="panel-izin-hata"> Bilgilerimin bu talebi yanıtlamak için kullanılmasına izin veriyorum.</label>
     <p class="hata" id="panel-izin-hata" hidden></p>
     <label><input id="panel-haber" name="haber" type="checkbox"> Projeyle ilgili gelişmeleri e-postayla almak istiyorum (isteğe bağlı).</label>
   </div>
+  <p class="hata" data-gonderim-hatasi role="alert" hidden></p>
   <button class="dugme" type="submit">Talebi gönderin</button>
-  <p class="kucuk ikincil">Bu bir örnek formdur. Yazdıklarınız hiçbir yere iletilmez ve saklanmaz.</p>
+  <p class="kucuk ikincil">Bu hayali bir projedir. Yazdıklarınız örnek satış paneline kaydedilir, lütfen gerçek bilgi girmeyin.</p>
 </form>
 <div class="sonuc" tabindex="-1" role="status" hidden><h3>Mesajınız alındı</h3></div>
   </div>
@@ -133,6 +134,7 @@
 
 <dialog class="tam-ekran koyu" id="tam-ekran" aria-label="Görsel, tam ekran"><div class="pencere-ust"><p data-buyuk-ad></p><button class="metin-dugme" type="button" data-kapat>Kapat <svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1152" height="864"><div class="galeri-alt"><span class="sayac"><b data-buyuk-sira></b></span><div class="oklar"><button class="ok" type="button" data-adim="-1" aria-label="Önceki görsel"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ok" type="button" data-adim="1" aria-label="Sonraki görsel"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></dialog>
 <script src="varlik/kaydirici.js?s=d6b7b10f"></script>
-<script src="varlik/site.js?s=a4964b55"></script>
+<script type="module" src="varlik/canli.mjs?s=8e8c97a5"></script>
+<script src="varlik/site.js?s=071792b1"></script>
 </body>
 </html>

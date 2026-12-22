@@ -41,7 +41,7 @@
 
   // Talep formu
   const kurallar = {
-    ad: (d) => d.trim() ? '' : 'Adınızı yazın.',
+    ad: (d) => d.trim().length > 1 ? '' : 'Adınızı yazın.',
     telefon: (d) => /^\d{10,13}$/.test(d.replace(/[\s().+-]/g, '')) ? '' : 'Telefon numaranızı alan koduyla yazın.',
     eposta: (d) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.trim()) ? '' : 'E-posta adresini ad@ornek.com biçiminde yazın.',
     izin: (d, alan) => alan.checked ? '' : 'Size dönebilmemiz için bu izni verin.',
@@ -57,10 +57,22 @@
     return !ileti;
   };
   hepsi('.talep-formu').forEach((form) => {
-    form.addEventListener('submit', (olay) => {
+    form.addEventListener('submit', async (olay) => {
       olay.preventDefault();
       const hatali = [...form.elements].filter((alan) => alan.name && !denetle(alan));
       if (hatali.length) return hatali[0].focus();
+      const dugme = bul('[type=submit]', form), hata = bul('[data-gonderim-hatasi]', form), yazi = dugme.textContent;
+      hata.hidden = true;
+      dugme.disabled = true;
+      dugme.textContent = 'Gönderiliyor';
+      const ileti = window.talepGonder ? await window.talepGonder(Object.fromEntries(new FormData(form))) : 'Talebiniz gönderilemedi. Sayfayı yenileyip yeniden deneyin.';
+      dugme.disabled = false;
+      dugme.textContent = yazi;
+      if (ileti) {
+        hata.textContent = ileti;
+        hata.hidden = false;
+        return dugme.focus();
+      }
       form.reset();
       form.hidden = true;
       const sonuc = form.nextElementSibling;

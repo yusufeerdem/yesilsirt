@@ -1,15 +1,16 @@
 <form class="talep-formu" method="dialog" novalidate>
-  <div class="alan"><label for="{{onek}}-ad">Ad soyad</label><input id="{{onek}}-ad" name="ad" autocomplete="name" required aria-describedby="{{onek}}-ad-hata"><p class="hata" id="{{onek}}-ad-hata" hidden></p></div>
+  <div class="alan"><label for="{{onek}}-ad">Ad soyad</label><input id="{{onek}}-ad" name="ad" maxlength="80" autocomplete="name" required aria-describedby="{{onek}}-ad-hata"><p class="hata" id="{{onek}}-ad-hata" hidden></p></div>
   <div class="alan"><label for="{{onek}}-telefon">Telefon</label><input id="{{onek}}-telefon" name="telefon" type="tel" autocomplete="tel" required aria-describedby="{{onek}}-telefon-hata"><p class="hata" id="{{onek}}-telefon-hata" hidden></p></div>
-  <div class="alan"><label for="{{onek}}-eposta">E-posta</label><input id="{{onek}}-eposta" name="eposta" type="email" autocomplete="email" required aria-describedby="{{onek}}-eposta-hata"><p class="hata" id="{{onek}}-eposta-hata" hidden></p></div>
+  <div class="alan"><label for="{{onek}}-eposta">E-posta</label><input id="{{onek}}-eposta" name="eposta" type="email" maxlength="120" autocomplete="email" required aria-describedby="{{onek}}-eposta-hata"><p class="hata" id="{{onek}}-eposta-hata" hidden></p></div>
   <div class="alan"><label for="{{onek}}-tip">Daire tipi</label><select id="{{onek}}-tip" name="tip"><option>Henüz karar vermedim</option><option>Fidan, 1+1</option><option>Çınar, 2+1</option><option>Meşe, 3+1</option><option>Sedir, 4+1</option></select></div>
-  <div class="alan"><label for="{{onek}}-mesaj">Mesaj (isteğe bağlı)</label><textarea id="{{onek}}-mesaj" name="mesaj" rows="4"></textarea></div>
+  <div class="alan"><label for="{{onek}}-mesaj">Mesaj (isteğe bağlı)</label><textarea id="{{onek}}-mesaj" name="mesaj" maxlength="500" rows="4"></textarea></div>
   <div class="onay">
     <label><input id="{{onek}}-izin" name="izin" type="checkbox" required aria-describedby="{{onek}}-izin-hata"> Bilgilerimin bu talebi yanıtlamak için kullanılmasına izin veriyorum.</label>
     <p class="hata" id="{{onek}}-izin-hata" hidden></p>
     <label><input id="{{onek}}-haber" name="haber" type="checkbox"> Projeyle ilgili gelişmeleri e-postayla almak istiyorum (isteğe bağlı).</label>
   </div>
+  <p class="hata" data-gonderim-hatasi role="alert" hidden></p>
   <button class="dugme" type="submit">Talebi gönderin</button>
-  <p class="kucuk ikincil">Bu bir örnek formdur. Yazdıklarınız hiçbir yere iletilmez ve saklanmaz.</p>
+  <p class="kucuk ikincil">Bu hayali bir projedir. Yazdıklarınız örnek satış paneline kaydedilir, lütfen gerçek bilgi girmeyin.</p>
 </form>
 <div class="sonuc" tabindex="-1" role="status" hidden><h3>Mesajınız alındı</h3></div>

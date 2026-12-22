@@ -46,3 +46,10 @@ Komut `site/` klasörünü üretir. `site/index.html` dosyasını tarayıcıda a
 ## Nasıl yapıldı
 
 Kod Claude ile, daire ve dış mekân görselleri ile giriş videoları Higgsfield ile üretildi. Kurallar önce `skills/` ve `DESIGN.md` içinde yazıldı, sayfalar bu kurallara göre kuruldu. Önce Fidan'ın salonu üretildi; diğer odalar bu görseli ya da ondan türeyenleri referans aldı, böylece bütün daireler aynı yapıdan görünüyor.
+
+## Canlı veri (Vaziyet satış paneli)
+Satış rakamları ve şantiye durumu [Vaziyet](https://github.com/yusufeerdem/vaziyet) panelinin veritabanından gelir.
+- `kaynak/varlik/canli.mjs` hem derlemede hem tarayıcıda aynı çizimi kullanır. Sayfa açılınca ve açık kaldıkça dakikada bir yenilenir.
+- Bağlantı yoksa `kaynak/veri.mjs` içindeki son kayıtlı değerler görünür. Panelde büyük bir değişiklik olunca bu dosya da güncellenip site yeniden derlenir.
+- "Bilgi alın" formu talebi panele gönderir; doğrulama ve sıklık sınırı veritabanındaki `talep_gonder` işlevindedir. Gönderim başarısızsa "Mesajınız alındı" yazmaz.
+- Koddaki anahtar yayımlanabilir anahtardır; ziyaretçi yalnızca toplamları ve şantiye durumunu okur, taleplerini göremez.

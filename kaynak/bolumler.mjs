@@ -2,14 +2,14 @@
 import { tipler, satis, bloklar, toplamIlerleme, onaylandi, otopark, satisOfisi, yakinYerler, planlar, kunye, vaziyetYerleri, santiye, santiyeOnaylandi, guncelleme, iletisim } from './veri.mjs';
 import { odaGorselleri, disGorseller } from './gorseller.mjs';
 import { simge } from './simgeler.mjs';
+import { cizimler } from './varlik/canli.mjs';
 
 const topla = (liste, alan) => liste.reduce((t, x) => t + x[alan], 0);
 const sayi = (x) => x.toLocaleString('tr-TR');
 const taslak = onaylandi ? '' : '<span class="taslak">Örnek değer, onay bekliyor</span>';
-const durumSinifi = { Planda: 'planda', Riskli: 'riskli', 'Gecikmiş': 'gecikmis' };
-const aylar = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-const ay = (t) => { const [yil, no] = t.split('-'); return `${aylar[no - 1]}\u00a0${yil}`; };
-const aySirasi = (t) => { const [yil, no] = t.split('-').map(Number); return (yil - 2027) * 12 + no; }; // Ocak 2027 = 1
+// Satış ve şantiye bölümleri tarayıcıda da yenilenir; çizimleri varlik/canli.mjs içindedir
+const kayitli = { satis, toplam: toplamIlerleme, guncelleme, bloklar: bloklar.map((b) => ({ ...b, ...santiye[b.ad] })) };
+const canli = Object.fromEntries(Object.entries(cizimler).map(([ad, ciz]) => [ad, () => ciz(kayitli)]));
 const kisa = (ad) => ad.toLocaleLowerCase('tr').replace(/[çğıöşü]/g, (h) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' })[h]);
 const metre = (x) => String(x).replace('.', ',');
 const oklar = (sinif = '') => `<div class="oklar${sinif}"><button class="ok" type="button" data-adim="-1" aria-label="Önceki görsel">${simge('geri')}</button><button class="ok" type="button" data-adim="1" aria-label="Sonraki görsel">${simge('ileri')}</button></div>`;
@@ -43,14 +43,13 @@ ${odalar.map(kapi).join('')}${odalar.map(([, x, y, e, b], i) => `<text x="${(x +
 }
 
 export const bolumler = {
+  ...canli,
   serit: () => [
     ['alan', 'Toplam inşaat alanı', '51.434 m²'],
     ['konut', 'Konut sayısı', `${topla(tipler, 'adet')} konut`],
     ['plan', 'Daire tipleri', `${tipler[0].oda}'den ${tipler.at(-1).oda}'e`],
     ['otopark', 'Kapalı otopark', `${otopark} araç`, taslak],
   ].map(([s, ad, deger, ek = '']) => `<div>${simge(s)}<dt>${ad}</dt><dd>${deger}</dd>${ek}</div>`).join(''),
-
-  satis: () => `${satis.satista} konut satışta, ${satis.rezerve} konut rezerve, ${satis.satildi} konut satıldı.`,
 
   suzgec: () => ['Tümü', ...tipler.map((t) => t.oda)].map((o, i) => `<button type="button" aria-pressed="${!i}" data-oda="${i ? o : ''}">${o}</button>`).join(''),
 
@@ -119,33 +118,12 @@ ${nokta.map(([x, y], i) => `<g class="nokta"><circle cx="${x}" cy="${y}" r="21"/
   vaziyetYerleri: () => vaziyetYerleri.map((y) => `<li>${y}</li>`).join(''),
 
   // Şantiye durumu sayfası
-  kuleler: () => bloklar.map((b) => `<li class="${durumSinifi[b.durum]}"><a href="#blok-${b.ad.toLowerCase()}"><span class="kule"><span style="height:${b.yuzde}%"></span><b>${b.ad}</b></span><strong>%${b.yuzde}</strong><span class="durum-yazisi">${b.durum}</span></a></li>`).join(''),
-  santiyeOzeti: () => ['Planda', 'Riskli', 'Gecikmiş'].map((d) => { const l = bloklar.filter((b) => b.durum === d).map((b) => b.ad); return `<div class="${durumSinifi[d]}"><dt class="durum-yazisi">${d}</dt><dd>${l.length} blok</dd><dd class="kucuk ikincil">${l.join(', ')}</dd></div>`; }).join(''),
-  guncelleme: () => `Son güncelleme: ${guncelleme}`,
   santiyeTaslak: () => (santiyeOnaylandi ? '' : '<span class="taslak">Örnek değer, onay bekliyor</span>'),
-  blokAyrintilari: () => bloklar.map((b) => {
-    const s = santiye[b.ad];
-    return `<article class="blok-ayrinti ${durumSinifi[b.durum]}" id="blok-${b.ad.toLowerCase()}">
-  <header><h3>${b.ad} blok</h3><span class="durum-yazisi">${b.durum}</span><strong class="yuzde">%${b.yuzde}</strong><span class="cubuk"><span style="width:${b.yuzde}%"></span></span></header>
-  <div class="blok-metin"><h4>Yapılanlar</h4><p>${s.yapilan}</p><h4>Sıradaki iş</h4><p>${s.siradaki}</p>${s.neden ? `<div class="neden"><h4>${b.durum === 'Riskli' ? 'Neden riskli' : 'Neden gecikti'}</h4><p>${s.neden}</p><h4>Ne yapıyoruz</h4><p>${s.onlem}</p></div>` : ''}</div>
-  <dl><div><dt>${s.yeni ? 'İlk plan' : 'Tahmini bitiş'}</dt><dd>${s.yeni ? `<s>${ay(s.plan)}</s>` : ay(s.plan)}</dd></div>${s.yeni ? `<div><dt>Yeni tahmini bitiş</dt><dd>${ay(s.yeni)}</dd></div>` : ''}</dl>
-</article>`;
-  }).join('\n'),
-  bitisTakvimi: () => [...bloklar].sort((a, b) => aySirasi(santiye[a.ad].yeni ?? santiye[a.ad].plan) - aySirasi(santiye[b.ad].yeni ?? santiye[b.ad].plan)).map((b) => {
-    const { plan: p, yeni } = santiye[b.ad]; const en = (n) => (n / 24 * 100).toFixed(2);
-    return `<li class="${durumSinifi[b.durum]}"><b>${b.ad} blok</b><span class="takvim-yolu" aria-hidden="true"><span class="ilk" style="width:${en(aySirasi(p))}%"></span>${yeni ? `<span class="ek" style="width:${en(aySirasi(yeni) - aySirasi(p))}%"></span>` : ''}</span><span>${ay(yeni ?? p)}${yeni ? `<small>${aySirasi(yeni) - aySirasi(p)} ay sonraya kaydı</small>` : ''}</span></li>`;
-  }).join(''),
-
   // Kaydırdıkça görseli değişen sosyal olanaklar
   hikaye: () => {
     const l = [['yamac', 'agac', 'Park ve peyzaj', '22 dönümlük alan altı bloğun ortasında ve çevresinde uzanıyor.'], ['yuruyus-yolu', 'yuruyus', 'Yürüyüş yolu', 'Çam ağaçlarının arasından geçiyor. Yol boyunca bank ve aydınlatma var.'], ['oyun-alani', 'oyun', 'Çocuk oyun alanları', 'Ahşap salıncak, kaydıraklı kule ve denge parkuru kum zeminin üstünde.'], ['spor-salonu', 'spor', 'Spor salonu', 'Koşu bantları ormana bakan geniş pencerelerin önünde.']];
     return `<div class="hikaye-gorsel">${l.map(([g], i) => disFoto(g, '(min-width: 1100px) 760px, 100vw', i ? '' : ' class="etkin"')).join('')}</div><ol class="hikaye-adimlar">${l.map(([, sm, ad, m], i) => `<li${i ? '' : ' class="etkin"'}>${simge(sm)}<h3>${ad}</h3><p>${m}</p></li>`).join('')}</ol>`;
   },
-
-  santiye: () => {
-    return bloklar.map((b) => `<li class="${durumSinifi[b.durum]}"><strong>${b.ad} blok</strong><span class="cubuk"><span style="width:${b.yuzde}%"></span></span><span class="yuzde">%${b.yuzde}</span><span class="durum-yazisi">${b.durum}</span></li>`).join('');
-  },
-  ilerleme: () => `%${toplamIlerleme}`,
 
   galeri: () => {
     const oda = (tip, no) => ({ ...odalar(tipler[tip])[no - 1], tip: tipler[tip].ad });
@@ -171,11 +149,10 @@ ${yakinYerler.map((y, i) => `<g class="nokta" data-yer="${i}"><circle cx="${y.x}
   yerGruplari: () => [['Yürüyerek', 'yürüyüş'], ['Araçla', 'araçla']].map(([baslik, tur]) => `<h2>${baslik}</h2><ol class="yerler">${yakinYerler.map((y, i) => (y.sure.includes(tur) ? `<li><button type="button" data-yer="${i}" aria-pressed="false">${simge(y.simge)}<span class="yer-adi"><b>${i + 1}.</b> ${y.ad}</span><span class="uzaklik"><b>${y.uzaklik}</b><span>${y.sure.replace(/ (yürüyüş|araçla)$/, '')}</span></span></button></li>` : '')).join('')}</ol>`).join(''),
   ofisBilgisi: () => [['Adres', iletisim.adres], ['E-posta', iletisim.eposta], ...satisOfisi.map((s) => { const [gun, ...saat] = s.split(' '); return [gun, saat.join(' ')]; })].map(([ad, x]) => `<div><dt>${ad}</dt><dd>${x}</dd></div>`).join(''),
   sorular: () => {
-    const geciken = bloklar.filter((b) => santiye[b.ad].yeni);
     return [
-      ['Daireler ne zaman teslim edilecek?', `Planlanan teslim 2028. Son bloğun tahmini bitişi ${ay('2028-06')}. <a class="baglanti" href="santiye-durumu.html">Şantiye durumunu görün</a>`],
-      ['Hangi bloklarda takvim kaydı?', `${geciken.map((b) => `${b.ad} blok ${ay(santiye[b.ad].plan)} yerine ${ay(santiye[b.ad].yeni)}`).join(', ')} tarihinde bitecek. Diğer dört blok planda.`],
-      ['Kaç daire satışta?', `${bolumler.satis()}`],
+      ['Daireler ne zaman teslim edilecek?', `<span data-canli="teslimCevabi">${canli.teslimCevabi()}</span> <a class="baglanti" href="santiye-durumu.html">Şantiye durumunu görün</a>`],
+      ['Hangi bloklarda takvim kaydı?', `<span data-canli="kaymaCevabi">${canli.kaymaCevabi()}</span>`],
+      ['Kaç daire satışta?', `<span data-canli="satis">${canli.satis()}</span>`],
       ['En küçük ve en büyük daire kaç m²?', `${tipler[0].ad} (${tipler[0].oda}) ${tipler[0].brut} m² brüt, ${tipler.at(-1).ad} (${tipler.at(-1).oda}) ${tipler.at(-1).brut} m² brüt. <a class="baglanti" href="daire-tipleri.html">Daireleri oda oda görün</a>`],
       ['Fiyatlar nereden başlıyor?', `${tipler.map((t) => `${t.ad} ₺${sayi(t.fiyat)}`).join(', ')}.`],
       ['Otopark var mı?', `Evet, ${otopark} araçlık kapalı otopark var.`],

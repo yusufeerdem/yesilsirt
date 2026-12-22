@@ -32,7 +32,7 @@ const baglantilar = (liste, etkin) => liste
 const bolme = (html) => html.replace(/(\d) (m²|dönüm|konut)/g, '$1\u00a0$2');
 
 // Dosya değişince adresi de değişir; tarayıcı eski kopyayı kullanmaz
-const surumle = (html) => html.replace(/(["\s])(varlik\/(?:[\w-]+\.(?:css|js)|video\/[\w.-]+))(?=["\s])/g, (_, on, yol) =>
+const surumle = (html) => html.replace(/(["\s])(varlik\/(?:[\w-]+\.(?:css|m?js)|video\/[\w.-]+))(?=["\s])/g, (_, on, yol) =>
   `${on}${yol}?s=${createHash('md5').update(readFileSync(join(kok, 'kaynak', yol))).digest('hex').slice(0, 8)}`);
 
 const kokten = (html) => html.replace(/((?:href|src)=")(?=[\w-]+\.html|varlik\/)/g, `$1${altDizin}`);
