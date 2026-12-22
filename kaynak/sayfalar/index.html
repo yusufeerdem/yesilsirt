@@ -52,18 +52,32 @@
   </div>
 </section>
 
-<section class="bolum beyaz-zemin">
-  <div class="kap iki-sutun">
+<section class="nedenler" data-nedenler>
+  <div class="kap nedenler-sahne">
     <h2>Neden Yeşilsırt</h2>
-    <ol class="nedenler">
-      <li><h3>Konut başına yaklaşık 70 m² yeşil alan</h3><p>22 dönüm park ve peyzaj alanını 312 konut paylaşıyor. Yürüyüş yolu ve çocuk oyun alanları projenin içinde.</p></li>
-      <li><h3>Fiyat ve alan baştan yazılı</h3><p>Her tipin brüt ve net alanını, adedini ve başlangıç fiyatını bu sayfada görürsünüz. Rakam öğrenmek için form doldurmanız gerekmez.</p></li>
-      <li><h3>Şantiyeyi olduğu gibi gösteriyoruz</h3><p>Altı bloğun ilerlemesini tek tek yazıyoruz. Geciken bloğu da saklamıyoruz.</p></li>
+    <ol>
+      <li class="etkin">
+        <figure class="kanit kanit-foto">{{bolum:yesilFoto}}<figcaption><strong>70 m²</strong><span>konut başına yaklaşık yeşil alan</span></figcaption></figure>
+        <div class="neden-metni"><h3>Konut başına yaklaşık 70 m² yeşil alan</h3><p>22 dönüm park ve peyzaj alanını 312 konut paylaşıyor. Yürüyüş yolu ve çocuk oyun alanları projenin içinde.</p></div>
+      </li>
+      <li>
+        <div class="kanit kanit-fiyat">{{bolum:fiyatlar}}<a class="baglanti" href="daire-tipleri.html">Daire tiplerini görün</a></div>
+        <div class="neden-metni"><h3>Fiyat ve alan baştan yazılı</h3><p>Her tipin brüt ve net alanını, adedini ve başlangıç fiyatını bu sayfada görürsünüz. Rakam öğrenmek için form doldurmanız gerekmez.</p></div>
+      </li>
+      <li>
+        <div class="kanit kanit-santiye">
+          <p class="kanit-toplam"><strong data-canli="ilerleme">{{bolum:ilerleme}}</strong><span>altı bloğun toplam ilerlemesi</span></p>
+          <ul class="santiye" data-canli="santiye">{{bolum:santiye}}</ul>
+          <a class="baglanti" href="santiye-durumu.html">Şantiye ayrıntılarını görün</a>
+        </div>
+        <div class="neden-metni"><h3>Şantiyeyi olduğu gibi gösteriyoruz</h3><p>Altı bloğun ilerlemesini tek tek yazıyoruz. Geciken bloğu da saklamıyoruz.</p></div>
+      </li>
     </ol>
   </div>
 </section>
 
-<section class="bolum kap iki-sutun">
+<section class="bolum beyaz-zemin">
+  <div class="kap iki-sutun">
   <div>
     <h2>Şantiye durumu</h2>
     <p class="buyuk-rakam" data-canli="ilerleme">{{bolum:ilerleme}}</p>
@@ -71,6 +85,7 @@
     <a class="baglanti" href="santiye-durumu.html">Şantiye ayrıntılarını görün</a>
   </div>
   <ul class="santiye" data-canli="santiye">{{bolum:santiye}}</ul>
+  </div>
 </section>
 
 <section class="bolum galeri koyu">

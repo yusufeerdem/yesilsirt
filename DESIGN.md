@@ -34,7 +34,7 @@ Ayrıca `404.html`: bulunmayan adreslerde görünür, ana sayfaya döndürür.
 5. Daire tipleri ve kat planları: süzgeç ve kartlar
 6. Rakamlarla proje: 312, 6 blok, 22 dönüm, 2028
 7. Sosyal olanaklar: 3 sütun, telefonda 2
-8. Neden Yeşilsırt: 3 numaralı madde
+8. Neden Yeşilsırt: 3 numaralı madde, her biri kanıtıyla (yeşil alan fotoğrafı ve 70 m², fiyat tablosu, şantiye özeti). Taş zemin; geniş ekranda sahne sabit kalır, kaydıkça kanıt değişir; telefonda kanıt üstte, metin altta. Komşu bölümler (olanaklar, şantiye) beyazdır
 9. Şantiye durumu: blok blok ilerleme
 10. Galeri
 11. Konum: kodla çizilmiş harita ve yakın yerler

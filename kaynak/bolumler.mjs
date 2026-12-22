@@ -125,6 +125,10 @@ ${nokta.map(([x, y], i) => `<g class="nokta"><circle cx="${x}" cy="${y}" r="21"/
     return `<div class="hikaye-gorsel">${l.map(([g], i) => disFoto(g, '(min-width: 1100px) 760px, 100vw', i ? '' : ' class="etkin"')).join('')}</div><ol class="hikaye-adimlar">${l.map(([, sm, ad, m], i) => `<li${i ? '' : ' class="etkin"'}>${simge(sm)}<h3>${ad}</h3><p>${m}</p></li>`).join('')}</ol>`;
   },
 
+  // Neden Yeşilsırt: maddelerin kanıtları (şantiye özeti canli.mjs'deki santiye çizimidir)
+  yesilFoto: () => disFoto('yuruyus-yolu', '(min-width: 1100px) 700px, 100vw'),
+  fiyatlar: () => `<table aria-label="Daire tipleri, alanları ve başlangıç fiyatları"><thead><tr><th scope="col">Tip</th><th scope="col">Alan</th><th scope="col">Başlangıç fiyatı</th></tr></thead><tbody>${tipler.map((t) => `<tr><th scope="row">${t.ad} <span>${t.oda}</span></th><td>${t.brut} m² brüt <span>${t.net} m² net</span></td><td>₺${sayi(t.fiyat)}</td></tr>`).join('')}</tbody></table>`,
+
   galeri: () => {
     const oda = (tip, no) => ({ ...odalar(tipler[tip])[no - 1], tip: tipler[tip].ad });
     const ic = [oda(3, 2), oda(2, 1), oda(3, 4), oda(1, 7), oda(2, 3)];
