@@ -1,19 +1,29 @@
 /* Ana sayfa: giriş videosu, sosyal olanaklar, sayaçlar.
-   Hareket azaltma tercihi açıksa hiçbiri çalışmaz; girişte görsel kalır. */
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+   Video HTML içindeki autoplay ile kendiliğinden başlar; bu kod yalnızca gerektiğinde durdurur ya da yeniden başlatır. */
+{
   const video = document.querySelector('video.giris-gorsel');
-  const dikey = matchMedia('(max-width: 759px)');
-  let gorunur = true;
-  const oynat = () => { if (gorunur && !document.hidden) video.play().catch(() => { /* düşük güç modu: ilk dokunuşta yeniden denenir */ }); };
-  const kaynakSec = () => { video.src = dikey.matches ? video.dataset.dikey : video.dataset.yatay; oynat(); };
-  video.muted = true;
-  video.addEventListener('playing', () => video.classList.add('oynuyor'));
-  dikey.addEventListener('change', kaynakSec);
-  document.addEventListener('visibilitychange', oynat);
-  addEventListener('touchend', () => { if (video.paused) oynat(); }, { passive: true });
-  // Giriş ekrandan çıkınca video durur, pil harcamaz
-  new IntersectionObserver(([g]) => { gorunur = g.isIntersecting; if (gorunur) oynat(); else video.pause(); }).observe(video);
-  kaynakSec();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.removeAttribute('autoplay');
+    video.pause();
+    video.hidden = true;
+  } else {
+    const dikey = matchMedia('(max-width: 759px)');
+    let gorunur = true;
+    const oynat = () => {
+      if (gorunur && video.paused && !document.hidden) video.play().catch(() => { /* düşük güç modu: ilk dokunuşta yeniden denenir */ });
+    };
+    // Ekran döndürülünce ya da eski tarayıcı yanlış dosyayı seçince doğru sürüme geç
+    const denetle = () => {
+      const dogru = dikey.matches ? 'giris-dikey.mp4' : 'giris.mp4';
+      if (!video.currentSrc.includes(`/${dogru}`)) { video.src = `varlik/video/${dogru}`; oynat(); }
+    };
+    dikey.addEventListener('change', denetle);
+    if (video.readyState) denetle(); else video.addEventListener('loadedmetadata', denetle, { once: true });
+    document.addEventListener('visibilitychange', oynat);
+    addEventListener('touchend', oynat, { passive: true });
+    // Giriş ekrandan çıkınca video durur, pil harcamaz
+    new IntersectionObserver(([g]) => { gorunur = g.isIntersecting; if (gorunur) oynat(); else video.pause(); }).observe(video);
+  }
 }
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -27,7 +37,13 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   const hikaye = bul('[data-hikaye]');
   const adimlar = hepsi('.hikaye-adimlar li', hikaye);
   const gorseller = hepsi('.hikaye-gorsel img', hikaye);
-  gorseller.forEach((g) => { g.loading = 'eager'; });
+  // Görseller bölüme yaklaşınca iner; ilk açılışta videonun hızını kesmez
+  const yakin = new IntersectionObserver(([g]) => {
+    if (!g.isIntersecting) return;
+    gorseller.forEach((x) => { x.loading = 'eager'; });
+    yakin.disconnect();
+  }, { rootMargin: '150% 0px' });
+  yakin.observe(hikaye);
 
   const isle = () => {
     const cizgi = innerHeight * (innerWidth < 1100 ? .72 : .55);
