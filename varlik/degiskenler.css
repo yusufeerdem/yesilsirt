@@ -65,5 +65,5 @@
   --gecis: .2s ease;
 }
 
-@media (min-width: 760px) { :root { --kenar: 32px; } }
-@media (min-width: 1100px) { :root { --kenar: 40px; } }
+/* Sağ kenardaki "Bilgi alın" sekmesi içeriği örtmesin */
+@media (min-width: 760px) { :root { --kenar: calc(var(--dokunma) + var(--b-8)); } }

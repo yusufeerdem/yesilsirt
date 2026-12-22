@@ -33,13 +33,20 @@
     let bekle;
     serit.addEventListener('scroll', () => {
       clearTimeout(bekle);
-      bekle = setTimeout(() => goster(Math.round(serit.scrollLeft / serit.clientWidth)), 120);
+      bekle = setTimeout(() => {
+        const yeni = Math.round(serit.scrollLeft / serit.clientWidth);
+        if (yeni !== sira) goster(yeni); // aynı ad ekran okuyucuda iki kez okunmasın
+      }, 120);
     }, { passive: true });
     // Ekran boyutu değişince aynı görselde kal
     new ResizeObserver(() => { serit.scrollLeft = sira * serit.clientWidth; }).observe(serit);
 
     hepsi('[data-adim]', kok).forEach((d) => d.addEventListener('click', () => git(sira + Number(d.dataset.adim))));
-    hepsi('[data-git]', kok).forEach((d) => d.addEventListener('click', () => git(Number(d.dataset.git))));
+    hepsi('[data-git]', kok).forEach((d) => d.addEventListener('click', () => {
+      git(Number(d.dataset.git));
+      // Telefonda "Kat planını görün" düğmesine basınca plan menünün altında kalmasın
+      if (d.closest('.daire')) serit.scrollIntoView({ block: 'nearest', behavior: sakin.matches ? 'auto' : 'smooth' });
+    }));
     serit.addEventListener('keydown', (olay) => {
       const adim = { ArrowLeft: -1, ArrowRight: 1 }[olay.key];
       if (adim) { olay.preventDefault(); git(sira + adim); }
