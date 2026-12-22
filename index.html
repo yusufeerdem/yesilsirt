@@ -23,7 +23,7 @@
 <link rel="preload" href="varlik/yazi/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="varlik/degiskenler.css?s=08f8692a">
 <link rel="stylesheet" href="varlik/ortak.css?s=10a12201">
-<link rel="stylesheet" href="varlik/bolumler.css?s=a1ca8196">
+<link rel="stylesheet" href="varlik/bolumler.css?s=d78898c8">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -143,18 +143,32 @@
   </div>
 </section>
 
-<section class="bolum beyaz-zemin">
-  <div class="kap iki-sutun">
+<section class="nedenler" data-nedenler>
+  <div class="kap nedenler-sahne">
     <h2>Neden Yeşilsırt</h2>
-    <ol class="nedenler">
-      <li><h3>Konut başına yaklaşık 70 m² yeşil alan</h3><p>22 dönüm park ve peyzaj alanını 312 konut paylaşıyor. Yürüyüş yolu ve çocuk oyun alanları projenin içinde.</p></li>
-      <li><h3>Fiyat ve alan baştan yazılı</h3><p>Her tipin brüt ve net alanını, adedini ve başlangıç fiyatını bu sayfada görürsünüz. Rakam öğrenmek için form doldurmanız gerekmez.</p></li>
-      <li><h3>Şantiyeyi olduğu gibi gösteriyoruz</h3><p>Altı bloğun ilerlemesini tek tek yazıyoruz. Geciken bloğu da saklamıyoruz.</p></li>
+    <ol>
+      <li class="etkin">
+        <figure class="kanit kanit-foto"><img src="varlik/dis/yuruyus-yolu.webp" srcset="varlik/dis/yuruyus-yolu-640.webp 640w, varlik/dis/yuruyus-yolu.webp 1248w" sizes="(min-width: 1100px) 700px, 100vw" width="1248" height="832" alt="Çam ağaçları arasında kıvrılan çakıl yürüyüş yolu, banklar ve sağda bir blok" loading="lazy"><figcaption><strong>70 m²</strong><span>konut başına yaklaşık yeşil alan</span></figcaption></figure>
+        <div class="neden-metni"><h3>Konut başına yaklaşık 70 m² yeşil alan</h3><p>22 dönüm park ve peyzaj alanını 312 konut paylaşıyor. Yürüyüş yolu ve çocuk oyun alanları projenin içinde.</p></div>
+      </li>
+      <li>
+        <div class="kanit kanit-fiyat"><table aria-label="Daire tipleri, alanları ve başlangıç fiyatları"><thead><tr><th scope="col">Tip</th><th scope="col">Alan</th><th scope="col">Başlangıç fiyatı</th></tr></thead><tbody><tr><th scope="row">Fidan <span>1+1</span></th><td>68 m² brüt <span>52 m² net</span></td><td>₺4.950.000</td></tr><tr><th scope="row">Çınar <span>2+1</span></th><td>104 m² brüt <span>82 m² net</span></td><td>₺7.400.000</td></tr><tr><th scope="row">Meşe <span>3+1</span></th><td>142 m² brüt <span>115 m² net</span></td><td>₺10.200.000</td></tr><tr><th scope="row">Sedir <span>4+1</span></th><td>186 m² brüt <span>152 m² net</span></td><td>₺14.800.000</td></tr></tbody></table><a class="baglanti" href="daire-tipleri.html">Daire tiplerini görün</a></div>
+        <div class="neden-metni"><h3>Fiyat ve alan baştan yazılı</h3><p>Her tipin brüt ve net alanını, adedini ve başlangıç fiyatını bu sayfada görürsünüz. Rakam öğrenmek için form doldurmanız gerekmez.</p></div>
+      </li>
+      <li>
+        <div class="kanit kanit-santiye">
+          <p class="kanit-toplam"><strong data-canli="ilerleme">%54</strong><span>altı bloğun toplam ilerlemesi</span></p>
+          <ul class="santiye" data-canli="santiye"><li class="planda"><strong>A blok</strong><span class="cubuk"><span style="width:62%"></span></span><span class="yuzde">%62</span><span class="durum-yazisi">Planda</span></li><li class="planda"><strong>B blok</strong><span class="cubuk"><span style="width:60%"></span></span><span class="yuzde">%60</span><span class="durum-yazisi">Planda</span></li><li class="riskli"><strong>C blok</strong><span class="cubuk"><span style="width:50%"></span></span><span class="yuzde">%50</span><span class="durum-yazisi">Riskli</span></li><li class="planda"><strong>D blok</strong><span class="cubuk"><span style="width:59%"></span></span><span class="yuzde">%59</span><span class="durum-yazisi">Planda</span></li><li class="gecikmis"><strong>E blok</strong><span class="cubuk"><span style="width:37%"></span></span><span class="yuzde">%37</span><span class="durum-yazisi">Gecikmiş</span></li><li class="planda"><strong>F blok</strong><span class="cubuk"><span style="width:58%"></span></span><span class="yuzde">%58</span><span class="durum-yazisi">Planda</span></li></ul>
+          <a class="baglanti" href="santiye-durumu.html">Şantiye ayrıntılarını görün</a>
+        </div>
+        <div class="neden-metni"><h3>Şantiyeyi olduğu gibi gösteriyoruz</h3><p>Altı bloğun ilerlemesini tek tek yazıyoruz. Geciken bloğu da saklamıyoruz.</p></div>
+      </li>
     </ol>
   </div>
 </section>
 
-<section class="bolum kap iki-sutun">
+<section class="bolum beyaz-zemin">
+  <div class="kap iki-sutun">
   <div>
     <h2>Şantiye durumu</h2>
     <p class="buyuk-rakam" data-canli="ilerleme">%54</p>
@@ -162,6 +176,7 @@
     <a class="baglanti" href="santiye-durumu.html">Şantiye ayrıntılarını görün</a>
   </div>
   <ul class="santiye" data-canli="santiye"><li class="planda"><strong>A blok</strong><span class="cubuk"><span style="width:62%"></span></span><span class="yuzde">%62</span><span class="durum-yazisi">Planda</span></li><li class="planda"><strong>B blok</strong><span class="cubuk"><span style="width:60%"></span></span><span class="yuzde">%60</span><span class="durum-yazisi">Planda</span></li><li class="riskli"><strong>C blok</strong><span class="cubuk"><span style="width:50%"></span></span><span class="yuzde">%50</span><span class="durum-yazisi">Riskli</span></li><li class="planda"><strong>D blok</strong><span class="cubuk"><span style="width:59%"></span></span><span class="yuzde">%59</span><span class="durum-yazisi">Planda</span></li><li class="gecikmis"><strong>E blok</strong><span class="cubuk"><span style="width:37%"></span></span><span class="yuzde">%37</span><span class="durum-yazisi">Gecikmiş</span></li><li class="planda"><strong>F blok</strong><span class="cubuk"><span style="width:58%"></span></span><span class="yuzde">%58</span><span class="durum-yazisi">Planda</span></li></ul>
+  </div>
 </section>
 
 <section class="bolum galeri koyu">
@@ -280,7 +295,7 @@
 
 <dialog class="tam-ekran koyu" id="tam-ekran" aria-label="Görsel, tam ekran"><div class="pencere-ust"><p data-buyuk-ad></p><button class="metin-dugme" type="button" data-kapat>Kapat <svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1152" height="864"><div class="galeri-alt"><span class="sayac"><b data-buyuk-sira></b></span><div class="oklar"><button class="ok" type="button" data-adim="-1" aria-label="Önceki görsel"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ok" type="button" data-adim="1" aria-label="Sonraki görsel"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></dialog>
 <script src="varlik/kaydirici.js?s=d6b7b10f"></script>
-<script src="varlik/ana-sayfa.js?s=2d1c465c"></script>
+<script src="varlik/ana-sayfa.js?s=e70d8764"></script>
 <script type="module" src="varlik/canli.mjs?s=8e8c97a5"></script>
 <script src="varlik/site.js?s=a79d027f"></script>
 </body>
