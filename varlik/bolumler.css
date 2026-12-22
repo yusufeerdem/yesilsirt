@@ -1,33 +1,24 @@
-/* Giriş: kaydırdıkça ilerleyen kamera, üç sahne */
-.giris { position: relative; background: var(--murekkep); color: var(--beyaz); }
-.hareketli .giris { height: 340svh; }
-.giris-sahne { position: sticky; top: 0; isolation: isolate; display: flex; align-items: flex-end; height: 100svh; min-height: 560px; overflow: hidden; }
-.giris-gorsel { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
-canvas.giris-gorsel { opacity: 0; }
-canvas.giris-gorsel.hazir { opacity: 1; }
-.giris-sahne::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--murekkep) 2%, transparent 42%), linear-gradient(to right, color-mix(in srgb, var(--murekkep) 72%, transparent), transparent 58%), linear-gradient(to bottom, var(--perde), transparent 22%); }
-@media (max-width: 759px) {
-  .giris-gorsel { height: 62%; object-position: 66% 50%; }
-  .giris-sahne::after { background: linear-gradient(to top, var(--murekkep) 38%, transparent 68%), linear-gradient(to bottom, var(--perde), transparent 20%); }
-}
-.giris .kap { display: grid; gap: var(--b-24); padding-bottom: var(--b-96); }
-.sahneler { display: grid; align-items: end; }
-.sahne { grid-area: 1 / 1; opacity: 0; visibility: hidden; translate: 0 var(--b-24); transition: opacity .45s ease, translate .45s ease, visibility .45s; }
-.sahne.etkin { opacity: 1; visibility: visible; translate: 0; }
-.giris :is(h1, h2) { max-width: 13ch; font-size: var(--yazi-ekran); font-weight: 700; line-height: 1; letter-spacing: -.035em; }
-.giris .sahne p { margin-block: var(--b-16) var(--b-24); }
-.sahne-alt { display: none; align-items: center; gap: var(--b-24); }
-.hareketli .sahne-alt { display: flex; }
-.sahne-alt .sayac { margin: 0; }
-.rakam-kutusu { justify-self: start; padding: var(--b-16) var(--b-24); background: var(--murekkep); border: var(--ince) solid var(--cizgi-acik); border-radius: var(--kose); font-weight: 600; }
-@media (min-width: 760px) {
-  .giris .kap { grid-template-columns: 1fr auto; align-items: end; padding-bottom: var(--b-48); }
-  .sahneler { grid-column: 1 / -1; }
-}
-.sahne.etkin > * { animation: gel .7s ease both; }
-.sahne.etkin > p { animation-delay: .1s; }
-.sahne.etkin > a { animation-delay: .2s; }
+/* Giriş: üç video tek dosyada art arda döner; video açılamazsa görsel kalır */
+.giris { position: relative; isolation: isolate; display: flex; align-items: flex-end; height: 100svh; min-height: 560px; background: var(--murekkep); color: var(--beyaz); overflow: hidden; }
+.giris-gorsel { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+video.giris-gorsel { opacity: 0; transition: opacity .6s ease; }
+video.giris-gorsel.oynuyor { opacity: 1; }
+.giris::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--murekkep) 6%, color-mix(in srgb, var(--murekkep) 74%, transparent) 34%, transparent 64%), linear-gradient(to bottom, var(--perde), transparent 22%); }
+.giris .kap { padding-bottom: var(--b-64); }
+.giris h1 { max-width: 13ch; font-size: var(--yazi-ekran); line-height: 1; letter-spacing: -.035em; }
+.giris p { margin-block: var(--b-16) var(--b-24); }
+.giris .kap > * { animation: gel .7s ease both; }
+.giris .kap > p { animation-delay: .1s; }
+.giris .kap > a { animation-delay: .2s; }
 @keyframes gel { from { opacity: 0; translate: 0 var(--b-16); } }
+@media (min-width: 1100px) { .giris::after { background: linear-gradient(to top, var(--murekkep), transparent 46%), linear-gradient(to right, color-mix(in srgb, var(--murekkep) 60%, transparent), transparent 55%), linear-gradient(to bottom, var(--perde), transparent 22%); } }
+
+/* Girişteyken telefondaki sabit düğme gizlenir, ekran sade kalır */
+.bilgi-sekmesi { transition: opacity var(--gecis), visibility var(--gecis); }
+@media (max-width: 759px) { .giriste .bilgi-sekmesi { opacity: 0; visibility: hidden; } }
+/* Telefonun durum çubuğu ve alt şeridi girişle aynı renkte olsun */
+.giriste, .giriste body { background: var(--murekkep); }
+main { background: var(--tas); }
 
 /* Bilgi şeridi */
 .serit { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--b-32); background: var(--beyaz); border: var(--ince) solid var(--cizgi); border-radius: var(--kose); overflow: hidden; }
@@ -356,8 +347,6 @@ button.kare { cursor: zoom-in; }
 .sorular p { padding-bottom: var(--b-24); }
 
 /* Kaydırma hareketleri */
-.cerceve { overflow: hidden; border-radius: var(--kose); }
-.hakkinda .cerceve img { border-radius: 0; will-change: transform; }
 .santiye .cubuk span, .dagilim .cubuk span, .blok-ayrinti .cubuk span { transform-origin: left; transition: scale 1.1s cubic-bezier(.2, .7, .2, 1); }
 .hareketli .bekliyor :is(.cubuk span) { scale: 0 1; }
 .santiye li:nth-child(2) .cubuk span { transition-delay: .08s; }
