@@ -14,7 +14,13 @@
   </div>
 </section>
 
-<section class="kap" aria-label="Proje bilgileri"><dl class="serit">{{bolum:serit}}</dl></section>
+<section class="bolum kap film" id="tanitim-filmi">
+  <div class="bolum-basi"><h2>Tanıtım filmi</h2><p>Yamaç, park, ortak alanlar ve daireler 30 saniyede. Film seslidir, Türkçe altyazısı oynatıcıdan açılır.</p></div>
+  <div class="film-kapak">
+    <img src="varlik/dis/maket.webp" srcset="varlik/dis/maket-800.webp 800w, varlik/dis/maket.webp 1600w" sizes="(min-width: 1240px) 1240px, 100vw" width="1600" height="900" alt="Beyaz zeminde Yeşilsırt'ın mimari maketi: yamaçta altı blok, ortada park" loading="lazy">
+    <button class="dugme" type="button" data-ac="film-penceresi"><svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Tanıtım filmini izleyin</button>
+  </div>
+</section>
 
 <section class="bolum kap hakkinda">
   {{dis:cephe}}
@@ -86,3 +92,15 @@
     <div>{{form:ana}}</div>
   </div>
 </section>
+
+<dialog class="film-penceresi koyu" id="film-penceresi" aria-labelledby="film-basligi">
+  <div class="film-icerik">
+    <div class="pencere-ust">
+      <h2 class="kucuk" id="film-basligi">Tanıtım filmi</h2>
+      <button class="metin-dugme" type="button" data-kapat>Kapat <svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <video controls playsinline preload="none" data-yatay="varlik/video/tanitim-yatay.mp4" data-dikey="varlik/video/tanitim-dikey.mp4" data-kapak-yatay="varlik/video/tanitim-yatay.webp" data-kapak-dikey="varlik/video/tanitim-dikey.webp">
+      <track kind="subtitles" srclang="tr" label="Türkçe" src="varlik/video/tanitim.vtt">
+    </video>
+  </div>
+</dialog>

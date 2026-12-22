@@ -365,3 +365,16 @@ button.kare { cursor: zoom-in; }
 .hareketli .daire.sirada { opacity: 0; translate: 0 var(--b-48); }
 .hareketli .daire:nth-child(even) { transition-delay: .12s; }
 @media (prefers-reduced-motion: reduce) { .harita .nokta, .cubuk span { transition: none; } }
+
+/* Tanıtım filmi */
+.film-kapak { position: relative; margin-top: var(--b-32); background: var(--beyaz); border: var(--ince) solid var(--cizgi); border-radius: var(--kose); overflow: hidden; }
+.film-kapak img { display: block; width: 100%; height: auto; }
+.film-kapak .dugme { margin: 0 var(--b-16) var(--b-16); }
+.film-kapak .simge { fill: currentColor; stroke: none; }
+@media (min-width: 760px) { .film-kapak .dugme { position: absolute; left: var(--b-32); bottom: var(--b-32); margin: 0; } }
+.film-penceresi { position: fixed; inset: 0; width: 100%; height: 100%; background: var(--murekkep); color: var(--beyaz); }
+.film-icerik { display: flex; flex-direction: column; height: 100%; padding: 0 var(--b-16) var(--b-16); }
+.film-penceresi video { flex: 1; min-height: 0; width: 100%; background: var(--murekkep); object-fit: contain; }
+
+/* Proje sayfasında bilgi şeridi */
+.proje-bilgileri .serit { margin: 0 0 var(--b-48); }

@@ -21,13 +21,15 @@ Kurumsal güven, çağdaş mimarlık rahatlığı. Bilgi dolu ve düzenli; aynı
 | Konum | `konum.html` | Nerede, neye yakın? |
 | İletişim | `iletisim.html` | Kime, nasıl ulaşırım? |
 
+Proje bilgi şeridi (4 kutu) Proje sayfasında, başlığın altındadır.
+
 Ayrıca `404.html`: bulunmayan adreslerde görünür, ana sayfaya döndürür.
 
 ### Ana sayfanın bölüm sırası
 
 1. Üst menü
 2. Giriş: ekranı dolduran sessiz video, en çok 8 kelimelik başlık, bir satır yazı, bir ana düğme
-3. Proje bilgi şeridi: 4 kutu
+3. Tanıtım filmi: maket kapağı ve düğme; film tam ekran pencerede sesli açılır, ekran dikse dikey sürüm
 4. Proje hakkında: solda görsel, sağda en çok iki kısa paragraf
 5. Daire tipleri ve kat planları: süzgeç ve kartlar
 6. Rakamlarla proje: 312, 6 blok, 22 dönüm, 2028
