@@ -97,7 +97,7 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok.
 
 ### Ortak parçalar
 
-- **Üst menü:** 72 px, sabit. Ana sayfada girişin üstünde şeffaf; 24 px kaydırınca taş zemin ve ince alt çizgi. Diğer sayfalarda baştan taş zemin. 1100 px üstünde bağlantılar ve "Bilgi alın", altında "Menü" ve üç çizgi.
+- **Üst menü:** 72 px, sabit. Ana sayfada girişin üstünde şeffaf; girişin sonuna gelince taş zemin ve ince alt çizgi. Diğer sayfalarda baştan taş zemin. 1100 px üstünde bağlantılar ve "Bilgi alın", altında "Menü" ve üç çizgi.
 - **Telefon menüsü:** tam ekran mürekkep zemin, büyük sayfa adları, "Kapat". Esc kapatır, odak içeride kalır, kapanınca düğmeye döner.
 - **Bilgi alın:** sağ kenarda dikey sekme, telefonda altta sabit düğme. Formu yan panelde açar.
 - **Talep formu:** hatalar alanın altında yazılır, odak ilk hataya gider. Sonuç metni yalnızca "Mesajınız alındı".
@@ -133,23 +133,23 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok.
 
 4. **Rakamlar tek dosyada.** Bütün sayfalar `kaynak/veri.mjs` dosyasından beslenir; aynı rakam iki sayfada farklı çıkamaz.
 5. **Kat planları orantılı.** Planlar koddan çizilir; dış ölçülerin çarpımı net m² değerine eşittir. Odalar numaralıdır, adları altta yazar; böylece telefonda da okunur.
-6. **Geçici çizimler.** Giriş, cephe ve ortak alanlar, gerçek görseller gelene kadar marka renkleriyle çizilir. Tek sahne olduğu için girişte geçiş sayacı yoktur; sayaç galeride kullanılır.
+6. **Dış mekân tek yapıdan türedi.** Cephe, balkon görsellerini referans aldı; yamaç, yürüyüş yolu, oyun alanı, spor salonu ve giriş de cepheyi. Kat planı, vaziyet planı ve harita çizim olarak kalır, çünkü bilgi verirler.
 7. **Oda görselleri tek ana görselden türedi.** Fidan'ın salonu malzemeyi belirledi; diğer 31 görsel onu ya da ondan türeyen odaları referans aldı. Ortak malzemeler: mat meşe zemin ve kapı, yosun yeşili kapak, açık bej taş, mat siyah doğrama, ormana bakan ön cephe. Yeni oda görseli üretilirken aynı yol izlenir.
 8. **Görsel, plan ve oda listesi birlikte ilerler.** Daire tipleri sayfasında gösterilen oda kat planında safran zeminle, listede kalın yazıyla işaretlenir.
+9. **Giriş kaydırmayla ilerler.** 6 saniyelik video 72 kareye ayrıldı; kaydırma hangi karenin çizileceğini seçer. Video oynatmak yerine kare kullanıldı, çünkü telefonlarda ileri geri sarmak takılıyor. Önce seyrek kareler yüklenir, telefonda her ikinci kare yeterlidir.
+10. **Hareket bilgi taşır.** Sosyal olanakların görseli metinle birlikte değişir, rakamlar sayarak gelir, ilerleme çubukları dolar. Hareket azaltma tercihi açıksa sayfa ilk sahneyle düz görünür.
 
 ## 12. Dosya düzeni
 
 ```
 DESIGN.md
 derle.mjs              sayfaları birleştirir: node derle.mjs
-araclar/               giriş çizimini üreten betik
 skills/                Claude için marka ve tasarım kuralları
 kaynak/
   kalip.html           her sayfanın iskeleti
   veri.mjs             bütün rakamlar ve örnek değerler
   bolumler.mjs         veriden üretilen bölümler
   gorseller.mjs        oda görsellerinin alt metinleri
-  cizimler.mjs         geçici galeri çizimleri
   simgeler.mjs         simge seti
   parcalar/            üst menü, alt bilgi, talep formu, logo
   sayfalar/            yalnızca sayfaya özgü içerik

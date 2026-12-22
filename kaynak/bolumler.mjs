@@ -1,6 +1,6 @@
 // Veriden üretilen bölümler. Sayfada {{bolum:ad}} ile çağrılır.
 import { tipler, satis, bloklar, toplamIlerleme, onaylandi, otopark, satisOfisi, yakinYerler, planlar, kunye, vaziyetYerleri, santiye, santiyeOnaylandi, guncelleme, iletisim } from './veri.mjs';
-import { odaGorselleri } from './gorseller.mjs';
+import { odaGorselleri, disGorseller } from './gorseller.mjs';
 import { simge } from './simgeler.mjs';
 
 const topla = (liste, alan) => liste.reduce((t, x) => t + x[alan], 0);
@@ -18,6 +18,10 @@ const oklar = (sinif = '') => `<div class="oklar${sinif}"><button class="ok" typ
 const odalar = (t) => [...planlar[t.ad].odalar.map(([ad, , , en, boy]) => ({ ad, olcu: `${metre(en)} × ${metre(boy)} m`.replaceAll(' ', '\u00a0') })), { ad: 'Balkon', olcu: '' }]
   .map((o, i) => ({ ...o, dosya: `varlik/daire/${kisa(t.ad)}-${i + 1}`, alt: `${t.ad} ${t.oda}, ${o.ad.toLocaleLowerCase('tr')}: ${odaGorselleri[t.ad][i]}` }));
 const foto = (o, boyutlar) => `<img src="${o.dosya}.webp" srcset="${o.dosya}-640.webp 640w, ${o.dosya}.webp 1152w" sizes="${boyutlar}" width="1152" height="864" alt="${o.alt}" loading="lazy">`;
+export const disFoto = (ad, boyutlar = '(min-width: 1100px) 700px, 100vw', ek = '') => {
+  const [en, boy, alt] = disGorseller[ad];
+  return `<img src="varlik/dis/${ad}.webp" srcset="varlik/dis/${ad}-640.webp 640w, varlik/dis/${ad}.webp ${en}w" sizes="${boyutlar}" width="${en}" height="${boy}" alt="${alt}" loading="lazy"${ek}>`;
+};
 const iki = (x) => String(x).padStart(2, '0');
 
 function kapi([, x, y, en, boy, kenar, k]) {
@@ -132,19 +136,25 @@ ${nokta.map(([x, y], i) => `<g class="nokta"><circle cx="${x}" cy="${y}" r="21"/
     return `<li class="${durumSinifi[b.durum]}"><b>${b.ad} blok</b><span class="takvim-yolu" aria-hidden="true"><span class="ilk" style="width:${en(aySirasi(p))}%"></span>${yeni ? `<span class="ek" style="width:${en(aySirasi(yeni) - aySirasi(p))}%"></span>` : ''}</span><span>${ay(yeni ?? p)}${yeni ? `<small>${aySirasi(yeni) - aySirasi(p)} ay sonraya kaydı</small>` : ''}</span></li>`;
   }).join(''),
 
-  olanaklar: () => [['agac', '22 dönüm park ve peyzaj'], ['yuruyus', 'Yürüyüş yolu'], ['oyun', 'Çocuk oyun alanları'], ['spor', 'Spor salonu'], ['otopark', 'Kapalı otopark'], ['manzara', 'Orman manzarası']]
-    .map(([s, ad]) => `<li>${simge(s)}<span>${ad}</span></li>`).join(''),
+  // Kaydırdıkça görseli değişen sosyal olanaklar
+  hikaye: () => {
+    const l = [['yamac', 'agac', 'Park ve peyzaj', '22 dönümlük alan altı bloğun ortasında ve çevresinde uzanıyor.'], ['yuruyus-yolu', 'yuruyus', 'Yürüyüş yolu', 'Çam ağaçlarının arasından geçiyor. Yol boyunca bank ve aydınlatma var.'], ['oyun-alani', 'oyun', 'Çocuk oyun alanları', 'Ahşap salıncak, kaydıraklı kule ve denge parkuru kum zeminin üstünde.'], ['spor-salonu', 'spor', 'Spor salonu', 'Koşu bantları ormana bakan geniş pencerelerin önünde.']];
+    return `<div class="hikaye-gorsel">${l.map(([g], i) => disFoto(g, '(min-width: 1100px) 760px, 100vw', i ? '' : ' class="etkin"')).join('')}</div><ol class="hikaye-adimlar">${l.map(([, sm, ad, m], i) => `<li${i ? '' : ' class="etkin"'}>${simge(sm)}<h3>${ad}</h3><p>${m}</p></li>`).join('')}</ol>`;
+  },
 
   santiye: () => {
     return bloklar.map((b) => `<li class="${durumSinifi[b.durum]}"><strong>${b.ad} blok</strong><span class="cubuk"><span style="width:${b.yuzde}%"></span></span><span class="yuzde">%${b.yuzde}</span><span class="durum-yazisi">${b.durum}</span></li>`).join('');
   },
+  sahneOklari: () => `<div class="oklar"><button class="ok" type="button" data-sahne-adim="-1" aria-label="Önceki sahne">${simge('geri')}</button><button class="ok" type="button" data-sahne-adim="1" aria-label="Sonraki sahne">${simge('ileri')}</button></div>`,
   ilerleme: () => `%${toplamIlerleme}`,
 
   galeri: () => {
-    const g = [['yamac', 'Yamaçta altı blok', 'Yamaca sıralanmış altı açık taş cepheli blok, arkada orman'], ['yuruyus-yolu', 'Yürüyüş yolu', 'Çam ağaçları arasında kıvrılan açık renkli yürüyüş yolu'], ['oyun-alani', 'Çocuk oyun alanı', 'Ahşap salıncak ve kaydıraklı oyun alanı, arkada bloklar'], ['spor-salonu', 'Spor salonu', 'Ormana bakan geniş pencereli salonda üç koşu bandı']];
-    return `<div data-kaydirici><div class="kaydirma" tabindex="0" role="group" aria-label="Galeri görselleri">${g.map(([d, ad, alt]) => `<button class="kare" type="button" data-buyut data-ad="${ad}" aria-label="${ad}, tam ekran açın"><img src="varlik/cizim/${d}.svg" width="1200" height="800" alt="${alt}" loading="lazy"></button>`).join('')}</div>
-<div class="galeri-alt"><p><span class="sayac"><b data-sira>01</b> / ${iki(g.length)}</span><span data-gosterilen aria-live="polite">${g[0][1]}</span></p>${oklar()}</div>
-<div class="onizleme">${g.map(([d, ad], i) => `<button type="button" data-git="${i}" aria-current="${!i}" aria-label="${ad}"><img src="varlik/cizim/${d}.svg" width="1200" height="800" alt="" loading="lazy"></button>`).join('')}</div></div>`;
+    const oda = (tip, no) => ({ ...odalar(tipler[tip])[no - 1], tip: tipler[tip].ad });
+    const ic = [oda(3, 2), oda(2, 1), oda(3, 4), oda(1, 7), oda(2, 3)];
+    const g = [{ ad: 'Akşam görünümü', kucuk: 'varlik/dis/giris-640.webp', img: disFoto('giris', '100vw') }, ...ic.map((o) => ({ ad: `${o.tip}, ${o.ad.toLocaleLowerCase('tr')}`, kucuk: `${o.dosya}-640.webp`, img: foto(o, '100vw') }))];
+    return `<div data-kaydirici><div class="kaydirma" tabindex="0" role="group" aria-label="Galeri görselleri">${g.map((x) => `<button class="kare" type="button" data-buyut data-ad="${x.ad}" aria-label="${x.ad}, tam ekran açın">${x.img}</button>`).join('')}</div>
+<div class="galeri-alt"><p><span class="sayac"><b data-sira>01</b> / ${iki(g.length)}</span><span data-gosterilen aria-live="polite">${g[0].ad}</span></p>${oklar()}</div>
+<div class="onizleme">${g.map((x, i) => `<button type="button" data-git="${i}" aria-current="${!i}" aria-label="${x.ad}"><img src="${x.kucuk}" width="640" height="480" alt="" loading="lazy"></button>`).join('')}</div></div>`;
   },
   tamEkran: () => `<dialog class="tam-ekran koyu" id="tam-ekran" aria-label="Görsel, tam ekran"><div class="pencere-ust"><p data-buyuk-ad></p><button class="metin-dugme" type="button" data-kapat>Kapat ${simge('kapat')}</button></div><img alt="" width="1152" height="864"><div class="galeri-alt"><span class="sayac"><b data-buyuk-sira></b></span>${oklar()}</div></dialog>`,
 

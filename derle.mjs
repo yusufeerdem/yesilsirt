@@ -2,8 +2,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bolumler } from './kaynak/bolumler.mjs';
-import { cizimler } from './kaynak/cizimler.mjs';
+import { bolumler, disFoto } from './kaynak/bolumler.mjs';
 
 const kok = dirname(fileURLToPath(import.meta.url));
 const oku = (...yol) => readFileSync(join(kok, 'kaynak', ...yol), 'utf8').trim();
@@ -33,12 +32,13 @@ function derle(sayfa) {
     'baglantilar:kisa': baglantilar(sayfalar.slice(1), sayfa),
     'baglantilar:tam': baglantilar(sayfalar, sayfa),
     'satis-ofisi': bolumler.ofis(),
-    'ek-betik': sayfa.bolumlu ? `\n${bolumler.tamEkran()}\n<script src="varlik/kaydirici.js"></script>` : '',
+    'ek-betik': sayfa.bolumlu ? `\n${bolumler.tamEkran()}\n<script src="varlik/kaydirici.js"></script>${sayfa.koyuGiris ? '\n<script src="varlik/ana-sayfa.js"></script>' : ''}` : '',
     'ek-stil': sayfa.bolumlu ? '\n<link rel="stylesheet" href="varlik/bolumler.css">' : '',
   };
   const doldur = (metin) => metin.replace(/\{\{([^}]+)\}\}/g, (_, ad) => {
     if (ad.startsWith('parca:')) return doldur(oku('parcalar', `${ad.slice(6)}.html`));
     if (ad.startsWith('bolum:')) return bolumler[ad.slice(6)]();
+    if (ad.startsWith('dis:')) return disFoto(ad.slice(4));
     if (ad.startsWith('form:')) return oku('parcalar', 'talep-formu.html').replaceAll('{{onek}}', ad.slice(5));
     if (!(ad in degerler)) throw new Error(`${sayfa.dosya}: bilinmeyen alan {{${ad}}}`);
     return doldur(degerler[ad]);
@@ -49,7 +49,5 @@ function derle(sayfa) {
 if (existsSync(join(kok, 'site'))) rmSync(join(kok, 'site'), { recursive: true });
 mkdirSync(join(kok, 'site'));
 cpSync(join(kok, 'kaynak', 'varlik'), join(kok, 'site', 'varlik'), { recursive: true });
-mkdirSync(join(kok, 'site', 'varlik', 'cizim'));
-for (const [ad, svg] of Object.entries(cizimler)) writeFileSync(join(kok, 'site', 'varlik', 'cizim', `${ad}.svg`), svg);
 sayfalar.forEach(derle);
 console.log(`${sayfalar.length} sayfa derlendi.`);

@@ -6,7 +6,8 @@
   // Üst menü yalnızca koyu girişi olan sayfada şeffaf başlar
   const ustMenu = bul('.ust-menu');
   if (ustMenu.classList.contains('koyu')) {
-    const ayarla = () => ustMenu.classList.toggle('koyu', scrollY < 24);
+    const giris = bul('.giris');
+    const ayarla = () => ustMenu.classList.toggle('koyu', giris.getBoundingClientRect().bottom > ustMenu.offsetHeight);
     addEventListener('scroll', ayarla, { passive: true });
     ayarla();
   }

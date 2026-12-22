@@ -1,19 +1,23 @@
-<section class="giris koyu">
-  {{parca:yamac}}
-  <div class="kap">
-    <div>
-      <h1>Ormana bakan yamaçta altı blok</h1>
-      <p>1+1'den 4+1'e dört daire tipi. Planlanan teslim 2028.</p>
-      <a class="dugme" href="#daireler">Daire tiplerini görün</a>
+<section class="giris koyu" data-kare-sayisi="72">
+  <div class="giris-sahne">
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="varlik/dis/giris.webp"><img class="giris-gorsel" src="varlik/dis/giris-ilk.webp" width="1600" height="900" alt="Akşam ışığında çam ağaçlarının arkasında yamaca sıralanmış bloklar" fetchpriority="high"></picture>
+    <canvas class="giris-gorsel" width="1600" height="900" aria-hidden="true"></canvas>
+    <div class="kap">
+      <div class="sahneler">
+        <div class="sahne etkin"><h1>Ormana bakan yamaçta altı blok</h1><p>1+1'den 4+1'e dört daire tipi. Planlanan teslim 2028.</p><a class="dugme" href="#daireler">Daire tiplerini görün</a></div>
+        <div class="sahne"><h2>22 dönüm park ve peyzaj</h2><p>Konut başına yaklaşık 70 m² yeşil alan düşüyor.</p><a class="dugme" href="proje.html">Projeyi inceleyin</a></div>
+        <div class="sahne"><h2>İnşaatın %54'ü tamamlandı</h2><p>Altı bloğun ilerlemesini ve tahmini bitiş tarihini yazıyoruz.</p><a class="dugme" href="santiye-durumu.html">Şantiye durumunu görün</a></div>
+      </div>
+      <div class="sahne-alt"><span class="sayac"><b data-sahne-no>01</b> / 03</span>{{bolum:sahneOklari}}</div>
+      <p class="rakam-kutusu kucuk">312 konut, 22 dönüm park</p>
     </div>
-    <p class="rakam-kutusu kucuk">312 konut, 22 dönüm park</p>
   </div>
 </section>
 
 <section class="kap" aria-label="Proje bilgileri"><dl class="serit">{{bolum:serit}}</dl></section>
 
 <section class="bolum kap hakkinda">
-  <img src="varlik/cizim/cephe.svg" width="1200" height="900" alt="Açık taş cephede ahşap korkuluklu geniş balkonlar, yanda çam ağaçları" loading="lazy">
+  <div class="cerceve" data-paralaks>{{dis:cephe}}</div>
   <div>
     <h2>Yamaca kurulan altı blok</h2>
     <p>Yeşilsırt Konutları, Kuzeykent ilçesinde hafif eğimli bir yamaca kuruluyor. Bloklar açık taş cepheli, balkonlar geniş ve ahşap ayrıntılı.</p>
@@ -32,12 +36,12 @@
 </section>
 
 <section class="rakamlar koyu" aria-label="Rakamlarla proje">
-  <dl class="kap"><div><dt>konut</dt><dd>312</dd></div><div><dt>blok</dt><dd>6</dd></div><div><dt>dönüm park ve peyzaj</dt><dd>22</dd></div><div><dt>planlanan teslim</dt><dd>2028</dd></div></dl>
+  <dl class="kap"><div><dt>konut</dt><dd data-say="0">312</dd></div><div><dt>blok</dt><dd data-say="0">6</dd></div><div><dt>dönüm park ve peyzaj</dt><dd data-say="0">22</dd></div><div><dt>planlanan teslim</dt><dd data-say="2000">2028</dd></div></dl>
 </section>
 
-<section class="bolum kap iki-sutun">
-  <h2>Sosyal olanaklar</h2>
-  <ul class="olanaklar">{{bolum:olanaklar}}</ul>
+<section class="bolum kap">
+  <div class="bolum-basi"><h2>Sosyal olanaklar</h2><p>Hepsi projenin içinde. Kapalı otopark 360 araçlık.</p></div>
+  <div class="hikaye" data-hikaye>{{bolum:hikaye}}</div>
 </section>
 
 <section class="bolum beyaz-zemin">

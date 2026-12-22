@@ -18,3 +18,13 @@ export const odaGorselleri = {
     'iki tek kişilik meşe yatak ve ortada oyuncak rafı', 'cam bölmeli küvet, yosun yeşili lavabo dolabı ve havlu merdiveni', 'ortada geniş meşe masa, yosun yeşili dolap duvarı ve gri kanepe',
     'dolap içinde üst üste iki makine, tezgâhta lavabo ve meşe raflar', 'iki ahşap dinlenme koltuğu, geniş cam ve orman manzarası'],
 };
+
+// Dış mekân ve ortak alan görselleri: en, boy, alt metin
+export const disGorseller = {
+  giris: [1920, 1080, 'Akşam ışığında yamaca sıralanmış altı blok, arkada orman'],
+  cephe: [1152, 864, 'Açık taş cepheli blokta ahşap korkuluklu geniş balkonlar, yanda çam ağaçları'],
+  yamac: [1248, 832, 'Yamaçta parkın çevresine yerleşen altı blok, arkada orman'],
+  'yuruyus-yolu': [1248, 832, 'Çam ağaçları arasında kıvrılan çakıl yürüyüş yolu, banklar ve sağda bir blok'],
+  'oyun-alani': [1248, 832, 'Ahşap salıncak, kaydıraklı kule ve denge kütükleri, arkada bloklar'],
+  'spor-salonu': [1248, 832, 'Ormana bakan salonda üç koşu bandı, ağırlıklar ve yosun yeşili dolaplar'],
+};
