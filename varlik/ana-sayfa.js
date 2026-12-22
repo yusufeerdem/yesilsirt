@@ -26,7 +26,61 @@
   }
 }
 
-/* Tanıtım filmi: yalnızca düğmeye basılınca iner. Ekran dikse dikey, değilse yatay sürüm açılır.
+/* Sayfadaki tanıtım filmi: ekrana gelince sessiz başlar (tarayıcılar sesli başlatmaya izin vermez), ekrandan çıkınca durur.
+   Ses ilk açıldığında film başa döner. Hareket azaltma ya da veri tasarrufu açıksa kendiliğinden başlamaz. */
+{
+  const kutu = document.querySelector('[data-film]');
+  const film = kutu.querySelector('video');
+  const ses = kutu.querySelector('[data-film-ses]');
+  const oynatici = kutu.querySelector('[data-film-oynat]');
+  const dik = matchMedia('(max-width: 759px) and (orientation: portrait)');
+  const buyuk = document.getElementById('film-penceresi');
+  let istenen = !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+  let gorunur = false, sesAcildi = false;
+  const durum = (dugme, acik) => dugme.querySelectorAll('[data-durum]').forEach((x) => { x.hidden = (x.dataset.durum === 'acik') !== acik; });
+  const yaz = () => {
+    durum(ses, !film.muted);
+    durum(oynatici, !film.paused);
+    oynatici.setAttribute('aria-label', film.paused ? 'Filmi oynatın' : 'Filmi duraklatın');
+    film.loop = film.muted; // sesli izlenen film sonunda durur
+  };
+  const sec = () => {
+    const surum = dik.matches ? 'dikey' : 'yatay';
+    if (film.dataset.surum === surum) return;
+    const an = film.currentTime;
+    film.dataset.surum = surum;
+    film.preload = 'auto';
+    film.src = film.dataset[surum];
+    if (an) film.addEventListener('loadedmetadata', () => { film.currentTime = an; }, { once: true });
+  };
+  const uygula = () => {
+    if (istenen && gorunur && !document.hidden && !buyuk.open) { sec(); film.play().catch(() => { /* düşük güç modu: oynat düğmesi görünür */ }); } else film.pause();
+  };
+  film.muted = true;
+  kutu.querySelector('[data-film-dugmeler]').hidden = false;
+  ['play', 'pause', 'volumechange'].forEach((o) => film.addEventListener(o, yaz));
+  film.addEventListener('playing', () => kutu.classList.add('basladi'));
+  film.addEventListener('ended', () => { istenen = false; yaz(); });
+  ses.addEventListener('click', () => {
+    film.muted = !film.muted;
+    if (film.muted) return;
+    sec();
+    if (!sesAcildi) film.currentTime = 0;
+    sesAcildi = true;
+    istenen = gorunur = true;
+    uygula();
+  });
+  oynatici.addEventListener('click', () => { istenen = film.paused; if (istenen) gorunur = true; uygula(); });
+  new IntersectionObserver(([g]) => { gorunur = g.intersectionRatio >= .4; uygula(); }, { threshold: [0, .4] }).observe(kutu);
+  dik.addEventListener('change', () => { if (film.dataset.surum) { sec(); uygula(); } });
+  document.addEventListener('visibilitychange', uygula);
+  // Tam ekran pencere açılınca buradaki film durur, kapanınca sessiz sürer
+  document.querySelector('[data-ac="film-penceresi"]').addEventListener('click', () => { film.muted = true; film.pause(); });
+  buyuk.addEventListener('close', uygula);
+  yaz();
+}
+
+/* Tam ekran film: yalnızca düğmeye basılınca iner. Ekran dikse dikey, değilse yatay sürüm açılır.
    Esc'i <dialog> kendisi karşılar; kapanınca film durur. Hareket azaltma açıksa oynatmayı kişi başlatır. */
 {
   const pencere = document.getElementById('film-penceresi');
