@@ -1,0 +1,104 @@
+/* Ortak davranış: üst menü, telefon menüsü, talep paneli, form denetimi */
+{
+  const bul = (secici, kok = document) => kok.querySelector(secici);
+  const hepsi = (secici, kok = document) => [...kok.querySelectorAll(secici)];
+
+  // Üst menü yalnızca koyu girişi olan sayfada şeffaf başlar
+  const ustMenu = bul('.ust-menu');
+  if (ustMenu.classList.contains('koyu')) {
+    const giris = bul('.giris');
+    const ayarla = () => ustMenu.classList.toggle('koyu', giris.getBoundingClientRect().bottom > ustMenu.offsetHeight);
+    addEventListener('scroll', ayarla, { passive: true });
+    ayarla();
+  }
+
+  // Pencereler: açan düğme data-ac="kimlik", kapatan düğme data-kapat taşır
+  hepsi('[data-ac]').forEach((dugme) => dugme.addEventListener('click', () => {
+    const acik = bul('dialog[open]');
+    if (acik) acik.close();
+    const pencere = document.getElementById(dugme.dataset.ac);
+    if (dugme.dataset.tip) bul('[name=tip]', pencere).value = dugme.dataset.tip;
+    pencere.showModal();
+  }));
+  hepsi('dialog').forEach((pencere) => pencere.addEventListener('click', (olay) => {
+    if (olay.target === pencere || olay.target.closest('[data-kapat]')) pencere.close();
+  }));
+
+  // Ekran genişleyince telefon menüsü açık kalmasın
+  matchMedia('(min-width: 1100px)').addEventListener('change', (olay) => {
+    if (olay.matches) bul('#telefon-menusu').close();
+  });
+
+  // Talep formu
+  const kurallar = {
+    ad: (d) => d.trim() ? '' : 'Adınızı yazın.',
+    telefon: (d) => /^\d{10,13}$/.test(d.replace(/[\s()+-]/g, '')) ? '' : 'Telefon numaranızı alan koduyla yazın.',
+    eposta: (d) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.trim()) ? '' : 'E-posta adresini ad@ornek.com biçiminde yazın.',
+    izin: (d, alan) => alan.checked ? '' : 'Size dönebilmemiz için bu izni verin.',
+  };
+  const denetle = (alan) => {
+    const kural = kurallar[alan.name];
+    if (!kural) return true;
+    const ileti = kural(alan.value, alan);
+    const hata = document.getElementById(alan.getAttribute('aria-describedby'));
+    hata.textContent = ileti;
+    hata.hidden = !ileti;
+    alan.setAttribute('aria-invalid', String(Boolean(ileti)));
+    return !ileti;
+  };
+  hepsi('.talep-formu').forEach((form) => {
+    form.addEventListener('submit', (olay) => {
+      olay.preventDefault();
+      const hatali = [...form.elements].filter((alan) => alan.name && !denetle(alan));
+      if (hatali.length) return hatali[0].focus();
+      form.reset();
+      form.hidden = true;
+      const sonuc = form.nextElementSibling;
+      sonuc.hidden = false;
+      sonuc.focus();
+    });
+    form.addEventListener('input', ({ target }) => {
+      if (target.getAttribute('aria-invalid') === 'true') denetle(target);
+    });
+  });
+
+  // Bölümler ekrana girince aşağıdan gelir; ekranda olanlar hiç gizlenmez
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('hareketli');
+    const gozcu = new IntersectionObserver((girenler) => girenler.forEach((g) => {
+      if (!g.isIntersecting) return;
+      g.target.classList.remove('bekliyor');
+      gozcu.unobserve(g.target);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    hepsi('main > section:not(.giris) > *, main > section > .kap > *').forEach((oge) => {
+      if (oge.closest('.giris') || oge.matches('.kap') || oge.getBoundingClientRect().top < innerHeight) return;
+      oge.classList.add('bekliyor');
+      requestAnimationFrame(() => oge.classList.add('belirir'));
+      gozcu.observe(oge);
+    });
+  }
+
+  // Konum: listeden seçilen yer haritada işaretlenir
+  const harita = bul('[data-harita]');
+  if (harita) {
+    const dugmeler = hepsi('button[data-yer]', harita);
+    const sec = (no) => {
+      dugmeler.forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.yer === no)));
+      hepsi('.nokta', harita).forEach((n) => n.classList.toggle('secili', n.dataset.yer === no));
+    };
+    dugmeler.forEach((d) => d.addEventListener('click', () => sec(d.getAttribute('aria-pressed') === 'true' ? null : d.dataset.yer)));
+    hepsi('.nokta', harita).forEach((n) => n.addEventListener('click', () => sec(n.dataset.yer)));
+  }
+
+  // İletişim: ofis şu an açık mı (İstanbul saatiyle)
+  const durum = bul('[data-ofis-durumu]');
+  if (durum) {
+    const parca = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+    const [acilis, kapanis] = parca.weekday === 'Sun' ? [10, 17] : [9, 18];
+    const saat = Number(parca.hour);
+    const acik = saat >= acilis && saat < kapanis;
+    durum.textContent = acik ? `Şu an açık, ${kapanis}.00'de kapanıyor` : 'Şu an kapalı';
+    durum.classList.toggle('acik', acik);
+    durum.hidden = false;
+  }
+}
