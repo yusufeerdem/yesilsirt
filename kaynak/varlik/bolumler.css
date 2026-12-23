@@ -430,15 +430,19 @@ button.kare { cursor: zoom-in; }
 
 /* Tanıtım filmi */
 .film-kapak { position: relative; margin-block: var(--b-32) var(--b-16); aspect-ratio: 16 / 9; background: var(--beyaz); border: var(--ince) solid var(--cizgi); border-radius: var(--kose); overflow: hidden; }
-.film-kapak :is(img, video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.film-kapak :is(img, video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .film-kapak video { opacity: 0; transition: opacity .4s ease; }
 .film-kapak.basladi video { opacity: 1; }
+.film-kapak .film-yedek { background: var(--beyaz); }
 .film-dugmeler { position: absolute; top: var(--b-12); right: var(--b-12); display: flex; gap: var(--b-8); }
 .film-dugmeler span { display: flex; align-items: center; gap: var(--b-8); }
 .film-dugmeler .dugme { padding-inline: var(--b-16); }
-.film-oynat { display: grid; place-items: center; width: var(--dokunma); height: var(--dokunma); border: 0; border-radius: var(--kose); background: var(--murekkep); color: var(--beyaz); }
-/* Telefonda dikey sürüm (js aynı koşulu kullanır) */
-@media (max-width: 759px) and (orientation: portrait) { .film-kapak { aspect-ratio: 9 / 16; } }
+/* Telefonda da yatay; ekranı kenardan kenara kaplar ki rozetler okunsun */
+@media (max-width: 759px) { .film-kapak { margin-inline: calc(50% - 50vw); border-inline: 0; border-radius: 0; }
+  /* Düğme görüntüyü az kaplar, dokunma alanı 44 px kalır */
+  .film-dugmeler .dugme { position: relative; min-height: 36px; height: 36px; padding-inline: var(--b-12); font-size: var(--yazi-kucuk); }
+  .film-dugmeler .dugme::before { content: ""; position: absolute; inset: -4px; }
+  .film-dugmeler .simge { width: 20px; height: 20px; } }
 @media (min-width: 760px) { .film-dugmeler { top: var(--b-24); right: var(--b-24); } }
 @media (prefers-reduced-motion: reduce) { .film-kapak video { transition: none; } }
 .film-penceresi { position: fixed; inset: 0; width: 100%; height: 100%; background: var(--murekkep); color: var(--beyaz); }
