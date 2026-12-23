@@ -31,9 +31,9 @@ Ayrıca `404.html`: bulunmayan adreslerde görünür, ana sayfaya döndürür.
 |---|---|---|---|
 | 1 | Giriş | Video | Slogan, bir satır, düğme; alt kenara binen künye kartı (312, 6, 22, 2028) |
 | 2 | Proje | Taş | Solda film, sağda başlık, metin, inşaat yüzdesi |
-| 3 | Yaşam alanları | Çam | Solda başlık ve dört ad, sağda seçilenin fotoğrafı; süre çizgisi adın altında dolar |
+| 3 | Yaşam alanları | Çam | Solda başlık ve dört ad, sağda seçilenin kısa videosu; süre çizgisi adın altında dolar |
 | 4 | Daire tipleri | Taş | Dört kart: fotoğraf, ad, oda, m², başlangıç fiyatı, "Kat planını görün" |
-| 5 | Balkonlar | Taş | Çerçeveli geniş fotoğraf, üstünde anlatan kart |
+| 5 | Balkonlar | Taş | Solda metin ve bağlantı, sağda kat planından balkona kısa video |
 | 6 | Konum | Taş | Solda harita, sağda başlığı ve listesiyle kart |
 | 7 | Bilgi alın | Çam | Satış ofisi bilgisi ve form kartı |
 
@@ -123,7 +123,8 @@ Başlık cümle düzenindedir, sonunda nokta yoktur (ana sayfa sloganı dışın
 |---|---|
 | Ana düğme, açık zemin | Yosun zemin, beyaz yazı, 500, 52 px yükseklik, yanlarda 28 px |
 | Ana düğme, koyu zemin | Beyaz zemin, mürekkep yazı, aynı ölçü; üzerine gelince taş |
-| Fotoğraf sahnesi | Solda dört ad, sağda çerçeveli fotoğraf (telefonda üstte). Seçilinin altında safran çizgi dolar; ötekiler %68 opaklık. Fotoğraflar 5 saniyede bir kendiliğinden geçer; safran çizgi dolarak süreyi gösterir. Ada dokununca o alan açılır ve 10 saniye kalır. Fotoğrafa dokunmak, fareyle üzerine gelmek ya da klavye odağı bekletir. Hareket azaltma açıksa kendiliğinden geçmez |
+| Yaşam alanları sahnesi | Solda dört ad, sağda çerçeveli kısa video (telefonda üstte). Seçilinin altında safran çizgi süreyi gösterir: Orta bahçe 10, ötekiler 6 saniye; ötekiler %68 opaklık. Ada dokununca o alan açılır ve 10 saniye kalır. Videoya dokunmak ya da klavye odağı bekletir |
+| Kısa video | Sessiz, düğmesiz, 1280×720, en çok 3 MB. Ekrana 300 px kala iner, ekrandayken oynar, çıkınca durur; sahnede aynı anda tek video çalışır. Altında ilk karesi durur. Hareket azaltma ya da veri tasarrufu açıksa yalnızca o kare görünür |
 | Bölüm başı | Solda `--yazi-buyuk` başlık, sağda en çok iki cümle ve bir bağlantı; telefonda alt alta |
 | Fotoğraflı kart | Tek kartta bir yanda fotoğraf, bir yanda küçük ad, başlık ve kısa metin; telefonda fotoğraf üstte |
 | Konum haritası | Gerçek harita: Leaflet ve OpenStreetMap (`kaynak/varlik/konum-harita.js`), renkleri hafifçe soldurulmuş. Seçilen yerin gerçek yolu safran çizilir; açılışta kent ormanı seçilidir. Altında "Temsili konum" notu kalır |
@@ -192,6 +193,8 @@ Başlık cümle düzenindedir, sonunda nokta yoktur (ana sayfa sloganı dışın
 17. **Kat planları üç boyutlu (23 Aralık 2026).** Yukarıdan bakılan, mobilyalı görseller `araclar/kat_plani.py` ile Blender'da ücretsiz çizilir; ölçü `kaynak/veri.mjs`, eşya düzeni oda fotoğraflarından gelir (`araclar/kat_plani_esya.py`). Ardından `araclar/plan_yerlestir.py` çalışır. Plandaki odaya dokununca fotoğrafı açılır; köşedeki düğme planı büyütür.
 18. **Gerçek konum (23 Aralık 2026).** Hayali Kuzeykent yerine İstanbul, Çekmeköy; Numan Caddesi üstünde boş bir yamaç. Uzaklık ve yol çizgileri OpenStreetMap yol verisinden (`araclar/konum_verisi.py`). Proje hayali kaldığı için haritanın altında satılık konut olmadığı yazar.
 19. **Bilgisayarda menü açık (23 Aralık 2026).** Önce her ekranda kapalıydı; sayfalar ilk bakışta görünsün diye üstte yan yana dizildi, logo sola alındı.
+
+20. **Kısa videolar (23 Aralık 2026).** Sitedeki fotoğraflardan kredi harcamadan yapıldı: derinlik haritasıyla kamera hareketi, gündüz ve akşam görünümünün üst üste bindirilmesi, 3B kat planına yaklaşma. Yeni görüntü üretilmediği için yapı ve malzeme sitedekiyle aynıdır.
 
 ## 12. Dosya düzeni
 

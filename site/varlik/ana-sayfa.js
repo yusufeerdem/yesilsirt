@@ -138,39 +138,80 @@
   pencere.addEventListener('close', () => film.pause());
 }
 
-/* Yaşam alanları: fotoğraflar kendiliğinden sırayla geçer, ada basınca o alan açılır ve daha uzun kalır.
-   Süreyi seçili adın üstündeki safran çizginin CSS animasyonu tutar: çizgi dolunca sıradakine geçilir, bekletilince çizgi de durur.
-   Ekran dışında, fare ya da klavye odağı sahnedeyken bekler; fotoğrafa dokunmak duraklatır ya da sürdürür.
-   Hareket azaltma açıksa animasyon olmadığı için kendiliğinden geçmez. */
+/* Kısa videolar: yaşam alanları ve balkon. Sessizdir, düğmesi yoktur; ekrandayken kendiliğinden oynar, ekrandan çıkınca durur.
+   Sayfa ağırlaşmasın diye video ancak yaklaşınca iner ve sahnede aynı anda yalnızca seçili olan çalışır.
+   Hareket azaltma ya da veri tasarrufu açıksa ilk kareler fotoğraf olarak kalır. */
 {
+  const hareketli = !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+  const yukle = (video) => {
+    if (!hareketli || video.src) return;
+    video.defaultMuted = video.muted = true;
+    video.preload = 'auto';
+    video.src = video.dataset.kisa;
+    video.addEventListener('playing', () => video.classList.add('basladi'), { once: true });
+  };
+  // Düşük güç modunda iPhone videoyu engeller: aynı dosya Safari'de hareketli görsel olarak oynar
+  const yedekAc = (video) => {
+    if (video.dataset.yedek) return;
+    video.dataset.yedek = '1';
+    const yedek = new Image();
+    yedek.alt = '';
+    yedek.onerror = () => yedek.remove();
+    yedek.src = video.src;
+    video.after(yedek);
+  };
+  const oynat = (video) => {
+    if (!hareketli || video.dataset.yedek) return;
+    yukle(video);
+    if (video.paused && !video.ended) video.play().catch((hata) => { if (hata.name === 'NotAllowedError') yedekAc(video); });
+  };
+  const yaklasinca = (kutu, is) => new IntersectionObserver(([g], gozcu) => { if (g.isIntersecting) { gozcu.disconnect(); is(); } }, { rootMargin: '300px 0px' }).observe(kutu);
+
+  // Balkon: kat planından balkona
+  const balkon = document.querySelector('[data-kisa-kutu]');
+  const balkonVideo = balkon.querySelector('video');
+  let balkonda = false;
+  const balkonUygula = () => { if (balkonda && !document.hidden) oynat(balkonVideo); else balkonVideo.pause(); };
+  yaklasinca(balkon, () => yukle(balkonVideo));
+  new IntersectionObserver(([g]) => { balkonda = g.isIntersecting; balkonUygula(); }, { threshold: .25 }).observe(balkon);
+
+  /* Yaşam alanları: adlar kendiliğinden sırayla geçer, ada basınca o alan açılır ve daha uzun kalır.
+     Süreyi seçili adın altındaki safran çizginin CSS animasyonu tutar: çizgi dolunca sıradakine geçilir, bekletilince çizgi de durur.
+     Ekran dışında ve klavye odağı sahnedeyken bekler; görüntüye dokunmak duraklatır ya da sürdürür. */
   const sahne = document.querySelector('[data-sahne]');
   const alanlar = [...sahne.querySelectorAll('.alanlar li')];
-  const resimler = [...sahne.querySelectorAll('.sahne-foto img')];
+  const kareler = [...sahne.querySelectorAll('.kare')];
+  const videolar = kareler.map((k) => k.querySelector('video'));
+  let secili = 0;
+  const uygula = () => videolar.forEach((v, i) => {
+    if (i === secili && sahne.classList.contains('oynuyor') && !sahne.classList.contains('durdu') && !document.hidden) oynat(v);
+    else v.pause();
+  });
   const sec = (sira, elle = false) => {
+    if (sira !== secili && videolar[sira].src) videolar[sira].currentTime = 0;
+    secili = sira;
     alanlar.forEach((x, i) => {
       x.classList.toggle('etkin', i === sira);
       x.classList.toggle('elle', elle && i === sira);
       x.querySelector('button').setAttribute('aria-pressed', String(i === sira));
     });
-    resimler.forEach((x, i) => x.classList.toggle('etkin', i === sira));
+    kareler.forEach((x, i) => x.classList.toggle('etkin', i === sira));
+    uygula();
   };
   alanlar.forEach((x, i) => {
     x.querySelector('button').addEventListener('click', () => { sahne.classList.remove('durdu'); sec(i, true); });
     x.addEventListener('animationend', () => {
-      const sonraki = (i + 1) % alanlar.length;
-      // Yavaş bağlantıda sıradaki fotoğraf inmeden geçilmez
+      const sonraki = (i + 1) % alanlar.length, resim = kareler[sonraki].querySelector('img');
+      // Yavaş bağlantıda sıradaki ilk kare inmeden geçilmez
       const gec = () => { if (x.classList.contains('etkin')) sec(sonraki); };
-      resimler[sonraki].loading = 'eager';
-      resimler[sonraki].decode().then(gec, gec);
+      resim.loading = 'eager';
+      resim.decode().then(gec, gec);
     });
+    // Oynayan video yerleşince sıradaki inmeye başlar
+    videolar[i].addEventListener('playing', () => setTimeout(() => yukle(videolar[(i + 1) % videolar.length]), 1500), { once: true });
   });
-  sahne.querySelector('.sahne-foto').addEventListener('click', () => sahne.classList.toggle('durdu'));
-  new IntersectionObserver(([g]) => sahne.classList.toggle('oynuyor', g.isIntersecting), { threshold: .3 }).observe(sahne);
-  // Fotoğraflar bölüme yaklaşınca iner; ilk açılışta videonun hızını kesmez
-  const yakin = new IntersectionObserver(([g]) => {
-    if (!g.isIntersecting) return;
-    resimler.forEach((x) => { x.loading = 'eager'; });
-    yakin.disconnect();
-  }, { rootMargin: '150% 0px' });
-  yakin.observe(sahne);
+  sahne.querySelector('.sahne-foto').addEventListener('click', () => { sahne.classList.toggle('durdu'); uygula(); });
+  new IntersectionObserver(([g]) => { sahne.classList.toggle('oynuyor', g.isIntersecting); uygula(); }, { threshold: .3 }).observe(sahne);
+  yaklasinca(sahne, () => { kareler.forEach((k) => { k.querySelector('img').loading = 'eager'; }); yukle(videolar[0]); });
+  document.addEventListener('visibilitychange', () => { uygula(); balkonUygula(); });
 }

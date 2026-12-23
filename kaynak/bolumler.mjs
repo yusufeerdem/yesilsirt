@@ -24,6 +24,8 @@ export const disFoto = (ad, boyutlar = '(min-width: 1100px) 700px, 100vw', ek = 
   const [en, boy, alt] = disGorseller[ad];
   return `<img src="varlik/dis/${ad}.webp" srcset="varlik/dis/${ad}-640.webp 640w, varlik/dis/${ad}.webp ${en}w" sizes="${boyutlar}" width="${en}" height="${boy}" alt="${alt}" loading="lazy"${ek}>`;
 };
+// Sessiz kısa video ve altındaki ilk karesi. Video ekrana yaklaşınca iner, açılamazsa kare kalır (ana-sayfa.js)
+const kisaVideo = (ad, alt, dongu) => `<img src="varlik/video/${ad}-ilk.webp" srcset="varlik/video/${ad}-ilk-720.webp 720w, varlik/video/${ad}-ilk.webp 1280w" sizes="(min-width: 1000px) 800px, 100vw" width="1280" height="720" alt="${alt}" loading="lazy"><video data-kisa="varlik/video/${ad}.mp4" muted playsinline${dongu ? ' loop' : ''} preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>`;
 // Tam ekran fotoğraf: 1920 ve 2560 px büyütülmüş sürümleri de vardır. Telefonda yükseklik ekranı aştığı için genişliği 165vw sayılır
 const tamEkranFoto = (html) => html.replace(/ srcset="([^"]+)"/, (_, l) => { const kok = l.match(/([^ ]+)-640\.webp/)[1]; return ` srcset="${l}, ${kok}-1920.webp 1920w, ${kok}-2560.webp 2560w"`; }).replace(/sizes="[^"]+"/, 'sizes="(max-width: 759px) 165vw, 100vw"');
 const iki = (x) => String(x).padStart(2, '0');
@@ -88,12 +90,12 @@ export const bolumler = {
   santiyeTaslak: () => (santiyeOnaylandi ? '' : '<span class="taslak">Örnek değer, onay bekliyor</span>'),
   // Ana sayfa: yaşam alanları sahnesi. Seçili alanın fotoğrafı görünür
   yasam: () => {
-    const l = [['yamac', 'Orta bahçe', 'Altı bloğun arasında, ağaçlı ve çimenlik açık alan.'], ['yuruyus-yolu', 'Yürüyüş yolu', 'Çamların arasından, bankların önünden geçer.'], ['oyun-alani', 'Oyun alanı', 'Ahşap kule, salıncak ve denge parkuru.'], ['spor-salonu', 'Spor salonu', 'Koşu bantları ormana bakar.']];
-    return `<div class="sahne-foto">${l.map(([g], i) => tamEkranFoto(disFoto(g, '', i ? '' : ' class="etkin"'))).join('')}</div><ul class="alanlar">${l.map(([, ad, m], i) => `<li${i ? '' : ' class="etkin"'}><button type="button" aria-pressed="${!i}">${ad}</button><p>${m}</p></li>`).join('')}</ul>`;
+    const l = [['bahce', 'yamac', 'Orta bahçe', 'Altı bloğun arasında, ağaçlı ve çimenlik açık alan.'], ['yuruyus', 'yuruyus-yolu', 'Yürüyüş yolu', 'Çamların arasından, bankların önünden geçer.'], ['oyun', 'oyun-alani', 'Oyun alanı', 'Ahşap kule, salıncak ve denge parkuru.'], ['spor', 'spor-salonu', 'Spor salonu', 'Koşu bantları ormana bakar.']];
+    return `<div class="sahne-foto">${l.map(([v, g], i) => `<div class="kare${i ? '' : ' etkin'}">${kisaVideo(`alan-${v}`, disGorseller[g][2], !i)}</div>`).join('')}</div><ul class="alanlar">${l.map(([, , ad, m], i) => `<li${i ? '' : ' class="etkin" style="--sure:10s"'}><button type="button" aria-pressed="${!i}">${ad}</button><p>${m}</p></li>`).join('')}</ul>`;
   },
   // Ana sayfa: her tip kendi kartında; fotoğraf, oda sayısı, alan ve başlangıç fiyatı
   tipKartlari: () => tipler.map((t, i) => `<a class="daire kutu" href="daire-tipleri.html#${kisa(t.ad)}"><span class="daire-foto">${foto(odalar(t)[[0, 0, 1, 1][i]], '(min-width: 1100px) 330px, (min-width: 620px) 50vw, 100vw')}</span><span class="daire-metin"><span class="daire-ad"><b>${t.ad}</b><span>${t.oda}</span></span><span class="daire-alan">${t.brut} m² brüt, ${t.net} m² net</span><span class="daire-fiyat"><small>Başlangıç fiyatı</small><strong>₺${sayi(t.fiyat)}</strong></span><span class="daire-git">Kat planını görün</span></span></a>`).join(''),
-  balkonFoto: () => tamFoto('sedir-11'),
+  balkonVideo: () => kisaVideo('balkon', 'Sedir 4+1: kat planından salona, oradan orman manzaralı balkona geçiş', true),
   haritaOzeti: () => harita(4),
   yerOzeti: () => yakinYerler.slice(0, 4).map(yerSatiri).join(''),
 

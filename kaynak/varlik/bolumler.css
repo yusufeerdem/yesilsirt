@@ -489,16 +489,21 @@ button.kare { cursor: zoom-in; }
 /* Yaşam alanları: solda adlar, sağda seçilenin fotoğrafı */
 .sahne { display: grid; gap: var(--b-24); }
 .sahne-foto { position: relative; height: min(420px, 56svh); overflow: hidden; border-radius: var(--kose-buyuk); }
-.sahne-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; opacity: 0; scale: 1.04; transition: opacity .7s ease, scale 1.6s ease; }
-.sahne-foto img.etkin { opacity: 1; scale: 1; }
+.sahne-foto .kare { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
+.sahne-foto .kare.etkin { opacity: 1; }
+/* Kısa video, ilk karesinin tam üstünde durur; oynamaya başlayınca görünür */
+.kare img, .kare video, [data-kisa-kutu] img, [data-kisa-kutu] video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kare img, .kare video { object-position: 50% 58%; }
+video[data-kisa] { opacity: 0; pointer-events: none; }
+video[data-kisa].basladi { opacity: 1; }
 .alanlar { min-height: calc(4 * 53px + 3rem + var(--b-16)); }
 .alanlar li { position: relative; border-bottom: var(--ince) solid var(--cizgi-acik); }
 /* Süre çizgisi seçili alanın altında dolar */
 .alanlar li::before { content: ""; position: absolute; inset: auto 0 -1px; height: var(--kalin); background: var(--safran); scale: 0 1; transform-origin: left; }
-.alanlar li.etkin::before { scale: 1 1; animation: dolan 5s linear both paused; }
+.alanlar li.etkin::before { scale: 1 1; animation: dolan var(--sure, 6s) linear both paused; }
 .alanlar li.elle::before { animation-duration: 10s; }
 .oynuyor:not(.durdu, :has(:focus-visible)) .etkin::before { animation-play-state: running; }
-@media (hover: hover) { .oynuyor:has(.sahne-foto:hover) .etkin::before { animation-play-state: paused; } .alanlar button:hover { opacity: 1; } }
+@media (hover: hover) { .alanlar button:hover { opacity: 1; } }
 @keyframes dolan { from { scale: 0 1; } }
 .alanlar button { width: 100%; min-height: 52px; padding: var(--b-12) 0; border: 0; background: none; font: 400 1.375rem/1.25 var(--aile-baslik); text-align: left; opacity: .68; transition: opacity .3s ease; }
 .alanlar .etkin button { opacity: 1; }
@@ -529,12 +534,17 @@ button.kare { cursor: zoom-in; }
 @media (min-width: 620px) { .kartlar { grid-template-columns: 1fr 1fr; gap: var(--b-24); } }
 @media (min-width: 1100px) { .kartlar { grid-template-columns: repeat(4, 1fr); } }
 
-/* Manzara: çerçeveli geniş fotoğraf, üstünde ne olduğunu söyleyen kart */
+/* Manzara: solda metin, sağda çerçeveli kısa video; dar ekranda video üstte */
 .manzara { padding-bottom: var(--bolum); }
-.manzara img { width: 100%; height: 280px; object-fit: cover; }
-.manzara .kutu { position: relative; z-index: 1; margin: -48px var(--b-16) 0; padding: var(--b-24); }
-.manzara h2 + p { margin-top: var(--b-12); }
-@media (min-width: 760px) { .manzara .kap { position: relative; } .manzara img { height: clamp(420px, 68svh, 560px); object-position: 50% 62%; } .manzara .kutu { position: absolute; left: calc(var(--kenar) + var(--b-32)); bottom: var(--b-32); max-width: 400px; margin: 0; padding: var(--b-32); } }
+.manzara .cerceve { aspect-ratio: 16 / 9; box-shadow: var(--golge); }
+.manzara-metin { margin-top: var(--b-24); }
+.manzara h2 { font-size: var(--yazi-buyuk); line-height: 1.12; }
+.manzara h2 + p { margin: var(--b-12) 0 var(--b-16); }
+@media (min-width: 1100px) {
+  .manzara .kap { display: grid; grid-template-columns: 5fr 8fr; align-items: center; gap: clamp(48px, 5vw, 80px); }
+  .manzara .cerceve { order: 1; }
+  .manzara-metin { margin: 0; }
+}
 
 /* Harita ve plan: solda çizim, sağda başlığı ve listesiyle tek kart */
 @media (min-width: 1100px) { .konum-izgara { grid-template-columns: 1fr 1fr; gap: var(--b-32); align-items: stretch; } .genis-harita figure { position: static; } }
