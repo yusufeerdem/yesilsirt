@@ -69,7 +69,7 @@ button { cursor: pointer; }
 /* Üst menü: solda Menü, ortada logo, sağda Bilgi alın. Telefonda logo solda, Menü sağda */
 .ust-menu { position: fixed; inset: 0 0 auto; z-index: 10; background: var(--murekkep); color: var(--beyaz); border-bottom: var(--ince) solid var(--cizgi-acik); transition: background var(--gecis), border-color var(--gecis); }
 .ust-menu .ic { display: grid; grid-template-columns: 1fr auto; align-items: center; height: var(--ust-menu); padding-inline: max(var(--kenar), (100% - var(--genis)) / 2); transition: height var(--gecis); }
-.ust-menu.seffaf { background: linear-gradient(to bottom, rgba(9, 28, 23, .6), rgba(9, 28, 23, .3) 60%, transparent); border-color: transparent; }
+.ust-menu.seffaf { background: linear-gradient(to bottom, rgba(9, 28, 23, .6), rgba(9, 28, 23, .3) 60%, transparent) no-repeat; border-color: transparent; }
 .ust-menu .logo { justify-self: start; }
 .ust-menu .bilgi-ac, .ust-baglar { display: none; }
 .iki-cizgi { width: 26px; height: 9px; border-block: 1.5px solid currentColor; }
