@@ -221,3 +221,6 @@ kaynak/
                        simge.svg, simge-180.png, paylasim-aksam.jpg
 site/                  yayımlanan sonuç (elle değiştirilmez)
 ```
+
+## Vaziyet planı
+Proje sayfasındaki plan `kaynak/vaziyet.mjs` ile çizilir ve konum haritasıyla aynı dili kullanır: mürekkep zemin, ağaçlı orman, taş renkli bloklar, safran seçim. Yanındaki liste konum listesiyle aynı bileşendir; seçilen yer planda çizilir, açılışta yürüyüş yolu seçilidir.

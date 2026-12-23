@@ -14,11 +14,13 @@
   </div>
 </section>
 
-<section class="bolum" id="vaziyet">
+<section class="bolum konum" id="vaziyet" data-harita="3">
   <div class="kap genis">
-    <div class="bas"><h2>Park ortada, bloklar çevresinde.</h2><div><p>Şematik vaziyet planı, ölçekli değildir.</p></div></div>
-    {{bolum:vaziyet}}
-    <ol class="vaziyet-yerler">{{bolum:vaziyetYerleri}}</ol>
+    <div class="bas"><h2>Park ortada, bloklar çevresinde.</h2><div><p>Listeden bir yer seçin, planda işaretlensin.</p></div></div>
+    <div class="konum-izgara genis-harita">
+      <figure>{{bolum:vaziyet}}<figcaption class="kucuk ikincil">Şematik çizim, ölçekli değildir. Yer adları hayalidir.</figcaption></figure>
+      {{bolum:vaziyetYerleri}}
+    </div>
   </div>
 </section>
 

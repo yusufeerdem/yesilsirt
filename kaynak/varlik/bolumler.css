@@ -304,27 +304,36 @@ button.kare { cursor: zoom-in; }
 
 
 /* Proje */
-.vaziyet { width: 100%; height: auto; border-radius: var(--kose); }
-.vaziyet .arsa { fill: color-mix(in srgb, var(--yosun) 20%, var(--tas)); }
-.vaziyet .orman { fill: var(--yosun-koyu); }
-.vaziyet .orman-agac { fill: var(--yosun); stroke: var(--yosun-koyu); stroke-width: 3; }
-.vaziyet .egim { fill: none; stroke: var(--tas); stroke-width: 2; opacity: .55; }
-.vaziyet .park { fill: color-mix(in srgb, var(--yosun) 62%, var(--tas)); }
-.vaziyet .park-agac { fill: var(--yosun-koyu); }
-.vaziyet .yuruyus { fill: none; stroke: var(--tas); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1 15; }
-.vaziyet .cadde { fill: none; stroke: var(--beton); stroke-width: 34; }
-.vaziyet .ince { stroke-width: 18; stroke-linejoin: round; }
-.vaziyet .oyun { fill: color-mix(in srgb, var(--safran) 65%, var(--tas)); }
-.vaziyet .spor, .vaziyet .blok { fill: var(--beyaz); stroke: var(--murekkep); stroke-width: 3; }
-.vaziyet .cati { fill: var(--tas); }
-.vaziyet text { font-weight: 700; text-anchor: middle; dominant-baseline: central; }
-.vaziyet .blok-adi { font-size: 38px; fill: var(--murekkep); }
-.vaziyet .orman-adi { font-size: 30px; fill: var(--beyaz); text-anchor: start; paint-order: stroke; stroke: var(--yosun-koyu); stroke-width: 10; }
-.vaziyet .nokta text { font-size: 25px; }
-.vaziyet-yerler { display: grid; grid-template-columns: 1fr 1fr; gap: var(--b-8) var(--b-24); margin: var(--b-24) 0 0; padding: 0; list-style: none; counter-reset: yer; }
-.vaziyet-yerler li { counter-increment: yer; display: flex; gap: var(--b-12); line-height: 1.5; }
-.vaziyet-yerler li::before { content: counter(yer); flex: none; display: grid; place-items: center; width: var(--b-24); height: var(--b-24); border-radius: var(--kose-tam); background: var(--murekkep); color: var(--beyaz); font-size: var(--yazi-kucuk); font-weight: 700; }
-@media (min-width: 760px) { .vaziyet-yerler { grid-template-columns: repeat(3, 1fr); } }
+.vaziyet .arsa { fill: color-mix(in srgb, var(--yosun-koyu) 38%, var(--murekkep)); }
+.vaziyet .park { fill: color-mix(in srgb, var(--yosun) 62%, var(--murekkep)); stroke: var(--yosun-acik); stroke-opacity: .35; stroke-width: 1.5; }
+.vaziyet :is(.patika, .alle, .yuruyus) { stroke: color-mix(in srgb, var(--tas) 62%, var(--yosun-koyu)); stroke-width: 4; }
+.vaziyet .yuruyus { stroke-width: 6; }
+.vaziyet .alle { stroke-width: 13; stroke-linecap: butt; }
+.vaziyet .meydan { fill: color-mix(in srgb, var(--tas) 62%, var(--yosun-koyu)); }
+.vaziyet .cevre-kenar { stroke-width: 34; }
+.vaziyet .cevre-yolu { stroke-width: 26; }
+.vaziyet .cevre-serit { stroke-width: 1.8; stroke-dasharray: 12 10; }
+.vaziyet .rampa { stroke: color-mix(in srgb, var(--beton) 55%, var(--murekkep)); stroke-width: 22; stroke-linecap: butt; }
+.vaziyet .rampa-cizgi { stroke: var(--murekkep); stroke-width: 14; stroke-dasharray: 2 6; stroke-linecap: butt; }
+.vaziyet .oyun { fill: color-mix(in srgb, var(--safran) 42%, var(--yosun-koyu)); }
+.vaziyet .oyun-ic { fill: none; stroke: var(--beyaz); stroke-opacity: .4; stroke-width: 1.5; stroke-dasharray: 4 5; }
+.vaziyet :is(.tac-golge, .golge) { fill: var(--murekkep); fill-opacity: .5; }
+.vaziyet .tac { stroke: var(--murekkep); stroke-opacity: .28; stroke-width: 1; }
+.vaziyet .t0 { fill: var(--yosun); }
+.vaziyet .t1 { fill: color-mix(in srgb, var(--yosun) 78%, var(--yosun-acik)); }
+.vaziyet .t2 { fill: color-mix(in srgb, var(--yosun) 55%, var(--yosun-koyu)); }
+.vaziyet .govde { fill: var(--tas); }
+.vaziyet .balkon { fill: color-mix(in srgb, var(--safran) 38%, var(--beton)); }
+.vaziyet .ince-cizgi { stroke: var(--murekkep); stroke-opacity: .22; stroke-width: 1.2; }
+.vaziyet .blok-adi { font: 400 34px var(--aile-baslik); fill: var(--murekkep); text-anchor: middle; dominant-baseline: central; }
+.vaziyet .yol-adi { font-size: 14px; }
+.vaziyet .orman-adi { font-size: 38px; }
+.vaziyet .yon text { font-size: 14px; }
+.vaziyet .nokta circle { r: 16px; }
+.vaziyet .nokta .hale { r: 30px; }
+.vaziyet .nokta text { font-size: 17px; }
+.vaziyet .nokta.secili circle:not(.hale) { r: 20px; }
+@media (max-width: 759px) { .vaziyet .nokta circle:not(.hale) { r: 25px; } .vaziyet .nokta.secili circle:not(.hale) { r: 29px; } .vaziyet .nokta text { font-size: 28px; } .vaziyet .nokta.secili text { font-size: 30px; } .vaziyet .blok-adi { font-size: 42px; } }
 .kunye > div { display: flex; justify-content: space-between; gap: var(--b-24); padding-block: var(--b-12); border-top: var(--ince) solid var(--cizgi); }
 .kunye > :last-child { border-bottom: var(--ince) solid var(--cizgi); }
 .kunye dt { flex: none; color: var(--beton-koyu); }

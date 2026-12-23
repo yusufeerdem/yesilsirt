@@ -109,3 +109,6 @@ Metin satırı en çok 68 karakter. Büyük harfli etiket yok; tek istisna logod
 - Her bölümü ortalamak, üç eş kartı her yere koymak, renkli geçiş ve parlama efektleri
 - İki yana yaslı uzun paragraflar, gölgeli kartlar, büyük harfli etiketler
 - Gerçek bir kişinin, şirketin ya da markanın adı, logosu, metni veya fotoğrafı
+
+## Vaziyet planı
+Proje sayfasındaki plan `kaynak/vaziyet.mjs` ile çizilir ve konum haritasıyla aynı dili kullanır: mürekkep zemin, ağaçlı orman, taş renkli bloklar, safran seçim. Yanındaki liste konum listesiyle aynı bileşendir; seçilen yer planda çizilir, açılışta yürüyüş yolu seçilidir.

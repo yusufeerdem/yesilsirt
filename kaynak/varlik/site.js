@@ -115,7 +115,7 @@
       });
     }));
     hepsi('.nokta', harita).forEach((n) => n.addEventListener('click', () => sec(n.dataset.yer)));
-    sec('1'); // açılışta orman girişinin yolu görünür
+    sec(harita.dataset.harita || '1'); // açılışta: konumda orman girişi, vaziyet planında yürüyüş yolu
   }
 
   // İletişim: ofis şu an açık mı (İstanbul saatiyle)

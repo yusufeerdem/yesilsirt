@@ -1,7 +1,8 @@
 // Veriden üretilen bölümler. Sayfada {{bolum:ad}} ile çağrılır.
-import { tipler, satis, bloklar, toplamIlerleme, onaylandi, otopark, satisOfisi, yakinYerler, planlar, vaziyetYerleri, santiye, santiyeOnaylandi, guncelleme, iletisim } from './veri.mjs';
+import { tipler, satis, bloklar, toplamIlerleme, onaylandi, otopark, satisOfisi, yakinYerler, planlar, santiye, santiyeOnaylandi, guncelleme, iletisim } from './veri.mjs';
 import { odaGorselleri, disGorseller } from './gorseller.mjs';
 import { harita } from './harita.mjs';
+import { vaziyet, vaziyetListesi } from './vaziyet.mjs';
 import { simge } from './simgeler.mjs';
 import { cizimler } from './varlik/canli.mjs';
 
@@ -88,23 +89,8 @@ export const bolumler = {
 
   // Proje sayfası
   dagilim: () => { const enCok = Math.max(...tipler.map((t) => t.adet)); return tipler.map((t) => `<li><span><b>${t.ad}</b> ${t.oda}</span><span class="cubuk"><span style="width:${t.adet / enCok * 100}%"></span></span><b>${t.adet}</b></li>`).join(''); },
-  vaziyet: () => {
-    const agaclar = (liste, r) => liste.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
-    const orman = []; for (let i = 0; i < 74; i++) { const x = (i * 618.03) % 1000; orman.push([Math.round(x), Math.round(8 + (i * 37.7) % 78 - 12 * Math.sin(x / 160))]); };
-    const blok = [['A', 150, 420, -12], ['B', 300, 300, -12], ['C', 455, 205, -8], ['D', 640, 200, 6], ['E', 800, 290, 14], ['F', 860, 430, 14]];
-    const nokta = [[500, 612], [250, 548], [560, 388], [404, 470], [690, 470], [300, 454]];
-    return `<svg class="vaziyet" viewBox="0 0 1000 660" role="img" aria-label="Şematik vaziyet planı: altı blok yarım halka biçiminde, ortada park, kuzeyde orman, güneyde site girişi">
-<rect class="arsa" width="1000" height="660"/><path class="orman" d="M0 0H1000V118C860 74 700 140 520 104S180 70 0 128z"/><g class="orman-agac">${agaclar(orman, 20)}</g>
-<path class="egim" d="M0 212C200 150 330 180 520 160S840 150 1000 200M0 300C160 250 300 220 520 215S860 240 1000 290M0 390C120 340 200 330 260 320M1000 380C960 350 930 340 900 330"/>
-<path class="park" d="M250 480C250 350 390 300 530 300S790 350 790 470 700 560 520 560 250 570 250 480z"/>
-<path class="yuruyus" d="M500 590C300 580 280 480 340 410S480 330 580 340 760 400 730 480 640 540 560 500 440 420 520 400"/>
-<path class="cadde" d="M0 640C260 612 620 646 1000 606"/><path class="cadde ince" d="M500 622V570M250 632V500C230 470 220 460 206 452"/>
-<circle class="oyun" cx="690" cy="470" r="38"/><circle class="oyun" cx="470" cy="372" r="24"/><rect class="spor" x="300" y="410" width="76" height="44" rx="4"/>
-<g class="park-agac">${agaclar([[450, 520], [610, 450], [640, 370], [410, 380], [560, 535], [300, 510], [755, 420], [600, 300], [380, 540], [520, 460], [700, 545], [470, 440], [80, 480], [90, 330], [220, 250], [930, 330], [950, 520], [720, 270], [560, 268], [380, 262], [60, 560], [780, 565], [880, 560], [145, 560]], 15)}</g>
-${blok.map(([ad, x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})"><rect class="blok" x="-48" y="-36" width="96" height="72" rx="3"/><rect class="cati" x="-36" y="-25" width="72" height="50"/><text class="blok-adi">${ad}</text></g>`).join('')}
-${nokta.map(([x, y], i) => `<g class="nokta"><circle cx="${x}" cy="${y}" r="21"/><text x="${x}" y="${y}">${i + 1}</text></g>`).join('')}<text class="orman-adi" x="40" y="60">Orman</text></svg>`;
-  },
-  vaziyetYerleri: () => vaziyetYerleri.map((y) => `<li>${y}</li>`).join(''),
+  vaziyet,
+  vaziyetYerleri: vaziyetListesi,
 
   // Şantiye durumu sayfası
   santiyeTaslak: () => (santiyeOnaylandi ? '' : '<span class="taslak">Örnek değer, onay bekliyor</span>'),

@@ -5,10 +5,10 @@ import { yakinYerler } from './veri.mjs';
 const EN = 640, BOY = 560;
 let tohum = 7;
 const rast = () => { tohum = (tohum * 16807) % 2147483647; return tohum / 2147483647; };
-const y1 = (n) => Math.round(n * 10) / 10;
+export const y1 = (n) => Math.round(n * 10) / 10;
 
 // Yol tarifi: [başlangıç, kübik parçalar...] → sık noktalar
-const egri = (bas, ...parcalar) => {
+export const egri = (bas, ...parcalar) => {
   const nokta = [bas]; let p = bas;
   parcalar.forEach(([a, b, c]) => {
     for (let i = 1; i <= 40; i++) { const t = i / 40, u = 1 - t; nokta.push([0, 1].map((k) => u ** 3 * p[k] + 3 * u * u * t * a[k] + 3 * u * t * t * b[k] + t ** 3 * c[k])); }
@@ -16,9 +16,9 @@ const egri = (bas, ...parcalar) => {
   });
   return nokta;
 };
-const duz = (a, b) => egri(a, [a, b, b]);
-const ciz = (n) => `M${n.map((p) => p.map(y1).join(' ')).join('L')}`;
-const uzak = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+export const duz = (a, b) => egri(a, [a, b, b]);
+export const ciz = (n) => `M${n.map((p) => p.map(y1).join(' ')).join('L')}`;
+export const uzak = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
 const anaYol = egri([-5, 440], [[120, 440], [200, 400], [300, 372]], [[400, 344], [420, 330], [470, 318]], [[520, 306], [600, 330], [645, 352]]);
 const cevreYolu = egri([-5, 541], [[180, 500], [420, 540], [645, 499]]);
@@ -81,7 +81,7 @@ const bloklar = [[362, 262, -12], [398, 248, -12], [434, 240, -10], [444, 276, 7
 // Projeden yerlere yol: ana yol üzerinden, gerekirse kola sapar
 const giris = [402, 340];
 const enYakin = (n, p) => n.reduce((e, q, i) => (uzak(q, p) < uzak(n[e], p) ? i : e), 0);
-const dilim = (n, a, b) => (a <= b ? n.slice(a, b + 1) : n.slice(b, a + 1).reverse());
+export const dilim = (n, a, b) => (a <= b ? n.slice(a, b + 1) : n.slice(b, a + 1).reverse());
 const tarifler = [null, 'orman', null, 'carsi', 'metro', null, 'hastane', 'hastane'].map((kol, i) => {
   const hedef = [yakinYerler[i].x, yakinYerler[i].y], bas = enYakin(anaYol, giris);
   if (!kol) return dilim(anaYol, bas, enYakin(anaYol, hedef));
