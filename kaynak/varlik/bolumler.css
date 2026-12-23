@@ -537,5 +537,5 @@ button.kare { cursor: zoom-in; }
 /* Açık zeminli bölümlerin arkasındaki saydam orman: sayfa kayarken ekranda sabit durur, bölümün dışına taşmaz */
 main > section:has(> .orman-doku) { position: relative; isolation: isolate; }
 .orman-doku { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
-.orman-doku::before { content: ""; display: block; position: sticky; top: 0; height: 100svh; background: url("dis/orman-doku-dikey.webp") center / cover no-repeat; }
-@media (min-width: 760px) { .orman-doku::before { background-image: url("dis/orman-doku.webp"); } }
+.orman-doku::before { content: ""; display: block; position: sticky; top: 0; height: 100svh; background: url("dis/orman-yamac-dikey.webp") center / cover no-repeat; }
+@media (min-width: 760px) { .orman-doku::before { background-image: url("dis/orman-yamac.webp"); } }
