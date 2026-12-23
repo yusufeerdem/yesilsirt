@@ -183,26 +183,12 @@ main { background: var(--tas); }
 .harita .zemin { fill: color-mix(in srgb, var(--murekkep) 94%, var(--beyaz)); }
 .harita .orman { fill: color-mix(in srgb, var(--yosun-koyu) 62%, var(--murekkep)); }
 .harita .yukselti { stroke: var(--beyaz); stroke-opacity: .07; stroke-width: 1; }
-.harita .yapilar { fill: var(--beyaz); fill-opacity: .1; }
-.harita .ara-yol { stroke: var(--beyaz); stroke-opacity: .2; stroke-width: 2.5; }
-.harita .kol-yol { stroke: color-mix(in srgb, var(--beton) 62%, var(--murekkep)); stroke-width: 4; }
-.harita .ana-yol { stroke: color-mix(in srgb, var(--beton) 85%, var(--murekkep)); stroke-width: 6.5; }
 .harita .cevre-kenar { stroke: var(--murekkep); stroke-width: 18; }
 .harita .cevre-yolu { stroke: color-mix(in srgb, var(--beton) 55%, var(--murekkep)); stroke-width: 13; }
 .harita .cevre-serit { stroke: var(--murekkep); stroke-width: 1.2; stroke-dasharray: 7 6; stroke-linecap: butt; }
-.harita .agac-golge { stroke: var(--murekkep); stroke-opacity: .55; stroke-width: 10; }
-.harita .agac { stroke-width: 9.5; }
-.harita .a0 { stroke: var(--yosun); }
-.harita .a1 { stroke: color-mix(in srgb, var(--yosun) 82%, var(--yosun-acik)); stroke-width: 8; }
-.harita .a2 { stroke: var(--yosun-koyu); stroke-width: 11; }
-.harita .parsel { fill: var(--safran); fill-opacity: .14; stroke: var(--safran); stroke-width: 1.5; }
-.harita .proje-parki { fill: var(--yosun); }
-.harita .bloklar rect { fill: var(--beyaz); }
 .harita text { font-family: var(--aile); font-weight: 500; fill: var(--beyaz); }
 .harita .yol-adi { font-size: 13px; font-weight: 500; fill-opacity: .92; dominant-baseline: central; paint-order: stroke; stroke: var(--murekkep); stroke-width: 2; stroke-linejoin: round; }
 .harita .orman-adi { font: 400 30px var(--aile-baslik); }
-.harita .proje-adi :is(rect, path) { fill: var(--beyaz); }
-.harita .proje-adi text { font-size: 15px; font-weight: 500; fill: var(--murekkep); text-anchor: middle; }
 .harita .yon path { fill: var(--beyaz); }
 .harita .yon text { font-size: 11px; text-anchor: middle; }
 .harita .tarif { stroke: var(--safran); stroke-width: 5; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
@@ -666,3 +652,19 @@ main > section:has(> .orman-doku) { position: relative; isolation: isolate; }
 @media (max-width: 759px) { .vaziyet .yol-adi { display: none; } }
 @media (max-width: 380px) { .ic-bosluk { padding: var(--b-16); } .kunye > div { gap: var(--b-12); } .kunye dd { overflow-wrap: anywhere; } }
 .film-penceresi video { background: transparent; border-radius: var(--kose); }
+
+/* Gerçek harita: OpenStreetMap karoları, site renklerine yaklaştırılmış */
+.gercek-harita { position: relative; z-index: 0; width: 100%; height: 420px; overflow: hidden; background: #E7EBE3; border-radius: var(--kose-buyuk); box-shadow: var(--golge); }
+.harita-bekle { position: absolute; inset: 0; display: grid; place-content: center; padding: var(--b-24); text-align: center; color: var(--beton-koyu); }
+.gercek-harita .leaflet-tile-pane { filter: saturate(.72) contrast(.95) sepia(.06); }
+.gercek-harita.leaflet-container { font: 400 .9375rem/1.4 var(--aile); letter-spacing: .015em; }
+.harita-no { display: grid; place-items: center; width: 100%; height: 100%; background: var(--murekkep); color: var(--beyaz); border: 2px solid var(--beyaz); border-radius: 50%; font-weight: 500; font-size: 1rem; box-shadow: 0 2px 8px rgba(18, 50, 42, .35); transition: background var(--gecis), color var(--gecis), scale var(--gecis); }
+.secili > .harita-no { background: var(--safran); color: var(--murekkep); scale: 1.2; }
+.harita-proje { position: absolute; left: 0; bottom: 0; translate: -50% 0; padding: 7px 14px; background: var(--yosun); color: var(--beyaz); border: 2px solid var(--beyaz); border-radius: var(--kose); font-weight: 500; white-space: nowrap; box-shadow: 0 6px 18px rgba(18, 50, 42, .4); }
+.harita-proje::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 12px; height: 12px; background: var(--yosun); border: solid var(--beyaz); border-width: 0 2px 2px 0; translate: -50% 0; rotate: 45deg; }
+.gercek-harita .leaflet-bar.leaflet-control a { width: 44px; height: 44px; line-height: 42px; color: var(--murekkep); font-size: 1.375rem; }
+.gercek-harita .leaflet-control-attribution { font-size: .75rem; }
+.gercek-harita .leaflet-control-attribution a, .harita-bekle a { color: var(--yosun); text-decoration: underline; }
+.harita-ipucu { position: absolute; z-index: 1000; left: 50%; top: var(--b-16); translate: -50% 0; padding: 6px 14px; background: var(--murekkep); color: var(--beyaz); border-radius: var(--kose); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--gecis); }
+.harita-ipucu.gorunur { opacity: 1; }
+@media (min-width: 1100px) { .gercek-harita { height: clamp(460px, 100svh - 180px, 680px); } .konum-izgara:not(.genis-harita) .gercek-harita { flex: 1; height: auto; min-height: 460px; } }

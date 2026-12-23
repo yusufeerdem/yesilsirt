@@ -126,7 +126,7 @@ Başlık cümle düzenindedir, sonunda nokta yoktur (ana sayfa sloganı dışın
 | Fotoğraf sahnesi | Solda dört ad, sağda çerçeveli fotoğraf (telefonda üstte). Seçilinin altında safran çizgi dolar; ötekiler %68 opaklık. Fotoğraflar 5 saniyede bir kendiliğinden geçer; safran çizgi dolarak süreyi gösterir. Ada dokununca o alan açılır ve 10 saniye kalır. Fotoğrafa dokunmak, fareyle üzerine gelmek ya da klavye odağı bekletir. Hareket azaltma açıksa kendiliğinden geçmez |
 | Bölüm başı | Solda `--yazi-buyuk` başlık, sağda en çok iki cümle ve bir bağlantı; telefonda alt alta |
 | Fotoğraflı kart | Tek kartta bir yanda fotoğraf, bir yanda küçük ad, başlık ve kısa metin; telefonda fotoğraf üstte |
-| Konum haritası | `kaynak/harita.mjs` çizer: mürekkep zemin, ağaçlı orman, yollar, yapılar. Seçilen yerin yolu projeden safran çizgiyle uzanır; açılışta orman girişi seçilidir |
+| Konum haritası | Gerçek harita: Leaflet ve OpenStreetMap (`kaynak/varlik/konum-harita.js`), renkleri hafifçe soldurulmuş. Seçilen yerin gerçek yolu safran çizilir; açılışta kent ormanı seçilidir. Altında "Temsili konum" notu kalır |
 | Yer listesi | Haritadakiyle aynı numara yuvarlak içinde, ad, altında tür ve süre, sağda büyük uzaklık; seçilinin üstünde safran çizgi |
 | Bilgi satırı | Girişte sloganın altında: ince açık çizgi, solda bir satır yazı, sağda düğme |
 | İkincil düğme | Şeffaf zemin, 1 px mürekkep kenar; koyu zeminde beyaz kenar |
@@ -190,7 +190,8 @@ Başlık cümle düzenindedir, sonunda nokta yoktur (ana sayfa sloganı dışın
 15. **Tek yazı tipi: Oswald (23 Aralık 2026).** Bütün sitede Oswald kullanılır. Dar bir yazı olduğu için gövde 18, küçük yazı 15 px oldu, eksi harf aralığı kaldırıldı.
 16. **Giriş videosunun ilk sahnesi (23 Aralık 2026).** Tek sıra bloklar yerine havadan görünümün akşam hâli geldi; altı blok her görselde parkın çevresinde.
 17. **Kat planları üç boyutlu (23 Aralık 2026).** Yukarıdan bakılan, mobilyalı görseller `araclar/kat_plani.py` ile Blender'da ücretsiz çizilir; ölçü `kaynak/veri.mjs`, eşya düzeni oda fotoğraflarından gelir (`araclar/kat_plani_esya.py`). Ardından `araclar/plan_yerlestir.py` çalışır. Plandaki odaya dokununca fotoğrafı açılır; köşedeki düğme planı büyütür.
-18. **Menü geniş ekranda da kapalı.** İlk ekran sade kalsın diye. Bedeli, iç sayfalara bir tık daha uzak olmaktır; Yaşam alanları, Daire tipleri ve Konum bölümlerindeki bağlantılar bunu karşılar.
+18. **Gerçek konum (23 Aralık 2026).** Hayali Kuzeykent yerine İstanbul, Çekmeköy; Numan Caddesi üstünde boş bir yamaç. Uzaklık ve yol çizgileri OpenStreetMap yol verisinden (`araclar/konum_verisi.py`). Proje hayali kaldığı için haritanın altında satılık konut olmadığı yazar.
+19. **Menü geniş ekranda da kapalı.** İlk ekran sade kalsın diye. Bedeli, iç sayfalara bir tık daha uzak olmaktır; Yaşam alanları, Daire tipleri ve Konum bölümlerindeki bağlantılar bunu karşılar.
 
 ## 12. Dosya düzeni
 
@@ -202,7 +203,7 @@ kaynak/
   kalip.html           her sayfanın iskeleti
   veri.mjs             bütün rakamlar ve örnek değerler
   bolumler.mjs         veriden üretilen bölümler
-  harita.mjs           konum haritasının çizimi
+  harita.mjs           konum haritasının kutusu, çizim yardımcıları
   gorseller.mjs        görsellerin alt metinleri
   simgeler.mjs         simge seti
   parcalar/            menüler, alt bilgi, talep formu ve paneli, logo

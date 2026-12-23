@@ -1,4 +1,4 @@
-// Vaziyet planı: arsanın koddan çizilen gece görünümü; konum haritasıyla aynı dil. Bloklar parkın çevresinde yarım halka.
+// Vaziyet planı: arsanın koddan çizilen gece görünümü. Bloklar parkın çevresinde yarım halka.
 // Yer numaraları vaziyetYerleri sırasıyladır; seçilen yerin vurgusu (.tarif) safran çizilir.
 import { vaziyetYerleri } from './veri.mjs';
 import { egri, ciz, uzak, y1 } from './harita.mjs';
@@ -59,7 +59,7 @@ const vurgu = [
   [ciz([...cadde.filter(([x]) => x < giris[0]), giris]) + ciz(alle)], [ciz(rampa)], [ciz(park) + 'z'], [ciz(yuruyus) + 'z'],
   [oyun.map(([x, y, r]) => daire([x, y], r)).join('')], [sporYolu, `translate(${spor.x} ${spor.y}) rotate(${spor.a})`],
 ];
-const bilgi = ['Kozalak Yolu tarafında', '360 araçlık', '22 dönüm', 'Parkın içinde halka', 'Parkın içinde iki alan', 'Parkın içinde'];
+const bilgi = ['Cadde tarafında', '360 araçlık', '22 dönüm', 'Parkın içinde halka', 'Parkın içinde iki alan', 'Parkın içinde'];
 
 export const vaziyet = () => `<svg class="harita vaziyet" viewBox="0 0 ${EN} ${BOY}" role="img" aria-label="Şematik vaziyet planı: altı blok yarım halka biçiminde, ortada park, kuzeyde orman, güneyde site girişi">
 <defs><clipPath id="vaziyet-kirp"><rect width="${EN}" height="${BOY}"/></clipPath><path id="cadde-adi" d="${ciz(cadde)}"/></defs>
@@ -72,7 +72,7 @@ ${oyun.map(([x, y, r]) => `<circle class="oyun" cx="${x}" cy="${y}" r="${r}"/><c
 <path class="tac-golge" d="${tac(agaclar, 2.5)}"/>${[0, 1, 2].map((i) => `<path class="tac t${i}" d="${tac(agaclar.filter((q) => q.ton === i))}"/>`).join('')}
 <g class="spor" transform="translate(${spor.x} ${spor.y}) rotate(${spor.a})"><path class="golge" d="M-36 -18h78v44h-78z"/><path class="govde" d="${sporYolu}"/><path class="ince-cizgi" d="M-26 -22v44M-13 -22v44M0 -22v44M13 -22v44M26 -22v44"/></g>
 ${bloklar.map(({ ad, x, y, a }) => `<g class="yapi" transform="translate(${y1(x)} ${y1(y)})"><g transform="rotate(${y1(a)})"><path class="golge" d="M-52 -19H60V32H-52z"/><path class="balkon" d="M-50 -29h30v58h-30zM-15 -29h30v58h-30zM20 -29h30v58h-30z"/><path class="govde" d="M-56 -23H56V23H-56z"/><path class="ince-cizgi" d="M-51 -18H51V18H-51zM-42 -8h14v16h-14zM28 -8h14v16h-14z"/></g><text class="blok-adi">${ad}</text></g>`).join('')}
-<text class="yol-adi"><textPath href="#cadde-adi" startOffset="560">Kozalak Yolu</textPath></text><text x="46" y="70" class="orman-adi">Orman</text>
+<text class="yol-adi"><textPath href="#cadde-adi" startOffset="560">Numan Caddesi</textPath></text><text x="46" y="70" class="orman-adi">Orman</text>
 ${vurgu.map(([d, t], i) => `<path class="tarif" data-yer="${i}" pathLength="1" d="${d}"${t ? ` transform="${t}"` : ''}/>`).join('')}
 ${nokta.map(([x, y], i) => `<g class="nokta" data-yer="${i}"><g transform="translate(${y1(x)} ${y1(y)})"><circle class="hale" r="30"/><circle r="16"/><text>${i + 1}</text></g></g>`).join('')}
 <g class="yon" transform="translate(812 44)"><path d="M0 -20L8 8L0 3L-8 8z"/><text y="27">K</text></g></g></svg>`;

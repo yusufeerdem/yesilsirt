@@ -105,6 +105,8 @@
     const sec = (no) => {
       dugmeler.forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.yer === no)));
       hepsi('.nokta, .tarif', harita).forEach((n) => n.classList.toggle('secili', n.dataset.yer === no));
+      harita.dataset.secili = no ?? '';
+      harita.dispatchEvent(new CustomEvent('yer-secildi', { detail: no }));
     };
     dugmeler.forEach((d) => d.addEventListener('click', () => {
       sec(d.getAttribute('aria-pressed') === 'true' ? null : d.dataset.yer);

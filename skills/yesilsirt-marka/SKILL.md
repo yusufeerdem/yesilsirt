@@ -8,7 +8,7 @@ description: "Yeşilsırt Konutları (hayali konut projesi) için her türlü i�
 Yeşilsırt Konutları hayali bir konut projesidir ve portföy çalışması olarak kullanılır. Gerçek kişi, şirket, marka, logo, adres veya veri kullanılmaz. Rakamlar yalnızca bu dosyadan alınır; burada olmayan bir bilgi uydurulmaz, kullanıcıya sorulur.
 
 ## Proje bilgileri
-- Konum: hayali Kuzeykent ilçesi, Yeşilsırt mahallesi; ormana bakan hafif eğimli bir yamaç
+- Konum: temsili; İstanbul, Çekmeköy, Merkez Mahallesi, Numan Caddesi üstü. Ormana bakan hafif eğimli bir yamaç. Haritada "Temsili konum: proje hayalidir, burada satılık konut yoktur." yazar
 - 6 blok (A–F), toplam 312 konut
 - Toplam brüt konut alanı 35.472 m²; toplam inşaat alanı 51.434 m²
 - 22 dönüm park ve peyzaj alanı, kapalı otopark, çocuk oyun alanları, yürüyüş yolu, spor salonu
@@ -40,8 +40,8 @@ Toplam ilerleme: %55. Yüzdeler 23 Aralık 2026 tarihlidir; güncel değer Vaziy
 - Geliştirici firma: Yeşilsırt (hayali)
 - Satış ofisi: Pazartesi–Cumartesi 09.00–18.00, Pazar 10.00–17.00
 - Kapalı otopark: 360 araç
-- Adres: Yeşilsırt Mahallesi, Kozalak Yolu No: 1, Kuzeykent. E-posta: bilgi@yesilsirt.example. Telefon verilmez.
-- Yakın yerler: Yamaçbaşı otobüs durağı 250 m, Kozalak Yolu orman girişi 300 m, Kozalaklı İlkokulu 650 m, Sarnıçiçi Çarşısı 900 m, Sırtaltı metro istasyonu 1,4 km, Karaçal Anadolu Lisesi 1,8 km, Kuzeykent Yamaç Hastanesi 3,2 km, Kuzey çevre yolu bağlantısı 4,5 km
+- Adres: Merkez Mahallesi, Numan Caddesi, Çekmeköy, İstanbul (kapı numarası yazılmaz). E-posta: bilgi@yesilsirt.example. Telefon verilmez.
+- Yakın yerler (OpenStreetMap yol verisi): Çekmeköy Kent Ormanı 250 m, Numan Caddesi otobüs durağı 670 m, Serindere Yaşam Vadisi 890 m, Köroğlu Caddesi dükkânları 950 m, Çekmeköy İlkokulu ve Ortaokulu 2,5 km, M5 Çekmeköy metro istasyonu 4,1 km, Kuzey Marmara Otoyolu bağlantısı 5,9 km
 
 ## Renkler
 | Ad | Değer | Kullanım |

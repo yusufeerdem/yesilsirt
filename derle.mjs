@@ -17,7 +17,7 @@ const sayfalar = [
   { ad: 'Proje', dosya: 'proje', koyuGiris: true, bolumlu: true, betik: 'nedenler', aciklama: 'Yeşilsırt Konutları\'nın yerleşimi, peyzajı ve sosyal olanakları.' },
   { ad: 'Daire tipleri', dosya: 'daire-tipleri', koyuGiris: true, bolumlu: true, aciklama: 'Fidan, Çınar, Meşe ve Sedir: brüt ve net m², adet ve başlangıç fiyatları.' },
   { ad: 'Şantiye durumu', dosya: 'santiye-durumu', bolumlu: true, aciklama: 'A\'dan F\'ye altı bloğun inşaat ilerlemesi ve plan durumu.' },
-  { ad: 'Konum', dosya: 'konum', koyuGiris: true, bolumlu: true, aciklama: 'Kuzeykent ilçesi, Yeşilsırt mahallesi: projenin yeri ve çevresi.' },
+  { ad: 'Konum', dosya: 'konum', koyuGiris: true, bolumlu: true, aciklama: 'Çekmeköy, İstanbul: projenin temsili yeri, yakın yerler ve uzaklıklar.' },
   { ad: 'İletişim', dosya: 'iletisim', bolumlu: true, aciklama: 'Yeşilsırt Konutları için bilgi talebi ve satış ofisi.' },
 ];
 
@@ -69,7 +69,7 @@ function derle(sayfa) {
     'baglantilar:kisa': baglantilar(sayfalar.slice(1), sayfa),
     'baglantilar:tam': baglantilar(sayfalar, sayfa),
     'satis-ofisi': bolumler.ofis(),
-    'ek-betik': sayfa.bolumlu ? `\n${bolumler.tamEkran()}\n<script src="varlik/kaydirici.js"></script>${sayfa.betik ? `\n<script src="varlik/${sayfa.betik}.js"></script>` : ''}` : '',
+    'ek-betik': sayfa.bolumlu ? `\n${bolumler.tamEkran()}\n<script src="varlik/kaydirici.js"></script>${/bolum:harita/.test(oku('sayfalar', `${sayfa.dosya}.html`)) ? '\n<script defer src="varlik/konum-harita.js"></script>' : ''}${sayfa.betik ? `\n<script src="varlik/${sayfa.betik}.js"></script>` : ''}` : '',
     'ek-stil': sayfa.bolumlu ? '\n<link rel="stylesheet" href="varlik/bolumler.css">' : '',
   };
   const doldur = (metin) => metin.replace(/\{\{([^}]+)\}\}/g, (_, ad) => {
