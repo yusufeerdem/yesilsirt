@@ -3,15 +3,13 @@
   const bul = (secici, kok = document) => kok.querySelector(secici);
   const hepsi = (secici, kok = document) => [...kok.querySelectorAll(secici)];
 
-  // Üst menü yalnızca koyu girişi olan sayfada şeffaf başlar
+  // Üst menü yalnızca ana sayfada, girişin en üstünde şeffaftır
   const ustMenu = bul('.ust-menu');
-  if (ustMenu.classList.contains('koyu')) {
+  if (ustMenu.classList.contains('seffaf')) {
     const giris = bul('.giris');
     const ayarla = () => {
-      const kalan = giris.getBoundingClientRect().bottom;
-      ustMenu.classList.toggle('koyu', kalan > ustMenu.offsetHeight);
-      ustMenu.classList.toggle('kaydi', scrollY > 8);
-      document.documentElement.classList.toggle('giriste', kalan > innerHeight * .4);
+      ustMenu.classList.toggle('seffaf', scrollY < 24);
+      document.documentElement.classList.toggle('giriste', giris.getBoundingClientRect().bottom > innerHeight * .4);
     };
     addEventListener('scroll', ayarla, { passive: true });
     ayarla();
@@ -35,10 +33,9 @@
     if (olay.target === pencere || olay.target.closest('[data-kapat]')) pencere.close();
   }));
 
-  // Ekran genişleyince telefon menüsü açık kalmasın
-  matchMedia('(min-width: 1100px)').addEventListener('change', (olay) => {
-    if (olay.matches) bul('#telefon-menusu').close();
-  });
+  // Sayfadaki talep formu ekrana gelince telefondaki sabit "Bilgi alın" düğmesi çekilir
+  const sayfaFormu = bul('main .talep-formu');
+  if (sayfaFormu) new IntersectionObserver(([g]) => document.documentElement.classList.toggle('formda', g.isIntersecting), { rootMargin: '0px 0px -10% 0px' }).observe(sayfaFormu.parentElement);
 
   // Talep formu
   const kurallar = {

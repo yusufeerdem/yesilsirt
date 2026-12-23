@@ -53,7 +53,7 @@ Toplam ilerleme: %54. Altı blok aynı anda başladı, planlanan bitişler Şuba
 | Kiremit | #B5452E | Yalnızca hata ve gecikme |
 
 ## Yazı ve şekil
-- Yazı tipi: Manrope (tek aile)
+- Yazı tipi: başlıklarda ve büyük rakamlarda Libre Caslon Display (28 px ve üstü), geri kalan her şeyde Manrope
 - Köşeler 6 px; gölge yok, ayırma için ince çizgi
 - Emoji yok, büyük harfli etiket yok
 

@@ -1,4 +1,4 @@
-/* Ana sayfa: giriş videosu, sosyal olanaklar, sayaçlar.
+/* Ana sayfa: giriş videosu, tanıtım filmi, yaşam alanları, daire tipleri.
    Video HTML içindeki autoplay ile kendiliğinden başlar; bu kod yalnızca gerektiğinde durdurur ya da yeniden başlatır. */
 {
   const video = document.querySelector('video.giris-gorsel');
@@ -131,92 +131,51 @@
   pencere.addEventListener('close', () => film.pause());
 }
 
-/* Neden Yeşilsırt: geniş ekranda sahne sabit kalır, kaydıkça sıradaki maddenin kanıtı görünür.
-   Hareket azaltma açıksa geçiş aynı yerde, animasyonsuz olur. Dar ekranda düzen CSS ile alt altadır. */
+/* Yaşam alanları: sahne sabit kalır, sayfa kaydıkça sıradaki alanın fotoğrafı gelir. Ada basınca o alana gidilir. */
 {
-  const bolum = document.querySelector('[data-nedenler]');
-  const maddeler = [...bolum.querySelectorAll('ol > li')].filter((l) => l.querySelector('.kanit'));
-  const sahne = bolum.querySelector('.nedenler-sahne');
-  const genis = matchMedia('(min-width: 1100px) and (min-height: 620px)');
+  const bolum = document.querySelector('[data-sahne]');
+  const sahne = bolum.querySelector('.sahne');
+  const alanlar = [...bolum.querySelectorAll('.alanlar li')];
+  const resimler = [...bolum.querySelectorAll('.sahne-foto img')];
   const azalt = matchMedia('(prefers-reduced-motion: reduce)');
   bolum.classList.add('sabit');
-  const yol = () => bolum.offsetHeight - sahne.offsetHeight;
   const ustBosluk = () => parseFloat(getComputedStyle(sahne).top) || 0;
+  const yol = () => bolum.offsetHeight - sahne.offsetHeight;
+  const sec = (sira) => {
+    alanlar.forEach((x, i) => {
+      x.classList.toggle('etkin', i === sira);
+      x.querySelector('button').setAttribute('aria-pressed', String(i === sira));
+    });
+    resimler.forEach((x, i) => x.classList.toggle('etkin', i === sira));
+  };
   let bekliyor = false;
   const isle = () => {
     bekliyor = false;
-    if (!genis.matches) return;
     const oran = (ustBosluk() - bolum.getBoundingClientRect().top) / yol();
-    const sira = Math.min(maddeler.length - 1, Math.max(0, Math.floor(oran * maddeler.length)));
-    maddeler.forEach((x, i) => x.classList.toggle('etkin', i === sira));
+    sec(Math.min(alanlar.length - 1, Math.max(0, Math.floor(oran * alanlar.length))));
   };
   const iste = () => { if (!bekliyor) { bekliyor = true; requestAnimationFrame(isle); } };
-  const git = (i) => scrollTo({ top: scrollY + bolum.getBoundingClientRect().top - ustBosluk() + yol() * (i + .5) / maddeler.length, behavior: azalt.matches ? 'instant' : 'smooth' });
-  maddeler.forEach((x, i) => {
-    // Listeden seçilebilir; klavyeyle gelinen bağlantının kanıtı da öne gelir
-    x.querySelector('.neden-metni').addEventListener('click', () => { if (genis.matches && !x.classList.contains('etkin')) git(i); });
-    x.addEventListener('focusin', () => { if (genis.matches && !x.classList.contains('etkin')) git(i); });
-  });
+  alanlar.forEach((x, i) => x.querySelector('button').addEventListener('click', () => scrollTo({
+    top: scrollY + bolum.getBoundingClientRect().top - ustBosluk() + yol() * (i + .5) / alanlar.length,
+    behavior: azalt.matches ? 'instant' : 'smooth',
+  })));
   addEventListener('scroll', iste, { passive: true });
   addEventListener('resize', iste);
   isle();
-}
-
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-  const bul = (secici, kok = document) => kok.querySelector(secici);
-  const hepsi = (secici, kok = document) => [...kok.querySelectorAll(secici)];
-  const sinirla = (x) => Math.min(1, Math.max(0, x));
-  document.documentElement.classList.add('hareketli');
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
-
-  /* Sosyal olanaklar: ortadaki adımın görseli gösterilir */
-  const hikaye = bul('[data-hikaye]');
-  const adimlar = hepsi('.hikaye-adimlar li', hikaye);
-  const gorseller = hepsi('.hikaye-gorsel img', hikaye);
-  // Görseller bölüme yaklaşınca iner; ilk açılışta videonun hızını kesmez
+  // Fotoğraflar bölüme yaklaşınca iner; ilk açılışta videonun hızını kesmez
   const yakin = new IntersectionObserver(([g]) => {
     if (!g.isIntersecting) return;
-    gorseller.forEach((x) => { x.loading = 'eager'; });
+    resimler.forEach((x) => { x.loading = 'eager'; });
     yakin.disconnect();
   }, { rootMargin: '150% 0px' });
-  yakin.observe(hikaye);
+  yakin.observe(bolum);
+}
 
-  const isle = () => {
-    const cizgi = innerHeight * (innerWidth < 1100 ? .72 : .55);
-    let etkin = 0;
-    adimlar.forEach((a, i) => { if (a.getBoundingClientRect().top < cizgi) etkin = i; });
-    [adimlar, gorseller].forEach((l) => l.forEach((x, i) => x.classList.toggle('etkin', i === etkin)));
-  };
-  let bekliyor = false;
-  const iste = () => {
-    if (bekliyor) return;
-    bekliyor = true;
-    requestAnimationFrame(() => { bekliyor = false; isle(); });
-  };
-  addEventListener('scroll', iste, { passive: true });
-  addEventListener('resize', iste);
-  isle();
-
-  /* Rakamlar sayarak gelir, daire kartları sırayla belirir */
-  const say = (oge) => {
-    const son = Number(oge.textContent);
-    const ilk = Number(oge.dataset.say);
-    const basla = performance.now();
-    const adim = (an) => {
-      const t = sinirla((an - basla) / 1400);
-      oge.textContent = Math.round(ilk + (son - ilk) * (1 - (1 - t) ** 3));
-      if (t < 1) requestAnimationFrame(adim);
-    };
-    requestAnimationFrame(adim);
-  };
-  const gozcu = new IntersectionObserver((girenler) => girenler.forEach(({ isIntersecting, target }) => {
-    if (!isIntersecting) return;
-    gozcu.unobserve(target);
-    if (target.dataset.say) say(target); else target.classList.remove('sirada');
-  }), { rootMargin: '0px 0px -10% 0px' });
-  hepsi('[data-say]').forEach((o) => gozcu.observe(o));
-  hepsi('.daire').forEach((o) => {
-    if (o.getBoundingClientRect().top > innerHeight) o.classList.add('sirada');
-    gozcu.observe(o);
-  });
+/* Daire tipleri: üzerine gelinen ya da klavyeyle seçilen tipin fotoğrafı görünür */
+{
+  const kok = document.querySelector('[data-tipler]');
+  const resimler = [...kok.querySelectorAll('.tip-foto img')];
+  kok.querySelectorAll('.tip-satirlari a').forEach((satir, sira) => ['pointerenter', 'focus'].forEach((olay) => satir.addEventListener(olay, () => {
+    resimler.forEach((x, i) => { if (i === sira) x.loading = 'eager'; x.classList.toggle('etkin', i === sira); });
+  })));
 }

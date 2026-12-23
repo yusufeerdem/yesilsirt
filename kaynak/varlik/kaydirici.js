@@ -44,8 +44,6 @@
     hepsi('[data-adim]', kok).forEach((d) => d.addEventListener('click', () => git(sira + Number(d.dataset.adim))));
     hepsi('[data-git]', kok).forEach((d) => d.addEventListener('click', () => {
       git(Number(d.dataset.git));
-      // Telefonda "Kat planını görün" düğmesine basınca plan menünün altında kalmasın
-      if (d.closest('.daire')) serit.scrollIntoView({ block: 'nearest', behavior: sakin.matches ? 'auto' : 'smooth' });
     }));
     serit.addEventListener('keydown', (olay) => {
       const adim = { ArrowLeft: -1, ArrowRight: 1 }[olay.key];
@@ -76,12 +74,4 @@
       if (adim) { olay.preventDefault(); acikGit(adim); }
     });
   }
-
-  // Ana sayfadaki oda sayısı süzgeci
-  const daireler = bul('.daireler');
-  hepsi('.suzgec button').forEach((dugme, _, dugmeler) => dugme.addEventListener('click', () => {
-    dugmeler.forEach((d) => d.setAttribute('aria-pressed', String(d === dugme)));
-    hepsi('.daire').forEach((kart) => { kart.hidden = Boolean(dugme.dataset.oda) && kart.dataset.oda !== dugme.dataset.oda; });
-    daireler.classList.toggle('tek', Boolean(dugme.dataset.oda));
-  }));
 }

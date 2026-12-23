@@ -13,8 +13,8 @@ const yayin = 'https://yusufeerdem.github.io';
 const altDizin = '/yesilsirt/';
 
 const sayfalar = [
-  { ad: 'Ana sayfa', dosya: 'index', koyuGiris: true, bolumlu: true, baslik: 'Yeşilsırt Konutları', aciklama: 'Ormana bakan yamaçta 6 blok, 312 konut ve 22 dönüm park. 1+1\'den 4+1\'e dört daire tipi, planlanan teslim 2028.' },
-  { ad: 'Proje', dosya: 'proje', bolumlu: true, aciklama: 'Yeşilsırt Konutları\'nın yerleşimi, peyzajı ve sosyal olanakları.' },
+  { ad: 'Ana sayfa', dosya: 'index', koyuGiris: true, bolumlu: true, betik: 'ana-sayfa', baslik: 'Yeşilsırt Konutları', aciklama: 'Ormana bakan yamaçta 6 blok, 312 konut ve 22 dönüm park. 1+1\'den 4+1\'e dört daire tipi, planlanan teslim 2028.' },
+  { ad: 'Proje', dosya: 'proje', bolumlu: true, betik: 'nedenler', aciklama: 'Yeşilsırt Konutları\'nın yerleşimi, peyzajı ve sosyal olanakları.' },
   { ad: 'Daire tipleri', dosya: 'daire-tipleri', bolumlu: true, aciklama: 'Fidan, Çınar, Meşe ve Sedir: brüt ve net m², adet ve başlangıç fiyatları.' },
   { ad: 'Şantiye durumu', dosya: 'santiye-durumu', bolumlu: true, aciklama: 'A\'dan F\'ye altı bloğun inşaat ilerlemesi ve plan durumu.' },
   { ad: 'Konum', dosya: 'konum', bolumlu: true, aciklama: 'Kuzeykent ilçesi, Yeşilsırt mahallesi: projenin yeri ve çevresi.' },
@@ -62,11 +62,12 @@ function derle(sayfa) {
     paylasim: paylasim(sayfa, baslik),
     aciklama: sayfa.aciklama,
     icerik: oku('sayfalar', `${sayfa.dosya}.html`),
-    'ust-menu-sinifi': sayfa.koyuGiris ? ' koyu' : '',
+    'ust-menu-sinifi': sayfa.koyuGiris ? ' seffaf' : '',
+    genislik: sayfa.koyuGiris ? ' genis' : '',
     'baglantilar:kisa': baglantilar(sayfalar.slice(1), sayfa),
     'baglantilar:tam': baglantilar(sayfalar, sayfa),
     'satis-ofisi': bolumler.ofis(),
-    'ek-betik': sayfa.bolumlu ? `\n${bolumler.tamEkran()}\n<script src="varlik/kaydirici.js"></script>${sayfa.koyuGiris ? '\n<script src="varlik/ana-sayfa.js"></script>' : ''}` : '',
+    'ek-betik': sayfa.bolumlu ? `\n${bolumler.tamEkran()}\n<script src="varlik/kaydirici.js"></script>${sayfa.betik ? `\n<script src="varlik/${sayfa.betik}.js"></script>` : ''}` : '',
     'ek-stil': sayfa.bolumlu ? '\n<link rel="stylesheet" href="varlik/bolumler.css">' : '',
   };
   const doldur = (metin) => metin.replace(/\{\{([^}]+)\}\}/g, (_, ad) => {

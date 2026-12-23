@@ -4,11 +4,12 @@ Yeşilsırt Konutları hayali bir projedir ve portföy çalışmasıdır. Bu dos
 
 ## 1. Yön
 
-Kurumsal güven, çağdaş mimarlık rahatlığı. Bilgi dolu ve düzenli; aynı zamanda sade, büyük görselli ve sakin.
+**Akşam ışığı.** Koyu, sinema gibi ve sakin: ekranı kaplayan fotoğraflar, büyük serif başlıklar, az söz. Güveni süs değil, somut bilgi verir.
 
-- Rakam ve bilgi öne çıkar: m², oda sayısı, teslim tarihi, ilerleme yüzdesi.
-- Tek yazı ailesi, tek ana renk, tek vurgu rengi.
-- Ayırmak için gölge değil, ince çizgi ve zemin farkı kullanılır.
+- Ana sayfa kısa bir hikâyedir; ayrıntı iç sayfalardadır. **Aynı bilgi ana sayfada iki kez geçmez.**
+- Ritim üç zeminden kurulur: mürekkep, tam ekran fotoğraf, taş. Mürekkep ağır basar, taş nefes aldırır.
+- İki yazı ailesi: başlıkta Libre Caslon Display, geri kalan her şeyde Manrope.
+- Tek ana renk, tek vurgu rengi. Gölge yok; ayırmak için ince çizgi ve zemin farkı.
 
 ## 2. Sayfalar
 
@@ -21,57 +22,79 @@ Kurumsal güven, çağdaş mimarlık rahatlığı. Bilgi dolu ve düzenli; aynı
 | Konum | `konum.html` | Nerede, neye yakın? |
 | İletişim | `iletisim.html` | Kime, nasıl ulaşırım? |
 
-Proje bilgi şeridi (4 kutu) Proje sayfasında, başlığın altındadır.
-
 Ayrıca `404.html`: bulunmayan adreslerde görünür, ana sayfaya döndürür.
 
 ### Ana sayfanın bölüm sırası
 
-1. Üst menü
-2. Giriş: ekranı dolduran sessiz video, en çok 8 kelimelik başlık, bir satır yazı, bir ana düğme
-3. Tanıtım filmi: ekrana gelince sessiz ve kendiliğinden başlar, başlatma düğmesi yoktur; sağ üstte yalnızca ses düğmesi. Filme dokunmak duraklatır. Telefonda da yataydır (rozetleri büyütülmüş sürüm, ekran genişliğinde). Altındaki düğme filmi tam ekran, sesli ve altyazı seçeneğiyle açar; dik telefonda orada dikey sürüm oynar. Hareket azaltma açıksa kendiliğinden başlamaz
-4. Proje hakkında: solda görsel, sağda en çok iki kısa paragraf
-5. Daire tipleri ve kat planları: süzgeç ve kartlar
-6. Rakamlarla proje: 312, 6 blok, 22 dönüm, 2028
-7. Sosyal olanaklar: 3 sütun, telefonda 2
-8. Neden Yeşilsırt: 3 numaralı madde, her biri kanıtıyla (yeşil alan fotoğrafı ve 70 m², fiyat tablosu, şantiye özeti). Taş zemin; geniş ekranda sahne sabit kalır, kaydıkça kanıt değişir; telefonda kanıt üstte, metin altta. Komşu bölümler (olanaklar, şantiye) beyazdır
-9. Şantiye durumu: blok blok ilerleme
-10. Galeri
-11. Konum: kodla çizilmiş harita ve yakın yerler
-12. Talep formu
-13. Alt bilgi
+| Sıra | Bölüm | Zemin | İçerik | Ayrıntısı |
+|---|---|---|---|---|
+| 1 | Giriş | Tam ekran video | "Sırtınızı ormana yaslayın.", ince çizgi, bir satır yazı, "Projeyi keşfedin" | |
+| 2 | Proje | Mürekkep | Kısa metin, dört rakam (312, 6, 22, 2028), tanıtım filmi, tek satır şantiye özeti | Proje, Şantiye durumu |
+| 3 | Yaşam alanları | Mürekkep ve tam ekran fotoğraf | Fotoğraf sahnesi, altında dört ad: Park, Yürüyüş yolu, Oyun alanı, Spor salonu | Proje |
+| 4 | Daire tipleri özeti | Taş | Dört tip: ad, oda, m², başlangıç fiyatı. Süzgeç ve kat planı yok | Daire tipleri |
+| | Balkon | Tam ekran fotoğraf | Yazısız ara | |
+| 5 | Konum özeti | Taş | Çizilmiş harita ve en yakın üç yer | Konum |
+| 6 | İletişim | Mürekkep | Talep formu, hemen altında alt bilgi | İletişim |
+
+Ana sayfadan çıkanlar ve yeni yerleri:
+
+| Çıkan | Yeni yeri |
+|---|---|
+| "Neden Yeşilsırt" ve üç kanıtı | Proje |
+| Galeri | Proje |
+| Blok blok ilerleme çubukları | Şantiye durumu (zaten orada) |
+| Süzgeç ve kat planı kartları | Daire tipleri (zaten orada) |
+| Uzun yakın yerler listesi | Konum (zaten orada) |
+
+**Tanıtım filmi:** ekrana gelince sessiz ve kendiliğinden başlar, başlatma düğmesi yoktur; sağ üstte yalnızca ses düğmesi. Filme dokunmak duraklatır. Telefonda da yataydır (rozetleri büyütülmüş sürüm, ekran genişliğinde). Altındaki düğme filmi tam ekran, sesli ve altyazı seçeneğiyle açar; dik telefonda orada dikey sürüm oynar. Hareket azaltma açıksa kendiliğinden başlamaz.
+
+### İç sayfalar
+
+Bilgi okunan yerlerdir, bu yüzden zemin çoğunlukla taş ve beyazdır. Akşam ışığı buraya başlık yazısıyla, aynı üst menüyle ve sayfa başına en çok bir tam ekran fotoğrafla taşınır. Proje bilgi şeridi (4 kutu) Proje sayfasında, başlığın altındadır.
 
 ## 3. Renkler
 
 | Değişken | Değer | Rol |
 |---|---|---|
-| `--murekkep` | `#1C2321` | Metin, koyu zemin |
-| `--yosun` | `#3F5A48` | Ana düğme, bağlantı, seçili durum, "Planda" |
+| `--murekkep` | `#1C2321` | Ana sayfanın ağırlıklı zemini; açık zeminde metin |
+| `--yosun` | `#3F5A48` | Açık zeminde ana düğme, bağlantı, seçili durum; "Planda". Mürekkep üstünde düğme olmaz, seçilmez |
 | `--yosun-koyu` | `#2F4537` | Ana düğmenin üzerine gelince |
-| `--tas` | `#EEF0EC` | Sayfa zemini |
-| `--beyaz` | `#FFFFFF` | Kart zemini, koyu zeminde metin |
+| `--tas` | `#EEF0EC` | Açık bölümlerin ve iç sayfaların zemini |
+| `--beyaz` | `#FFFFFF` | Koyu zeminde metin ve ana düğme; iç sayfalarda kart zemini |
 | `--beton` | `#9AA19B` | Koyu zeminde ikincil metin, ince çizgi |
 | `--beton-koyu` | `#59635C` | Açık zeminde ikincil metin |
 | `--cizgi` | `rgba(28, 35, 33, .12)` | Kart kenarı, ayırıcı |
 | `--cizgi-acik` | `rgba(255, 255, 255, .18)` | Koyu zeminde ayırıcı |
-| `--safran` | `#E0A526` | Tek vurgu: kısa çizgi, aktif sayı, "Riskli". Metin rengi olmaz |
+| `--safran` | `#E0A526` | Tek vurgu: seçili olanın üstündeki 2 px çizgi, "Riskli". Metin rengi olmaz |
 | `--kiremit` | `#B5452E` | Yalnızca hata ve "Gecikmiş" |
 
 Metin karşıtlığı en az 4,5:1, büyük metin 3:1. Durum rengi her zaman yazıyla birlikte gösterilir.
 
+Fotoğraf üstündeki yazının altında mürekkebe inen koyu perde bulunur. Perde süs değildir; yalnızca yazının okunması için, yalnızca yazının olduğu yerde kullanılır. Yazısız fotoğrafa perde konmaz.
+
 ## 4. Yazı
 
-Manrope (değişken). Telefon ile geniş ekran arasında `clamp()` ile akışkan büyür.
+| Aile | Değişken | Nerede |
+|---|---|---|
+| Libre Caslon Display (400) | `--aile-baslik` | 28 px ve üstü: başlıklar, daire ve alan adları, büyük rakamlar |
+| Manrope (değişken) | `--aile` | Gövde, menü, düğme, form, tablo, fiyat ve 28 px altındaki her başlık |
 
-| Değişken | Boyut | Satır | Kalınlık | Harf aralığı |
-|---|---|---|---|---|
-| `--yazi-ekran` | 44 → 88 px | 1,0 | 700 | -0,035em |
-| `--yazi-buyuk` | 32 → 56 px | 1,05 | 700 | -0,03em |
-| `--yazi-baslik` | 24 → 32 px | 1,15 | 700 | -0,02em |
-| `--yazi-kucuk-baslik` | 19 → 22 px | 1,3 | 600 | -0,01em |
-| `--yazi-govde` | 17 px | 1,65 | 400 | 0 |
-| `--yazi-kucuk` | 14 px | 1,5 | 500 | 0 |
-| `--yazi-rakam` | 40 → 64 px | 1,0 | 700 | -0,03em, eşit genişlikte rakam |
+Libre Caslon Display'in ince çizgileri küçük boyda kaybolur; **28 px altında kullanılmaz**. Tek kalınlığı vardır: kalın ya da eğik yazılmaz. Vurgu boyutla yapılır. Türkçe harfler ve ₺ için latin ve latin-ext dosyaları birlikte yüklenir; ikisi de siteden gelir (SIL Open Font License).
+
+| Değişken | Aile | Telefon → geniş | Satır | Kalınlık | Harf aralığı |
+|---|---|---|---|---|---|
+| `--yazi-ekran` | Caslon | 82 → 152 px | 0,95 | 400 | -0,015em |
+| `--yazi-buyuk` | Caslon | 58 → 104 px | 0,96 | 400 | -0,015em |
+| `--yazi-baslik` | Caslon | 36 → 56 px | 1,05 | 400 | -0,015em |
+| `--yazi-rakam` | Caslon | 56 → 88 px | 1,0 | 400 | -0,015em |
+| `--yazi-kucuk-baslik` | Manrope | 19 → 22 px | 1,3 | 600 | -0,01em |
+| `--yazi-govde` | Manrope | 17 px | 1,65 | 400 | 0 |
+| `--yazi-kucuk` | Manrope | 14 px | 1,5 | 500 | 0 |
+
+- Giriş sloganı 760 px üstünde tek satırdır, boyu ekranı doldurur: `min(152px, (100vw - 112px) / 8.9)`. Altında üç satırdır ve ekran genişliğinin %21'idir (390 px telefonda 82 px).
+- İç sayfalarda sayfa başlığı `--yazi-buyuk`, bölüm başlıkları `--yazi-baslik` olur; `--yazi-ekran` yalnızca ana sayfa girişindedir.
+- "m²" serif başlıkta yazılmaz; üst simge fazla büyük kalır. Gerekirse birim Manrope ile yazılır.
+- Alt alta gelen fiyat ve m² değerleri eşit genişlikte rakamla (Manrope, tabular-nums) yazılır.
 
 Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; tek istisna logodaki YEŞİLSIRT yazısıdır (harf aralığı 0,14em).
 
@@ -79,19 +102,26 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; 
 
 - Ölçek: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px (`--b-4` … `--b-128`)
 - Bölüm arası `--bolum`: telefonda 64, geniş ekranda 128 px
-- İçerik genişliği en çok 1240 px; kenar telefonda 20, 760 px üstünde 56 px (sağdaki 48 px'lik "Bilgi alın" sekmesi içeriği örtmesin)
+- Kenar telefonda 20, 760 px üstünde 56 px
+- Ana sayfada içerik iki kenar arasını doldurur, en çok 1600 px. İç sayfalarda en çok 1240 px
+- Tam ekran fotoğraf kenardan kenaradır, köşesi düzdür: geniş ekranda yaklaşık 760, telefonda 440 px yükseklik
+- Fotoğrafla ona bağlı metin arasında boşluk bırakılmaz; bölüm boşluğu yalnızca konu değişince konur
 - 12 sütun, ara 24 px; kırılma noktaları 760 ve 1100 px
 
 ## 6. Şekil
 
 - Köşe `--kose`: 6 px. `--kose-tam` (999 px) yalnızca yuvarlak ok ve menü düğmelerinde.
+- Tam ekran fotoğrafta köşe yuvarlanmaz.
 - Gölge yok.
 
 ## 7. Bileşenler
 
 | Bileşen | Kural |
 |---|---|
-| Ana düğme | Yosun zemin, beyaz yazı, 600, 48 px yükseklik, yanlarda 24 px |
+| Ana düğme, açık zemin | Yosun zemin, beyaz yazı, 600, 52 px yükseklik, yanlarda 28 px |
+| Ana düğme, koyu zemin | Beyaz zemin, mürekkep yazı, aynı ölçü; üzerine gelince taş |
+| Fotoğraf sahnesi | Tam ekran fotoğraf, altında yan yana dört ad (telefonda alt alta). Seçilinin üstünde 2 px safran çizgi, yazısı beyaz; ötekiler %65 opaklık. Ada dokununca ya da sayfa kaydıkça fotoğraf değişir. Klavyeyle de seçilir |
+| Bilgi satırı | Girişte sloganın altında: ince açık çizgi, solda bir satır yazı, sağda düğme |
 | İkincil düğme | Şeffaf zemin, 1 px mürekkep kenar; koyu zeminde beyaz kenar |
 | Sessiz bağlantı | Altı çizili, üzerine gelince çizgi kalınlaşır, ok işareti yok |
 | Alan | 48 px, 1 px çizgi, odakta yosun kenar, hata metni altında kiremit |
@@ -101,9 +131,9 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; 
 
 ### Ortak parçalar
 
-- **Üst menü:** 72 px, sabit. Ana sayfada girişin üstünde şeffaf; girişin sonuna gelince taş zemin ve ince alt çizgi. Diğer sayfalarda baştan taş zemin. 1100 px üstünde bağlantılar ve "Bilgi alın", altında "Menü" ve üç çizgi.
-- **Telefon menüsü:** tam ekran mürekkep zemin, büyük sayfa adları, "Kapat". Esc kapatır, odak içeride kalır, kapanınca düğmeye döner.
-- **Bilgi alın:** sağ kenarda dikey sekme, telefonda altta sabit düğme. Formu yan panelde açar.
+- **Üst menü:** solda iki çizgi ve "Menü", ortada logo, sağda "Bilgi alın". Geniş ekranda da böyledir; sayfa bağlantıları menünün içindedir. Telefonda logo solda, "Menü" sağdadır. Girişin üstünde şeffaf ve 104 px; kaydırınca 72 px, mürekkep zemin ve ince açık alt çizgi. İç sayfalarda baştan mürekkep zemin.
+- **Açılan menü:** her ekranda aynı; tam ekran mürekkep zemin, Libre Caslon Display ile büyük sayfa adları, "Kapat". Esc kapatır, odak içeride kalır, kapanınca düğmeye döner.
+- **Bilgi alın:** geniş ekranda üst menünün sağında, telefonda altta sabit düğme (girişte ve sayfadaki talep formu ekrandayken görünmez). Sağ kenardaki dikey sekme kalktı. Formu yan panelde açar.
 - **Talep formu:** hatalar alanın altında yazılır, odak ilk hataya gider. Sonuç metni yalnızca "Mesajınız alındı". Gönderilirken düğme "Gönderiliyor" yazar; gönderilemezse neden düğmenin üstünde yazılır ve alanlar dolu kalır.
 - **Alt bilgi:** mürekkep zemin; logo, kısa cümle, sayfa bağlantıları, satış ofisi saatleri, zorunlu not.
 
@@ -117,7 +147,9 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; 
 ## 9. Görseller
 
 - Fotogerçekçi mimari render: orta yükseklikte bloklar, açık taş cephe, ahşap ayrıntı, geniş balkon, orman manzarası, doğal ışık. Tabela, logo, okunur yazı yok.
-- Girişte 16:9 (telefonda 9:16), kartlarda 4:3. WebP; küçük 640 px, büyük 1152–1248 px, geniş akşam görünümü 1920 px.
+- Girişte 16:9 (telefonda 9:16), kartlarda 4:3. WebP; küçük 640 px, büyük 1152–1248 px.
+- Tam ekran kullanılan fotoğraf en az 1920 px, tercihen 2560 px geniştir. Yamaç, yürüyüş yolu, oyun alanı, spor salonu ve Sedir balkonu Real-ESRGAN ile büyütüldü; `-1920.webp` ve `-2560.webp` sürümleri vardır.
+- Aynı fotoğraf ana sayfada iki kez kullanılmaz.
 - İlk ekran dışında `loading="lazy"`, her görselde anlamlı alt metin.
 - Simgeler tek set: 24 px, çizgi, 1,5 px kalınlık. Emoji yok.
 
@@ -143,9 +175,12 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; 
 9. **Girişte üç video kendiliğinden döner.** Akşam yamaç, park yolu ve salon. Üçü tek dosyada yumuşak geçişle birleşik, sonu başına bağlı; böylece telefonda video değiştirirken takılma olmaz. Telefon için ayrı dikey sürüm var. Video HTML içindeki `autoplay` ile, sayfa inerken başlar; altındaki sabit görsel videonun ilk karesidir. İlk denemede kamera kaydırmaya bağlıydı; gerçek telefonda donduğu için bırakıldı. Video açılamazsa (düşük güç modu, hareket azaltma) görsel kalır.
     Üst ve alttaki koyu geçiş, videonun en açık karesinde bile menü yazısına 4,5:1, başlığa 3:1 karşıtlık verir.
     Giriş sade tutulur: bir başlık, bir satır, bir düğme. Oynatma düğmesi ve sayaç yoktur.
-10. **Hareket bilgi taşır.** Sosyal olanakların görseli metinle birlikte değişir, rakamlar sayarak gelir, ilerleme çubukları dolar. Hareket azaltma tercihi açıksa sayfa ilk sahneyle düz görünür. Sıradaki olanakların yazısı %65 opaklıkta bekler; daha soluğu 4,5:1 karşıtlığı sağlamaz.
+10. **Hareket bilgi taşır.** Yaşam alanlarının görseli metinle birlikte değişir, rakamlar sayarak gelir, ilerleme çubukları dolar. Hareket azaltma tercihi açıksa sayfa ilk sahneyle düz görünür. Sıradaki olanakların yazısı %65 opaklıkta bekler; daha soluğu 4,5:1 karşıtlığı sağlamaz.
 11. **Seçilen şey ekrana gelir.** Telefonda "Kat planını görün" düğmesi ve konum listesindeki yerler, plan ya da harita ekran dışındaysa sayfayı oraya kaydırır.
 12. **Yatay telefonda ölçü küçülür.** Giriş ekrana sığsın diye başlık `--yazi-buyuk` olur; olanak görseli ekranın en çok yarısını kaplar, yazıyı örtmez.
+13. **Yön: Akşam ışığı (23 Aralık 2026).** İki taslak karşılaştırıldı: açık zeminli "Orman defteri" ve koyu zeminli "Akşam ışığı". İkincisi seçildi. Neden: denetimde ana sayfa çok uzun, bölümler birbirinin aynısı ve yazı fazla nötr çıktı; büyük fotoğraf yalnızca girişteydi.
+14. **Tek yazı ailesi kuralı kalktı.** Başlıklar Libre Caslon Display oldu; metin Manrope kaldı.
+15. **Menü geniş ekranda da kapalı.** İlk ekran sade kalsın diye. Bedeli, iç sayfalara bir tık daha uzak olmaktır; Yaşam alanları, Daire tipleri ve Konum bölümlerindeki bağlantılar bunu karşılar.
 
 ## 12. Dosya düzeni
 
@@ -162,7 +197,7 @@ kaynak/
   parcalar/            menüler, alt bilgi, talep formu ve paneli, logo
   sayfalar/            yalnızca sayfaya özgü içerik
   varlik/              degiskenler.css, ortak.css, bolumler.css
-                       site.js, kaydirici.js, ana-sayfa.js
+                       site.js, kaydirici.js, ana-sayfa.js, nedenler.js
                        daire/, dis/, video/, yazi/
                        simge.svg, simge-180.png, paylasim.jpg
 site/                  yayımlanan sonuç (elle değiştirilmez)
