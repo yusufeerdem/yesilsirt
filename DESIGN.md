@@ -50,7 +50,7 @@ Ana sayfadan çıkanlar ve yeni yerleri:
 
 ### İç sayfalar
 
-Ana sayfayla aynı dili konuşur: koyu ya da fotoğraflı giriş, büyük serif başlık, solda başlık ve sağda kısa metinle açılan bölümler, sırayla gelen mürekkep ve taş zeminler. Taş bölümlerin arkasında saydam orman vardır (`orman-doku`, %20 yosun): sayfa kayarken yerinde durur, `derle.mjs` ekler. Beyaz zeminli bölüm yoktur; beyaz yalnızca form alanı, harita ve plan gibi yüzeylerdedir. Yan yana iki bölüm aynı zemini kullanmaz.
+Ana sayfayla aynı dili konuşur: koyu ya da fotoğraflı giriş, büyük serif başlık, solda başlık ve sağda kısa metinle açılan bölümler, sırayla gelen mürekkep ve taş zeminler. Taş bölümlerin arkasında saydam bir ladin ormanı vardır: karşı yamaca yukarıdan bakış, üstte sırt çizgisi (`orman-doku`, en çok %24 yosun; `araclar/orman_doku.c` ve `.py` çizer): sayfa kayarken yerinde durur, `derle.mjs` ekler. Beyaz zeminli bölüm yoktur; beyaz yalnızca form alanı, harita ve plan gibi yüzeylerdedir. Yan yana iki bölüm aynı zemini kullanmaz.
 
 | Sayfa | Giriş | Bölümler (zemin) |
 |---|---|---|
