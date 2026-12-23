@@ -8,19 +8,34 @@
     video.hidden = true;
   } else {
     const dikey = matchMedia('(max-width: 759px)');
-    let gorunur = true;
+    let gorunur = true, yedek = null;
+    // Düşük güç modunda iPhone videoyu engeller: aynı dosya hareketli görsel olarak hemen oynar ve öyle kalır.
+    // mp4 görselini yalnızca Safari açar; ötekilerde durağan görsel kalır, ilk dokunuşta video yeniden denenir.
+    const yedekAc = () => {
+      if (yedek) return;
+      yedek = new Image();
+      yedek.className = 'giris-gorsel';
+      yedek.alt = '';
+      yedek.onerror = () => yedek.remove();
+      yedek.src = video.currentSrc || video.querySelector(dikey.matches ? 'source' : 'source:last-of-type').src;
+      video.after(yedek);
+    };
     const oynat = () => {
-      if (gorunur && video.paused && !document.hidden) video.play().catch(() => { /* düşük güç modu: ilk dokunuşta yeniden denenir */ });
+      if (yedek?.isConnected) return;
+      if (gorunur && video.paused && !document.hidden) video.play().catch((hata) => { if (hata.name === 'NotAllowedError') yedekAc(); });
     };
     // Ekran döndürülünce ya da eski tarayıcı yanlış dosyayı seçince doğru sürüme geç
     const denetle = () => {
       const dogru = dikey.matches ? 'giris-dikey.mp4' : 'giris.mp4';
-      if (!video.currentSrc.includes(`/${dogru}`)) { video.src = `varlik/video/${dogru}`; oynat(); }
+      if (video.currentSrc.includes(`/${dogru}`)) return;
+      video.src = `varlik/video/${dogru}`;
+      if (yedek?.isConnected) yedek.src = video.src; else oynat();
     };
     dikey.addEventListener('change', denetle);
     if (video.readyState) denetle(); else video.addEventListener('loadedmetadata', denetle, { once: true });
     document.addEventListener('visibilitychange', oynat);
     addEventListener('touchend', oynat, { passive: true });
+    oynat();
     // Giriş ekrandan çıkınca video durur, pil harcamaz
     new IntersectionObserver(([g]) => { gorunur = g.isIntersecting; if (gorunur) oynat(); else video.pause(); }).observe(video);
   }
