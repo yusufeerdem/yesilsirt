@@ -69,10 +69,10 @@ Ana sayfayla aynı dili konuşur: koyu ya da fotoğraflı giriş, büyük serif 
 | Değişken | Değer | Rol |
 |---|---|---|
 | `--murekkep` | `#1C2321` | Ana sayfanın ağırlıklı zemini; açık zeminde metin |
-| `--yosun` | `#3F5A48` | Açık zeminde ana düğme, bağlantı, seçili durum; "Planda". Mürekkep üstünde düğme olmaz, seçilmez |
+| `--yosun` | `#3F5A48` | Açık zeminde ana düğme, bağlantı, seçili durum; "Planda". Mürekkep üstünde düğme olarak yalnızca telefondaki sabit "Bilgi alın" ve filmin ses düğmesi |
 | `--yosun-koyu` | `#2F4537` | Ana düğmenin üzerine gelince |
-| `--tas` | `#EEF0EC` | Açık bölümlerin ve iç sayfaların zemini |
-| `--beyaz` | `#FFFFFF` | Koyu zeminde metin ve ana düğme; iç sayfalarda kart zemini |
+| `--tas` | `#EEF0EC` | Açık bölümlerin zemini |
+| `--beyaz` | `#FFFFFF` | Koyu zeminde metin ve ana düğme; form alanı, harita ve plan yüzeyi |
 | `--beton` | `#9AA19B` | Koyu zeminde ikincil metin, ince çizgi |
 | `--beton-koyu` | `#59635C` | Açık zeminde ikincil metin |
 | `--cizgi` | `rgba(28, 35, 33, .12)` | Kart kenarı, ayırıcı |
@@ -98,7 +98,7 @@ Libre Caslon Display'in ince çizgileri küçük boyda kaybolur; **28 px altınd
 | Değişken | Aile | Telefon → geniş | Satır | Kalınlık | Harf aralığı |
 |---|---|---|---|---|---|
 | `--yazi-ekran` | Caslon | 58 → 120 px | 0,95 | 400 | -0,015em |
-| `--yazi-buyuk` | Caslon | 48 → 96 px | 0,96 | 400 | -0,015em |
+| `--yazi-buyuk` | Caslon | 48 → 96 px | 0,98 | 400 | -0,015em |
 | `--yazi-baslik` | Caslon | 36 → 56 px | 1,05 | 400 | -0,015em |
 | `--yazi-rakam` | Caslon | 56 → 88 px | 1,0 | 400 | -0,015em |
 | `--yazi-kucuk-baslik` | Manrope | 19 → 22 px | 1,3 | 600 | -0,01em |

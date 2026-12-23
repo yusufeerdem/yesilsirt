@@ -22,12 +22,12 @@ Proje bilgileri, renkler ve üslup `yesilsirt-marka` skill'indedir; önce onu ok
 6. **Konum özeti (taş):** kodla çizilmiş harita (gerçek harita kullanılmaz) ve en yakın üç yer.
 7. **İletişim (mürekkep):** talep formu: ad, telefon, e-posta, daire tipi, mesaj, izin kutuları. Gönderince yalnızca "Mesajınız alındı".
 8. **Alt bilgi (mürekkep):** logo, kısa cümle, sayfa bağlantıları, satış ofisi saatleri, hayali proje notu.
-- "Bilgi alın" formu yan panelde açar: geniş ekranda üst menüde, telefonda altta sabit düğme. Yan kenarda sekme yok.
+- "Bilgi alın" formu yan panelde açar: geniş ekranda üst menüde, telefonda altta sabit düğme. Sabit düğme girişte ve sayfadaki form ekrandayken gizlenir. Yan kenarda sekme yok.
 
 ## İç sayfalar
 Ana sayfayla aynı dil: koyu ya da fotoğraflı giriş, büyük serif başlık, sırayla gelen mürekkep ve taş zeminler. Beyaz zeminli bölüm yok; yan yana iki bölüm aynı zemini kullanmaz. Aşağıdaki bölümler ana sayfada tekrarlanmaz.
 - **Proje:** cephe fotoğraflı giriş; rakamlar ve tip dağılımı, vaziyet planı, yarım sayfa balkon, "Neden Yeşilsırt" ve üç kanıtı, sosyal olanaklar, yarım sayfa salon, galeri.
-- **Daire tipleri:** salon fotoğraflı giriş ve dört tipe giden adlar; her tip kendi bölümünde (oda görselleri, kat planı, oda listesi), malzemeler, karşılaştırma tablosu.
+- **Daire tipleri:** salon fotoğraflı giriş ve dört tipe giden adlar; her tip kendi bölümünde (oda görselleri, kat planı, oda listesi), malzemeler, karşılaştırma tablosu. Malzemeler renk kutusuyla değil, daire fotoğraflarından kesilen ayrıntılarla gösterilir.
 - **Şantiye durumu:** fotoğrafsız koyu giriş (yüzde ve altı blok kulesi); bitiş takvimi, blok blok durum, durumların anlamı.
 - **Konum:** akşam fotoğraflı giriş; harita ve yakın yerlerin tam listesi, yarım sayfa yamaç, satış ofisi.
 - **İletişim:** fotoğrafsız koyu giriş (başlık, form, satış ofisi); sık sorulanlar.
@@ -35,11 +35,11 @@ Ana sayfayla aynı dil: koyu ya da fotoğraflı giriş, büyük serif başlık, 
 ## Renk rolleri
 | Değişken | Değer | Rol |
 |---|---|---|
-| --murekkep | #1C2321 | Ana sayfanın ağırlıklı zemini; açık zeminde metin |
-| --yosun | #3F5A48 | Ana renk: açık zeminde ana düğme, bağlantı, seçili sekme. Mürekkep üstünde düğme olmaz |
+| --murekkep | #1C2321 | Ağırlıklı koyu zemin; açık zeminde metin |
+| --yosun | #3F5A48 | Ana renk: açık zeminde ana düğme, bağlantı, seçili sekme. Mürekkep üstünde düğme olarak yalnızca telefondaki sabit "Bilgi alın" ve filmin ses düğmesi |
 | --yosun-koyu | #2F4537 | Ana düğme üzerine gelince |
-| --tas | #EEF0EC | Açık bölümlerin ve iç sayfaların zemini |
-| --beyaz | #FFFFFF | Koyu zeminde metin ve ana düğme; iç sayfalarda kart zemini |
+| --tas | #EEF0EC | Açık bölümlerin zemini |
+| --beyaz | #FFFFFF | Koyu zeminde metin ve ana düğme; form alanı, harita ve plan yüzeyi |
 | --beton | #9AA19B | Koyu zeminde ikincil metin, ince çizgi (açık zeminde metin için #59635C) |
 | --cizgi | rgba(28, 35, 33, .12) | Kart kenarı, ayırıcı |
 | --safran | #E0A526 | Tek vurgu: seçili olanın üstündeki 2 px çizgi ve "Riskli" durumu. Metin rengi olarak kullanılmaz |
@@ -57,7 +57,7 @@ Kontrast: metin en az 4,5:1, büyük metin 3:1. Safran beyaz zemin üstünde met
 | Ad | Aile | Boyut | Satır | Kalınlık | Harf aralığı |
 |---|---|---|---|---|---|
 | ekran | Caslon | 58 → 120 px | 0,95 | 400 | -0,015em |
-| büyük başlık | Caslon | 48 → 96 px | 0,96 | 400 | -0,015em |
+| büyük başlık | Caslon | 48 → 96 px | 0,98 | 400 | -0,015em |
 | başlık | Caslon | 36 → 56 px | 1,05 | 400 | -0,015em |
 | rakam | Caslon | 56 → 88 px | 1,0 | 400 | -0,015em |
 | küçük başlık | Manrope | 19 → 22 px | 1,3 | 600 | -0,01em |
@@ -103,6 +103,7 @@ Metin satırı en çok 68 karakter. Büyük harfli etiket yok; tek istisna logod
 
 ## Yapma
 - Ana sayfada aynı bilgiyi, rakamı ya da fotoğrafı iki kez kullanmak
+- Sloganı fotoğrafı örtecek kadar büyütmek
 - Her bölümü ortalamak, üç eş kartı her yere koymak, renkli geçiş ve parlama efektleri
 - İki yana yaslı uzun paragraflar, gölgeli kartlar, büyük harfli etiketler
 - Gerçek bir kişinin, şirketin ya da markanın adı, logosu, metni veya fotoğrafı
