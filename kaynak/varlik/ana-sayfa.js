@@ -92,8 +92,15 @@
     istenen = film.paused;
     uygula();
   });
-  // Kaydırma başlar başlamaz iner, film ekrana geldiğinde hazır olur
-  if (istenen) addEventListener('scroll', sec, { once: true, passive: true });
+  // Film ekrana 100 px kala inmeye başlar. Telefonda ilk ekranın yaklaşık 170-190 px altındadır; daha geniş pay, sayfa açılır açılmaz indirirdi
+  if (istenen) {
+    const yaklasan = new IntersectionObserver(([g]) => {
+      if (!g.isIntersecting) return;
+      yaklasan.disconnect();
+      sec();
+    }, { rootMargin: '100px 0px' });
+    yaklasan.observe(kutu);
+  }
   // Engellenen video ilk dokunuşta yeniden denenir
   ['touchend', 'click'].forEach((o) => addEventListener(o, (olay) => { if (yedek && !kutu.contains(olay.target)) uygula(); }, { passive: true }));
   new IntersectionObserver(([g]) => { gorunur = g.intersectionRatio >= .1; uygula(); }, { threshold: [0, .1] }).observe(kutu);

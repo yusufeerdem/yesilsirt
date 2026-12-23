@@ -1,6 +1,6 @@
 # Yeşilsırt Konutları
 
-Hayali bir konut projesi için hazırlanmış çok sayfalı tanıtım sitesi. Portföy çalışmasıdır; proje, yer adları ve rakamlar gerçek değildir. Görseller yapay zekâ ile üretilmiştir.
+Hayali bir konut projesi için hazırlanmış çok sayfalı tanıtım sitesi. Portföy çalışmasıdır; konum gerçek bir bölgedir (Çekmeköy, İstanbul), proje ve rakamlar hayalidir. Görseller yapay zekâ ile üretilmiştir.
 
 **Canlı site:** https://yusufeerdem.github.io/yesilsirt/
 
