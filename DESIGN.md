@@ -10,7 +10,7 @@ Yeşilsırt Konutları hayali bir projedir ve portföy çalışmasıdır. Bu dos
 - **Yazı zeminde yüzmez:** liste, tablo ve form kartın içindedir.
 - **Fotoğraf kenara yapışmaz, ekranı tek başına kaplamaz:** 20 px köşeli çerçevededir, yanında ya da üstünde ne olduğunu anlatan kısa metin bulunur. Tek istisna sayfa girişleridir.
 - **Bir bölüm bir ekrana sığar:** ölçü 1536×730 dizüstü ekranıdır.
-- İki yazı ailesi: başlıkta Gilda Display, geri kalan her şeyde Manrope.
+- Tek yazı ailesi: Oswald. Başlık ve gövde 400, vurgu 500.
 
 ## 2. Sayfalar
 
@@ -92,8 +92,8 @@ Fotoğraf üstündeki yazının altında mürekkebe inen koyu perde bulunur. Per
 
 | Aile | Değişken | Nerede |
 |---|---|---|
-| Gilda Display (400) | `--aile-baslik` | Başlıklar, daire ve alan adları, büyük rakamlar; 22 px altında kullanılmaz |
-| Manrope (değişken) | `--aile` | Gövde, menü, düğme, form, tablo, fiyat |
+| Oswald (400) | `--aile-baslik` | Başlıklar, daire ve alan adları, büyük rakamlar |
+| Oswald (değişken, 400 ve 500) | `--aile` | Gövde, menü, düğme, form, tablo, fiyat |
 
 | Değişken | Telefon → dizüstü → geniş | Satır |
 |---|---|---|
@@ -101,7 +101,7 @@ Fotoğraf üstündeki yazının altında mürekkebe inen koyu perde bulunur. Per
 | `--yazi-buyuk` | 32 → 51 → 54 px | 1,12 |
 | `--yazi-baslik` | 26 → 36 → 38 px | 1,18 |
 | `--yazi-rakam` | 36 → 52 px | 1,1 |
-| `--yazi-govde` | 17 px | 1,65 |
+| `--yazi-govde` | 18 px | 1,65 |
 
 Başlık cümle düzenindedir, sonunda nokta yoktur (ana sayfa sloganı dışında). Büyük harfli etiket yok; tek istisna logodaki YEŞİLSIRT.
 
@@ -139,7 +139,7 @@ Başlık cümle düzenindedir, sonunda nokta yoktur (ana sayfa sloganı dışın
 ### Ortak parçalar
 
 - **Üst menü:** solda iki çizgi ve "Menü", ortada logo, sağda "Bilgi alın". Geniş ekranda da böyledir; sayfa bağlantıları menünün içindedir. Telefonda logo solda, "Menü" sağdadır. Girişin üstünde şeffaf ve 104 px; kaydırınca 72 px, mürekkep zemin ve ince açık alt çizgi. Fotoğraflı girişi olan her sayfada böyledir; Şantiye durumu ve İletişim'de baştan mürekkep zemin.
-- **Açılan menü:** her ekranda aynı; tam ekran mürekkep zemin, Gilda Display ile 26–44 px sayfa adları, "Kapat". Esc kapatır, odak içeride kalır, kapanınca düğmeye döner.
+- **Açılan menü:** her ekranda aynı; tam ekran mürekkep zemin, Oswald ile 26–44 px sayfa adları, "Kapat". Esc kapatır, odak içeride kalır, kapanınca düğmeye döner.
 - **Bilgi alın:** geniş ekranda üst menünün sağında, telefonda altta sabit düğme (girişte ve sayfadaki talep formu ekrandayken görünmez). Sağ kenardaki dikey sekme kalktı. Formu yan panelde açar.
 - **Talep formu:** hatalar alanın altında yazılır, odak ilk hataya gider. Sonuç metni yalnızca "Mesajınız alındı". Gönderilirken düğme "Gönderiliyor" yazar; gönderilemezse neden düğmenin üstünde yazılır ve alanlar dolu kalır.
 - **Alt bilgi:** mürekkep zemin; logo, adres, e-posta, geliştirici firma, sayfa bağlantıları, satış ofisi saatleri, zorunlu not.
@@ -187,6 +187,8 @@ Başlık cümle düzenindedir, sonunda nokta yoktur (ana sayfa sloganı dışın
 12. **Yatay telefonda ölçü küçülür.** Giriş ekrana sığsın diye başlık `--yazi-buyuk` olur; olanak görseli ekranın en çok yarısını kaplar, yazıyı örtmez.
 13. **Yön: Akşam ışığı (23 Aralık 2026).** İki taslak karşılaştırıldı: açık zeminli "Orman defteri" ve koyu zeminli "Akşam ışığı". İkincisi seçildi. Neden: denetimde ana sayfa çok uzun, bölümler birbirinin aynısı ve yazı fazla nötr çıktı; büyük fotoğraf yalnızca girişteydi.
 14. **Yön: Çam ve taş (23 Aralık 2026).** "Akşam ışığı" dizüstünde kaba, düz ve açıklamasız kaldı. Kart, çerçeve, bölüm adı ve çam yeşili zemin geldi; başlıklar Gilda Display oldu.
+15. **Tek yazı tipi: Oswald (23 Aralık 2026).** Bütün sitede Oswald kullanılır. Dar bir yazı olduğu için gövde 18, küçük yazı 15 px oldu, eksi harf aralığı kaldırıldı.
+16. **Giriş videosunun ilk sahnesi (23 Aralık 2026).** Tek sıra bloklar yerine havadan görünümün akşam hâli geldi; altı blok her görselde parkın çevresinde.
 15. **Menü geniş ekranda da kapalı.** İlk ekran sade kalsın diye. Bedeli, iç sayfalara bir tık daha uzak olmaktır; Yaşam alanları, Daire tipleri ve Konum bölümlerindeki bağlantılar bunu karşılar.
 
 ## 12. Dosya düzeni
