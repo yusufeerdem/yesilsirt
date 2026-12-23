@@ -131,44 +131,41 @@
   pencere.addEventListener('close', () => film.pause());
 }
 
-/* Yaşam alanları: sahne sabit kalır, sayfa kaydıkça sıradaki alanın fotoğrafı gelir. Ada basınca o alana gidilir. */
+/* Yaşam alanları: fotoğraflar kendiliğinden sırayla geçer, ada basınca o alan açılır ve daha uzun kalır.
+   Süreyi seçili adın üstündeki safran çizginin CSS animasyonu tutar: çizgi dolunca sıradakine geçilir, bekletilince çizgi de durur.
+   Ekran dışında, fare ya da klavye odağı sahnedeyken bekler; fotoğrafa dokunmak duraklatır ya da sürdürür.
+   Hareket azaltma açıksa animasyon olmadığı için kendiliğinden geçmez. */
 {
-  const bolum = document.querySelector('[data-sahne]');
-  const sahne = bolum.querySelector('.sahne');
-  const alanlar = [...bolum.querySelectorAll('.alanlar li')];
-  const resimler = [...bolum.querySelectorAll('.sahne-foto img')];
-  const azalt = matchMedia('(prefers-reduced-motion: reduce)');
-  bolum.classList.add('sabit');
-  const ustBosluk = () => parseFloat(getComputedStyle(sahne).top) || 0;
-  const yol = () => bolum.offsetHeight - sahne.offsetHeight;
-  const sec = (sira) => {
+  const sahne = document.querySelector('[data-sahne]');
+  const alanlar = [...sahne.querySelectorAll('.alanlar li')];
+  const resimler = [...sahne.querySelectorAll('.sahne-foto img')];
+  const sec = (sira, elle = false) => {
     alanlar.forEach((x, i) => {
       x.classList.toggle('etkin', i === sira);
+      x.classList.toggle('elle', elle && i === sira);
       x.querySelector('button').setAttribute('aria-pressed', String(i === sira));
     });
     resimler.forEach((x, i) => x.classList.toggle('etkin', i === sira));
   };
-  let bekliyor = false;
-  const isle = () => {
-    bekliyor = false;
-    const oran = (ustBosluk() - bolum.getBoundingClientRect().top) / yol();
-    sec(Math.min(alanlar.length - 1, Math.max(0, Math.floor(oran * alanlar.length))));
-  };
-  const iste = () => { if (!bekliyor) { bekliyor = true; requestAnimationFrame(isle); } };
-  alanlar.forEach((x, i) => x.querySelector('button').addEventListener('click', () => scrollTo({
-    top: scrollY + bolum.getBoundingClientRect().top - ustBosluk() + yol() * (i + .5) / alanlar.length,
-    behavior: azalt.matches ? 'instant' : 'smooth',
-  })));
-  addEventListener('scroll', iste, { passive: true });
-  addEventListener('resize', iste);
-  isle();
+  alanlar.forEach((x, i) => {
+    x.querySelector('button').addEventListener('click', () => { sahne.classList.remove('durdu'); sec(i, true); });
+    x.addEventListener('animationend', () => {
+      const sonraki = (i + 1) % alanlar.length;
+      // Yavaş bağlantıda sıradaki fotoğraf inmeden geçilmez
+      const gec = () => { if (x.classList.contains('etkin')) sec(sonraki); };
+      resimler[sonraki].loading = 'eager';
+      resimler[sonraki].decode().then(gec, gec);
+    });
+  });
+  sahne.querySelector('.sahne-foto').addEventListener('click', () => sahne.classList.toggle('durdu'));
+  new IntersectionObserver(([g]) => sahne.classList.toggle('oynuyor', g.isIntersecting), { threshold: .3 }).observe(sahne);
   // Fotoğraflar bölüme yaklaşınca iner; ilk açılışta videonun hızını kesmez
   const yakin = new IntersectionObserver(([g]) => {
     if (!g.isIntersecting) return;
     resimler.forEach((x) => { x.loading = 'eager'; });
     yakin.disconnect();
   }, { rootMargin: '150% 0px' });
-  yakin.observe(bolum);
+  yakin.observe(sahne);
 }
 
 /* Daire tipleri: üzerine gelinen ya da klavyeyle seçilen tipin fotoğrafı görünür */
