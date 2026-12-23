@@ -155,5 +155,6 @@ ${nokta.map(([x, y], i) => `<g class="nokta"><circle cx="${x}" cy="${y}" r="21"/
     ].map(([s, c]) => `<details><summary>${s}</summary><p>${c}</p></details>`).join('');
   },
   taslak: () => taslak,
+  kurum: () => `<p>${iletisim.adres}<br>${iletisim.eposta}</p><p class="kucuk ikincil">Geliştirici firma: ${iletisim.firma}</p>`,
   ofis: () => `${satisOfisi.join('<br>')}${taslak ? `<br>${taslak}` : ''}`,
 };

@@ -135,6 +135,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .alt-bilgi { background: var(--murekkep); color: var(--beyaz); padding-block: var(--b-64) var(--b-96); }
 .alt-bilgi .ust { display: grid; gap: var(--b-48); }
 .alt-bilgi .logo { font-size: 1.375rem; margin-bottom: var(--b-12); }
+.alt-bilgi .logo ~ p + p { margin-top: var(--b-12); }
 .alt-bilgi h2 { font-family: var(--aile); font-size: var(--yazi-kucuk); line-height: 1.5; font-weight: 500; letter-spacing: 0; color: var(--beton); margin-bottom: var(--b-8); }
 .alt-bilgi li a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; text-decoration: none; font-weight: 500; }
 .alt-bilgi li a:hover, .alt-bilgi li a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }

@@ -13,16 +13,16 @@ export const bloklar = [
   { ad: 'B', yuzde: 60, durum: 'Planda' },
   { ad: 'C', yuzde: 50, durum: 'Riskli' },
   { ad: 'D', yuzde: 59, durum: 'Planda' },
-  { ad: 'E', yuzde: 37, durum: 'Gecikmiş' },
+  { ad: 'E', yuzde: 39, durum: 'Gecikmiş' },
   { ad: 'F', yuzde: 58, durum: 'Planda' },
 ];
-export const toplamIlerleme = 54;
+export const toplamIlerleme = 55;
 
 // Örnek değerler (22 Aralık 2026 tarihinde onaylandı)
 export const onaylandi = true;
 export const otopark = 360;
 export const satisOfisi = ['Pazartesi–Cumartesi 09.00–18.00', 'Pazar 10.00–17.00'];
-export const iletisim = { adres: 'Yeşilsırt Mahallesi, Kozalak Yolu No:\u00a01, Kuzeykent', eposta: 'bilgi@yesilsirt.example' };
+export const iletisim = { firma: 'Yeşilsırt', adres: 'Yeşilsırt Mahallesi, Kozalak Yolu No:\u00a01, Kuzeykent', eposta: 'bilgi@yesilsirt.example' };
 export const yakinYerler = [
   { ad: 'Yamaçbaşı otobüs durağı', simge: 'durak', uzaklik: '250 m', sure: '3 dk yürüyüş', x: 352, y: 352 },
   { ad: 'Kozalak Yolu orman girişi', simge: 'agac', uzaklik: '300 m', sure: '4 dk yürüyüş', x: 300, y: 172 },

@@ -49,7 +49,7 @@ const paylasim = (sayfa, baslik) => {
 <meta property="og:title" content="${baslik}">
 <meta property="og:description" content="${sayfa.aciklama}">
 <meta property="og:url" content="${adres}">
-<meta property="og:image" content="${yayin}${altDizin}varlik/paylasim.jpg">
+<meta property="og:image" content="${yayin}${altDizin}varlik/paylasim-aksam.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">`;

@@ -32,11 +32,12 @@ Yeşilsırt Konutları hayali bir konut projesidir ve portföy çalışması ola
 | B | %60 | Planda |
 | C | %50 | Riskli |
 | D | %59 | Planda |
-| E | %37 | Gecikmiş |
+| E | %39 | Gecikmiş |
 | F | %58 | Planda |
-Toplam ilerleme: %54. Altı blok aynı anda başladı, planlanan bitişler Şubat–Mart 2028; yalnızca C (Nisan 2028, doğrama tedariki) ve E (Haziran 2028, zemin ve yağış) kaydı. Durum renkleri: Planda yosun, Riskli safran, Gecikmiş kiremit. Renk her zaman yazıyla birlikte gösterilir.
+Toplam ilerleme: %55. Yüzdeler 23 Aralık 2026 tarihlidir; güncel değer Vaziyet satış panelindedir. Altı blok aynı anda başladı, planlanan bitişler Şubat–Mart 2028; yalnızca C (Nisan 2028, doğrama tedariki) ve E (Haziran 2028, zemin ve yağış) kaydı. Durum renkleri: Planda yosun, Riskli safran, Gecikmiş kiremit. Renk her zaman yazıyla birlikte gösterilir.
 
 ## Diğer örnek değerler
+- Geliştirici firma: Yeşilsırt (hayali)
 - Satış ofisi: Pazartesi–Cumartesi 09.00–18.00, Pazar 10.00–17.00
 - Kapalı otopark: 360 araç
 - Adres: Yeşilsırt Mahallesi, Kozalak Yolu No: 1, Kuzeykent. E-posta: bilgi@yesilsirt.example. Telefon verilmez.

@@ -151,7 +151,7 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; 
 - **Açılan menü:** her ekranda aynı; tam ekran mürekkep zemin, Libre Caslon Display ile büyük sayfa adları, "Kapat". Esc kapatır, odak içeride kalır, kapanınca düğmeye döner.
 - **Bilgi alın:** geniş ekranda üst menünün sağında, telefonda altta sabit düğme (girişte ve sayfadaki talep formu ekrandayken görünmez). Sağ kenardaki dikey sekme kalktı. Formu yan panelde açar.
 - **Talep formu:** hatalar alanın altında yazılır, odak ilk hataya gider. Sonuç metni yalnızca "Mesajınız alındı". Gönderilirken düğme "Gönderiliyor" yazar; gönderilemezse neden düğmenin üstünde yazılır ve alanlar dolu kalır.
-- **Alt bilgi:** mürekkep zemin; logo, kısa cümle, sayfa bağlantıları, satış ofisi saatleri, zorunlu not.
+- **Alt bilgi:** mürekkep zemin; logo, adres, e-posta, geliştirici firma, sayfa bağlantıları, satış ofisi saatleri, zorunlu not.
 
 ## 8. Erişilebilirlik ve hareket
 
@@ -215,6 +215,6 @@ kaynak/
   varlik/              degiskenler.css, ortak.css, bolumler.css
                        site.js, kaydirici.js, ana-sayfa.js, nedenler.js
                        daire/, dis/, video/, yazi/
-                       simge.svg, simge-180.png, paylasim.jpg
+                       simge.svg, simge-180.png, paylasim-aksam.jpg
 site/                  yayımlanan sonuç (elle değiştirilmez)
 ```
