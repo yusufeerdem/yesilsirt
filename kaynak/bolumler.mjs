@@ -96,7 +96,7 @@ export const bolumler = {
   santiyeTaslak: () => (santiyeOnaylandi ? '' : '<span class="taslak">Örnek değer, onay bekliyor</span>'),
   // Ana sayfa: yaşam alanları sahnesi. Seçili alanın fotoğrafı görünür
   yasam: () => {
-    const l = [['yamac', 'Park', 'Altı bloğun arasında ve çevresinde uzanan açık alan.'], ['yuruyus-yolu', 'Yürüyüş yolu', 'Çamların arasından, bankların önünden geçer.'], ['oyun-alani', 'Oyun alanı', 'Ahşap kule, salıncak ve denge parkuru.'], ['spor-salonu', 'Spor salonu', 'Koşu bantları ormana bakar.']];
+    const l = [['yamac', 'Orta bahçe', 'Altı bloğun arasında, ağaçlı ve çimenlik açık alan.'], ['yuruyus-yolu', 'Yürüyüş yolu', 'Çamların arasından, bankların önünden geçer.'], ['oyun-alani', 'Oyun alanı', 'Ahşap kule, salıncak ve denge parkuru.'], ['spor-salonu', 'Spor salonu', 'Koşu bantları ormana bakar.']];
     return `<div class="sahne-foto">${l.map(([g], i) => tamEkranFoto(disFoto(g, '', i ? '' : ' class="etkin"'))).join('')}</div><ul class="alanlar">${l.map(([, ad, m], i) => `<li${i ? '' : ' class="etkin"'}><button type="button" aria-pressed="${!i}">${ad}</button><p>${m}</p></li>`).join('')}</ul>`;
   },
   // Ana sayfa: daire tipleri özeti. Her tip farklı bir odayla gösterilir

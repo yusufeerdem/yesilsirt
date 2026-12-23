@@ -83,7 +83,8 @@ main { background: var(--tas); }
 @keyframes dolan { from { scale: 0 1; } }
 .alanlar li:first-child { border-color: transparent; }
 .alanlar button { width: 100%; min-height: 48px; padding: var(--b-8) 0; border: 0; background: none; font: 400 1.75rem/1.1 var(--aile-baslik); letter-spacing: -.015em; text-align: left; opacity: .65; transition: opacity .3s ease; }
-.alanlar :is(.etkin button, button:hover) { opacity: 1; }
+.alanlar .etkin button { opacity: 1; }
+@media (hover: hover) { .alanlar button:hover { opacity: 1; } }
 .alanlar p { max-width: 34ch; min-height: calc(3em + var(--b-12)); padding-bottom: var(--b-12); font-size: .9375rem; line-height: 1.5; text-wrap: balance; }
 .alanlar li:not(.etkin) p { display: none; }
 @media (min-width: 760px) {
