@@ -47,7 +47,7 @@ main { background: var(--tas); }
 /* Ana sayfa bölümleri: solda büyük başlık, sağda kısa metin */
 /* Koyu zeminde çizgi, ikincil metin ve durum renkleri açılır; içindeki açık yüzeyler kendi değerlerine döner */
 .koyu-zemin { background: var(--murekkep); color: var(--beyaz); --cizgi: var(--cizgi-acik); --beton-koyu: var(--beton); --planda-rengi: var(--yosun-acik); --gecikmis-rengi: var(--kiremit-acik); }
-.form-yuzeyi { --cizgi: rgba(28, 35, 33, .12); --beton-koyu: #59635C; }
+.form-yuzeyi { --cizgi: rgba(28, 35, 33, .12); --beton-koyu: #4C5650; }
 .ilk-bolum { padding-block: var(--b-64) var(--bolum); }
 .bas { display: grid; gap: var(--b-24); margin-bottom: var(--b-48); }
 .bas h2, .talep-izgara h2 { font-size: var(--yazi-buyuk); line-height: .98; }
@@ -178,7 +178,7 @@ main { background: var(--tas); }
   .sabit ol { grid-column: 1; gap: 0; }
   .sabit ol > li { display: block; padding: var(--b-24) 0 var(--b-24) var(--b-24); border-left: var(--kalin) solid var(--cizgi); cursor: pointer; transition: border-color .3s ease; }
   .sabit ol > li.etkin { border-color: var(--yosun); cursor: default; }
-  .sabit .neden-metni { opacity: .65; transition: opacity .3s ease; }
+  .sabit .neden-metni { opacity: .8; transition: opacity .3s ease; }
   .sabit .etkin .neden-metni { opacity: 1; }
   /* Kanıtlar sağ sütunda üst üste durur, yalnızca seçili olan görünür */
   .sabit .kanit { position: absolute; top: 50%; right: var(--kenar); width: calc((100% - 2 * var(--kenar) - var(--b-96)) * 7 / 12); translate: 0 -50%; opacity: 0; pointer-events: none; cursor: auto; transition: opacity .4s ease; }
@@ -231,25 +231,57 @@ main { background: var(--tas); }
 .konum-izgara { display: grid; gap: var(--b-32); }
 .konum figure { margin: 0; }
 .konum figcaption { margin-top: var(--b-12); }
-.harita { width: 100%; height: auto; border: var(--ince) solid var(--cizgi); border-radius: var(--kose); }
-.harita .zemin { fill: var(--beyaz); }
-.harita .orman { fill: var(--yosun); }
-.harita .egim { fill: none; stroke: var(--cizgi-acik); stroke-width: 2; }
-.harita .yol { fill: none; stroke: color-mix(in srgb, var(--beton) 45%, var(--beyaz)); stroke-width: 9; stroke-linecap: round; }
-.harita .genis { stroke: var(--beton); stroke-width: 18; }
-.harita .bloklar rect { fill: var(--safran); stroke: var(--murekkep); stroke-width: 2; }
-.harita text { font-weight: 700; fill: var(--murekkep); }
-.harita .proje { font-size: 24px; }
-.harita .orman-adi { font-size: 24px; fill: var(--beyaz); }
+/* Harita: gece görünümü, açık bölümde koyu bir yüzey */
+.harita { width: 100%; height: auto; border-radius: var(--kose); background: var(--murekkep); }
+.harita path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.harita .zemin { fill: color-mix(in srgb, var(--murekkep) 94%, var(--beyaz)); }
+.harita .orman { fill: color-mix(in srgb, var(--yosun-koyu) 62%, var(--murekkep)); }
+.harita .yukselti { stroke: var(--beyaz); stroke-opacity: .07; stroke-width: 1; }
+.harita .yapilar { fill: var(--beyaz); fill-opacity: .1; }
+.harita .ara-yol { stroke: var(--beyaz); stroke-opacity: .2; stroke-width: 2.5; }
+.harita .kol-yol { stroke: color-mix(in srgb, var(--beton) 62%, var(--murekkep)); stroke-width: 4; }
+.harita .ana-yol { stroke: color-mix(in srgb, var(--beton) 85%, var(--murekkep)); stroke-width: 6.5; }
+.harita .cevre-kenar { stroke: var(--murekkep); stroke-width: 18; }
+.harita .cevre-yolu { stroke: color-mix(in srgb, var(--beton) 55%, var(--murekkep)); stroke-width: 13; }
+.harita .cevre-serit { stroke: var(--murekkep); stroke-width: 1.2; stroke-dasharray: 7 6; stroke-linecap: butt; }
+.harita .agac-golge { stroke: var(--murekkep); stroke-opacity: .55; stroke-width: 10; }
+.harita .agac { stroke-width: 9.5; }
+.harita .a0 { stroke: var(--yosun); }
+.harita .a1 { stroke: color-mix(in srgb, var(--yosun) 82%, var(--yosun-acik)); stroke-width: 8; }
+.harita .a2 { stroke: var(--yosun-koyu); stroke-width: 11; }
+.harita .parsel { fill: var(--safran); fill-opacity: .14; stroke: var(--safran); stroke-width: 1.5; }
+.harita .proje-parki { fill: var(--yosun); }
+.harita .bloklar rect { fill: var(--beyaz); }
+.harita text { font-family: var(--aile); font-weight: 600; fill: var(--beyaz); }
+.harita .yol-adi { font-size: 9.5px; font-weight: 500; fill-opacity: .85; dominant-baseline: central; paint-order: stroke; stroke: var(--murekkep); stroke-width: 3; stroke-linejoin: round; }
+.harita .orman-adi { font: 400 30px var(--aile-baslik); }
+.harita .proje-adi :is(rect, path) { fill: var(--beyaz); }
+.harita .proje-adi text { font-size: 15px; font-weight: 700; fill: var(--murekkep); text-anchor: middle; }
+.harita .yon path { fill: var(--beyaz); }
+.harita .yon text { font-size: 11px; text-anchor: middle; }
+.harita .tarif { stroke: var(--safran); stroke-width: 5; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.harita .tarif.secili { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .9s ease; }
+.harita .nokta circle { r: 13px; fill: var(--beyaz); stroke: var(--murekkep); stroke-width: 2.5; }
+.harita .nokta .hale { r: 22px; fill: transparent; stroke: none; }
+.harita .nokta text { font-size: 14px; font-weight: 700; fill: var(--murekkep); }
+.harita .nokta.secili circle:not(.hale) { r: 16px; fill: var(--safran); }
+@media (max-width: 759px) { .harita .nokta circle:not(.hale) { r: 17px; } .harita .nokta.secili circle:not(.hale) { r: 20px; } .harita .nokta text { font-size: 19px; } .harita .proje-adi { scale: 1.3; translate: 38px 0; } .harita .nokta.secili text { font-size: 21px; } .harita .yol-adi { display: none; } }
 .nokta circle { fill: var(--murekkep); stroke: var(--beyaz); stroke-width: 3; }
 .nokta text { font-size: 20px; fill: var(--beyaz); text-anchor: middle; dominant-baseline: central; }
+/* Yer listesi: numara haritadakiyle aynıdır, seçilen satırın yolu haritada çizilir */
 .yerler { margin: 0; padding: 0; list-style: none; }
-.yerler li { display: flex; align-items: center; gap: var(--b-16); padding-block: var(--b-12); border-top: var(--ince) solid var(--cizgi); line-height: 1.4; }
+.yerler li { border-top: var(--ince) solid var(--cizgi); }
 .yerler li:last-child { border-bottom: var(--ince) solid var(--cizgi); }
-.yerler .simge { color: var(--yosun); }
-.yer-adi { flex: 1; }
-.uzaklik { text-align: right; white-space: nowrap; }
-.uzaklik span { display: block; font-size: var(--yazi-kucuk); color: var(--beton-koyu); }
+.yerler button { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--b-16); width: 100%; min-height: 84px; padding: var(--b-12) 0; border: 0; background: none; text-align: left; line-height: 1.35; }
+.yerler button::before { content: ""; position: absolute; inset: -1px 0 auto; height: var(--kalin); background: var(--safran); scale: 0 1; transform-origin: left; transition: scale .5s ease; }
+.yerler [aria-pressed="true"]::before { scale: 1 1; }
+.yer-no { display: grid; place-items: center; width: 36px; height: 36px; border: var(--ince) solid var(--beton); border-radius: var(--kose-tam); font-size: var(--yazi-kucuk); font-weight: 700; transition: background var(--gecis), border-color var(--gecis); }
+.yerler button:hover .yer-no { border-color: var(--murekkep); }
+.yerler [aria-pressed="true"] .yer-no { background: var(--safran); border-color: var(--safran); }
+.yer-adi b { display: block; font-size: 1.125rem; font-weight: 600; }
+.yer-adi > span { display: block; font-size: var(--yazi-kucuk); line-height: 1.5; font-weight: 500; color: var(--beton-koyu); }
+.uzaklik { font: 400 clamp(1.75rem, 1.55rem + .8vw, 2.25rem)/1 var(--aile-baslik); letter-spacing: -.015em; white-space: nowrap; }
+@media (min-width: 1100px) { .yerler button { min-height: 96px; gap: var(--b-24); } }
 @media (min-width: 1100px) { .konum-izgara { grid-template-columns: 7fr 5fr; gap: var(--b-48); align-items: start; } }
 
 #talep .talep-formu { margin-top: 0; }
@@ -391,17 +423,12 @@ button.kare { cursor: zoom-in; }
 @media (min-width: 760px) { .durum-aciklama { grid-template-columns: repeat(3, 1fr); } }
 
 /* Konum ve iletişim */
-.yer-gruplari h3 { margin-bottom: var(--b-12); font-size: var(--yazi-kucuk-baslik); line-height: 1.3; letter-spacing: -.01em; }
-.yer-gruplari .yerler + h3 { margin-top: var(--b-32); }
-.yer-gruplari .yerler li { padding: 0; }
-.yer-gruplari button { display: flex; align-items: center; gap: var(--b-16); width: 100%; min-height: 56px; padding: var(--b-8); margin-inline: calc(-1 * var(--b-8)); box-sizing: content-box; background: none; border: 0; border-radius: var(--kose); text-align: left; line-height: 1.4; }
-.yer-gruplari button:hover { background: var(--beyaz); }
-.yer-gruplari button[aria-pressed="true"] { background: var(--safran); }
-.yer-gruplari button[aria-pressed="true"] :is(.simge, .uzaklik span) { color: var(--murekkep); }
+.yer-gruplari h3 { margin-bottom: var(--b-16); font: 400 var(--yazi-baslik)/1.05 var(--aile-baslik); letter-spacing: -.015em; }
+.yer-gruplari .yerler + h3 { margin-top: var(--b-48); }
+.yer-gruplari .yerler button { min-height: 76px; }
+@media (min-width: 1100px) { .genis-harita figure { position: sticky; top: calc(var(--ust-menu) + var(--b-24)); } }
 [data-harita] .nokta { cursor: pointer; }
 .nokta circle { transition: r var(--gecis), fill var(--gecis); }
-.nokta.secili circle { r: 24px; fill: var(--safran); stroke: var(--murekkep); }
-.nokta.secili text { fill: var(--murekkep); }
 .ofis-dugmesi { margin-top: var(--b-32); }
 .ofis-durumu { display: flex; align-items: center; gap: var(--b-8); margin-bottom: var(--b-16); font-weight: 600; }
 .ofis-durumu::before { content: ""; width: var(--b-12); height: var(--b-12); border-radius: 2px; background: var(--beton); }
@@ -454,8 +481,6 @@ button.kare { cursor: zoom-in; }
 .koyu-zemin .film-kapak { margin-block: 0 var(--b-24); border: 0; }
 @media (min-width: 760px) { .film-alti { grid-template-columns: 1fr auto; } }
 
-/* Konum özeti */
-.buyuk-yerler li { padding-block: var(--b-24); }
 
 /* İç sayfaların fotoğraflı girişi: ana sayfadan alçak, başlık iki satıra bölünebilir */
 .alt-giris { height: 82svh; }
@@ -499,3 +524,9 @@ button.kare { cursor: zoom-in; }
 .koyu-zemin .kaydirma-alani { background: none; }
 .rakamlar + .dagilim { padding-top: var(--b-24); border-top: var(--ince) solid var(--cizgi); }
 .blok-ayrinti h3 { font-size: var(--yazi-baslik); }
+
+/* Açık zeminli bölümlerin arkasındaki saydam orman: sayfa kayarken ekranda sabit durur, bölümün dışına taşmaz */
+main > section:has(> .orman-doku) { position: relative; isolation: isolate; }
+.orman-doku { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+.orman-doku::before { content: ""; display: block; position: sticky; top: 0; height: 100svh; background: url("dis/orman-doku-dikey.webp") center / cover no-repeat; }
+@media (min-width: 760px) { .orman-doku::before { background-image: url("dis/orman-doku.webp"); } }
