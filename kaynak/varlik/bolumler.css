@@ -5,7 +5,7 @@
 video.giris-gorsel { opacity: 0; }
 video.giris-gorsel.oynuyor { opacity: 1; }
 /* Koyu perde yalnızca yazının ve menünün altındadır */
-.giris::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--murekkep) 14%, color-mix(in srgb, var(--murekkep) 82%, transparent) 42%, color-mix(in srgb, var(--murekkep) 50%, transparent) 60%, transparent 78%), linear-gradient(to bottom, color-mix(in srgb, var(--murekkep) 66%, transparent) var(--ust-menu), transparent 30%); }
+.giris::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--murekkep) 14%, color-mix(in srgb, var(--murekkep) 80%, transparent) 34%, color-mix(in srgb, var(--murekkep) 45%, transparent) 48%, transparent 64%), linear-gradient(to bottom, color-mix(in srgb, var(--murekkep) 66%, transparent) var(--ust-menu), transparent 30%); }
 .giris .kap { padding-bottom: 28px; }
 .giris h1 { margin-left: -.03em; font-size: var(--yazi-ekran); line-height: .92; }
 .giris-satiri { margin-top: var(--b-24); padding-top: var(--b-16); border-top: var(--ince) solid var(--cizgi-acik); }
@@ -85,30 +85,31 @@ main { background: var(--tas); }
 
 /* Yaşam alanları: fotoğraf ekranı doldurur, altındaki dört addan seçili olan parlaktır */
 .sahne { background: var(--murekkep); }
-.sahne-foto { position: relative; height: 440px; overflow: hidden; }
+.sahne-foto { position: relative; height: min(440px, 58svh); overflow: hidden; }
 .sahne-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; opacity: 0; scale: 1.05; transition: opacity .7s ease, scale 1.6s ease; }
 .sahne-foto img.etkin { opacity: 1; scale: 1; }
-.alanlar { padding: 0 var(--kenar) 84px; }
+.alanlar { padding: 0 var(--kenar) var(--b-32); }
 .alanlar li { position: relative; border-top: var(--ince) solid var(--cizgi-acik); }
-.alanlar li::before { content: ""; position: absolute; inset: -1px 0 auto; height: var(--kalin); background: var(--safran); scale: 0 1; transform-origin: left; transition: scale .5s ease; }
-.alanlar li.etkin::before { scale: 1 1; }
+.alanlar li::before { content: ""; position: absolute; inset: -1px 0 auto; height: var(--kalin); background: var(--safran); scale: 0 1; transform-origin: left; }
+.alanlar li.etkin::before { scale: 1 1; animation: dolan 5s linear both paused; }
+.alanlar li.elle::before { animation-duration: 10s; }
+.oynuyor:not(.durdu, :has(:focus-visible)) .etkin::before { animation-play-state: running; }
+@media (hover: hover) { .oynuyor:hover .etkin::before { animation-play-state: paused; } }
+@keyframes dolan { from { scale: 0 1; } }
 .alanlar li:first-child { border-color: transparent; }
 .alanlar button { width: 100%; min-height: 48px; padding: var(--b-8) 0; border: 0; background: none; font: 400 1.75rem/1.1 var(--aile-baslik); letter-spacing: -.015em; text-align: left; opacity: .65; transition: opacity .3s ease; }
 .alanlar :is(.etkin button, button:hover) { opacity: 1; }
-.alanlar p { max-width: 34ch; padding-bottom: var(--b-12); font-size: .9375rem; line-height: 1.5; }
+.alanlar p { max-width: 34ch; min-height: calc(3em + var(--b-12)); padding-bottom: var(--b-12); font-size: .9375rem; line-height: 1.5; text-wrap: balance; }
 .alanlar li:not(.etkin) p { display: none; }
-.sahne-yolu.sabit { height: 240svh; }
-.sabit > .sahne { position: sticky; top: var(--ust-menu); display: grid; grid-template-rows: 1fr auto; height: calc(100svh - var(--ust-menu)); }
-.sabit .sahne-foto { height: auto; min-height: 160px; }
 @media (min-width: 760px) {
-  .sahne-foto { height: 760px; }
+  .sahne-foto { height: clamp(420px, 100svh - 250px, 760px); }
   .alanlar { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--b-24); padding-bottom: var(--b-48); }
   .alanlar button { padding: 28px 0 var(--b-8); font-size: clamp(1.75rem, 1.1rem + 1.4vw, 2.5rem); }
   .alanlar li:not(.etkin) p { display: block; opacity: .65; }
   .alanlar p { padding: 0; }
 }
 /* Yatay telefon: açıklamalar gizlenir, fotoğraf görünür kalır */
-@media (orientation: landscape) and (max-height: 559px) { .alanlar { padding-bottom: var(--b-12); } .alanlar button { padding-top: var(--b-12); } .alanlar li p { display: none !important; } }
+@media (orientation: landscape) and (max-height: 559px) { .sahne-foto { height: calc(100svh - 140px); } .alanlar { padding-bottom: var(--b-12); } .alanlar button { padding-top: var(--b-12); } .alanlar li p { display: none !important; } }
 
 /* Daire tipleri özeti */
 .tip-ozeti { display: grid; gap: var(--b-24); }

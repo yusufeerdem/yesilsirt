@@ -15,9 +15,9 @@ Proje bilgileri, renkler ve üslup `yesilsirt-marka` skill'indedir; önce onu ok
 
 ## Sayfa düzeni (ana sayfa, yukarıdan aşağı)
 1. **Üst menü:** solda iki çizgi ve "Menü", ortada logo, sağda "Bilgi alın"; geniş ekranda da böyle, sayfa bağlantıları menünün içinde. Telefonda logo solda, "Menü" sağda. Girişin üstünde şeffaf, aşağı inince mürekkep zemin ve ince açık alt çizgi.
-2. **Giriş:** ekranı dolduran sessiz döngü video; altta koyu perde. Altta en çok 8 kelimelik slogan (geniş ekranda boydan boya tek satır), ince çizgi, solda bir satır yazı, sağda bir ana düğme. Sayaç, ok ve rakam kutusu yok.
+2. **Giriş:** ekranı dolduran sessiz döngü video; altta koyu perde. Altta en çok 8 kelimelik slogan (geniş ekranda tek, telefonda iki satır), ince çizgi, solda bir satır yazı, sağda bir ana düğme. Sayaç, ok ve rakam kutusu yok.
 3. **Proje (mürekkep):** kısa metin, dört büyük rakam (312 / 6 blok / 22 dönüm / 2028), tanıtım filmi, tek satır şantiye özeti.
-4. **Yaşam alanları (mürekkep ve tam ekran fotoğraf):** fotoğraf sahnesi; altında dört ad (Park, Yürüyüş yolu, Oyun alanı, Spor salonu), seçilene göre fotoğraf değişir.
+4. **Yaşam alanları (mürekkep ve tam ekran fotoğraf):** fotoğraf sahnesi; altında dört ad (Park, Yürüyüş yolu, Oyun alanı, Spor salonu), fotoğraflar 5 saniyede bir kendiliğinden geçer, ada dokununca o alan açılır.
 5. **Daire tipleri özeti (taş):** dört tip; ad, oda, m², başlangıç fiyatı. Ardından yazısız tam ekran balkon fotoğrafı.
 6. **Konum özeti (taş):** kodla çizilmiş harita (gerçek harita kullanılmaz) ve en yakın üç yer.
 7. **İletişim (mürekkep):** talep formu: ad, telefon, e-posta, daire tipi, mesaj, izin kutuları. Gönderince yalnızca "Mesajınız alındı".
@@ -53,8 +53,8 @@ Kontrast: metin en az 4,5:1, büyük metin 3:1. Safran beyaz zemin üstünde met
 Ölçek (telefon → geniş ekran):
 | Ad | Aile | Boyut | Satır | Kalınlık | Harf aralığı |
 |---|---|---|---|---|---|
-| ekran | Caslon | 82 → 152 px | 0,95 | 400 | -0,015em |
-| büyük başlık | Caslon | 58 → 104 px | 0,96 | 400 | -0,015em |
+| ekran | Caslon | 58 → 120 px | 0,95 | 400 | -0,015em |
+| büyük başlık | Caslon | 48 → 96 px | 0,96 | 400 | -0,015em |
 | başlık | Caslon | 36 → 56 px | 1,05 | 400 | -0,015em |
 | rakam | Caslon | 56 → 88 px | 1,0 | 400 | -0,015em |
 | küçük başlık | Manrope | 19 → 22 px | 1,3 | 600 | -0,01em |

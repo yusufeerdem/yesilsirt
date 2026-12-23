@@ -83,15 +83,15 @@ Libre Caslon Display'in ince çizgileri küçük boyda kaybolur; **28 px altınd
 
 | Değişken | Aile | Telefon → geniş | Satır | Kalınlık | Harf aralığı |
 |---|---|---|---|---|---|
-| `--yazi-ekran` | Caslon | 82 → 152 px | 0,95 | 400 | -0,015em |
-| `--yazi-buyuk` | Caslon | 58 → 104 px | 0,96 | 400 | -0,015em |
+| `--yazi-ekran` | Caslon | 58 → 120 px | 0,95 | 400 | -0,015em |
+| `--yazi-buyuk` | Caslon | 48 → 96 px | 0,96 | 400 | -0,015em |
 | `--yazi-baslik` | Caslon | 36 → 56 px | 1,05 | 400 | -0,015em |
 | `--yazi-rakam` | Caslon | 56 → 88 px | 1,0 | 400 | -0,015em |
 | `--yazi-kucuk-baslik` | Manrope | 19 → 22 px | 1,3 | 600 | -0,01em |
 | `--yazi-govde` | Manrope | 17 px | 1,65 | 400 | 0 |
 | `--yazi-kucuk` | Manrope | 14 px | 1,5 | 500 | 0 |
 
-- Giriş sloganı 760 px üstünde tek satırdır, boyu ekranı doldurur: `min(152px, (100vw - 112px) / 8.9)`. Altında üç satırdır ve ekran genişliğinin %21'idir (390 px telefonda 82 px).
+- Giriş sloganı 760 px üstünde tek satırdır: `min(120px, (100vw - 112px) / 10.5)`. Altında iki satırdır ve ekran genişliğinin %14,8'idir (390 px telefonda 58 px). Daha büyüğü fotoğrafı örtüyordu.
 - İç sayfalarda sayfa başlığı `--yazi-buyuk`, bölüm başlıkları `--yazi-baslik` olur; `--yazi-ekran` yalnızca ana sayfa girişindedir.
 - "m²" serif başlıkta yazılmaz; üst simge fazla büyük kalır. Gerekirse birim Manrope ile yazılır.
 - Alt alta gelen fiyat ve m² değerleri eşit genişlikte rakamla (Manrope, tabular-nums) yazılır.
@@ -120,7 +120,7 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; 
 |---|---|
 | Ana düğme, açık zemin | Yosun zemin, beyaz yazı, 600, 52 px yükseklik, yanlarda 28 px |
 | Ana düğme, koyu zemin | Beyaz zemin, mürekkep yazı, aynı ölçü; üzerine gelince taş |
-| Fotoğraf sahnesi | Tam ekran fotoğraf, altında yan yana dört ad (telefonda alt alta). Seçilinin üstünde 2 px safran çizgi, yazısı beyaz; ötekiler %65 opaklık. Ada dokununca ya da sayfa kaydıkça fotoğraf değişir. Klavyeyle de seçilir |
+| Fotoğraf sahnesi | Tam ekran fotoğraf, altında yan yana dört ad (telefonda alt alta). Seçilinin üstünde 2 px safran çizgi, yazısı beyaz; ötekiler %65 opaklık. Fotoğraflar 5 saniyede bir kendiliğinden geçer; safran çizgi dolarak süreyi gösterir. Ada dokununca o alan açılır ve 10 saniye kalır. Fotoğrafa dokunmak, fareyle üzerine gelmek ya da klavye odağı bekletir. Hareket azaltma açıksa kendiliğinden geçmez |
 | Bilgi satırı | Girişte sloganın altında: ince açık çizgi, solda bir satır yazı, sağda düğme |
 | İkincil düğme | Şeffaf zemin, 1 px mürekkep kenar; koyu zeminde beyaz kenar |
 | Sessiz bağlantı | Altı çizili, üzerine gelince çizgi kalınlaşır, ok işareti yok |
