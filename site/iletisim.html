@@ -23,9 +23,9 @@
 <link rel="preload" href="varlik/yazi/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="varlik/yazi/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="varlik/yazi/libre-caslon-display-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="varlik/degiskenler.css?s=5211b24e">
-<link rel="stylesheet" href="varlik/ortak.css?s=197f0362">
-<link rel="stylesheet" href="varlik/bolumler.css?s=edc73cbb">
+<link rel="stylesheet" href="varlik/degiskenler.css?s=11250baa">
+<link rel="stylesheet" href="varlik/ortak.css?s=1e337fae">
+<link rel="stylesheet" href="varlik/bolumler.css?s=d9e3d4a2">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -37,13 +37,13 @@
   </div>
 </header>
 <main id="icerik" tabindex="-1">
-<section class="sayfa-basi dar kap">
-  <h1>Sorunuzu yazın, size dönelim</h1>
-  <p class="giris-metni">Formu doldurun ya da satış ofisine gelin.</p>
-</section>
-
-<section class="kap iletisim-izgara" id="talep">
-  <div class="kart iletisim-formu"><h2>Talep formu</h2><form class="talep-formu" method="dialog" novalidate>
+<section class="koyu-zemin koyu koyu-bas" id="talep">
+  <div class="kap genis talep-izgara ofisli">
+    <div>
+      <h1>Sorunuzu yazın, size dönelim</h1>
+      <p class="alt-metin">Formu doldurun ya da satış ofisine gelin.</p>
+    </div>
+    <div class="form-yuzeyi"><form class="talep-formu" method="dialog" novalidate>
   <div class="alan"><label for="iletisim-ad">Ad soyad</label><input id="iletisim-ad" name="ad" maxlength="80" autocomplete="name" required aria-describedby="iletisim-ad-hata"><p class="hata" id="iletisim-ad-hata" hidden></p></div>
   <div class="alan"><label for="iletisim-telefon">Telefon</label><input id="iletisim-telefon" name="telefon" type="tel" autocomplete="tel" required aria-describedby="iletisim-telefon-hata"><p class="hata" id="iletisim-telefon-hata" hidden></p></div>
   <div class="alan"><label for="iletisim-eposta">E-posta</label><input id="iletisim-eposta" name="eposta" type="email" maxlength="120" autocomplete="email" required aria-describedby="iletisim-eposta-hata"><p class="hata" id="iletisim-eposta-hata" hidden></p></div>
@@ -59,21 +59,24 @@
   <p class="kucuk ikincil">Bu hayali bir projedir. Yazdıklarınız örnek satış paneline kaydedilir, lütfen gerçek bilgi girmeyin.</p>
 </form>
 <div class="sonuc" tabindex="-1" role="status" hidden><h3>Mesajınız alındı</h3></div></div>
-  <div>
-    <h2>Satış ofisi</h2>
-    <p class="ofis-durumu" data-ofis-durumu hidden></p>
-    <dl class="kunye"><div><dt>Adres</dt><dd>Yeşilsırt Mahallesi, Kozalak Yolu No: 1, Kuzeykent</dd></div><div><dt>E-posta</dt><dd>bilgi@yesilsirt.example</dd></div><div><dt>Pazartesi–Cumartesi</dt><dd>09.00–18.00</dd></div><div><dt>Pazar</dt><dd>10.00–17.00</dd></div></dl>
-    <a class="baglanti" href="konum.html">Konumu haritada görün</a>
+    <div class="ofis">
+      <h2>Satış ofisi</h2>
+      <p class="ofis-durumu" data-ofis-durumu hidden></p>
+      <dl class="kunye"><div><dt>Adres</dt><dd>Yeşilsırt Mahallesi, Kozalak Yolu No: 1, Kuzeykent</dd></div><div><dt>E-posta</dt><dd>bilgi@yesilsirt.example</dd></div><div><dt>Pazartesi–Cumartesi</dt><dd>09.00–18.00</dd></div><div><dt>Pazar</dt><dd>10.00–17.00</dd></div></dl>
+      <a class="baglanti" href="konum.html">Konumu haritada görün</a>
+    </div>
   </div>
 </section>
 
-<section class="bolum kap iki-sutun">
-  <h2>Sık sorulanlar</h2>
-  <div class="sorular"><details><summary>Daireler ne zaman teslim edilecek?</summary><p><span data-canli="teslimCevabi">Planlanan teslim 2028. Son bloğun tahmini bitişi Haziran 2028.</span> <a class="baglanti" href="santiye-durumu.html">Şantiye durumunu görün</a></p></details><details><summary>Hangi bloklarda takvim kaydı?</summary><p><span data-canli="kaymaCevabi">C blok Mart 2028 yerine Nisan 2028, E blok Mart 2028 yerine Haziran 2028 tarihinde bitecek. Diğer dört blok planda.</span></p></details><details><summary>Kaç daire satışta?</summary><p><span data-canli="satis">168 konut satışta, 36 konut rezerve, 108 konut satıldı.</span></p></details><details><summary>En küçük ve en büyük daire kaç m²?</summary><p>Fidan (1+1) 68 m² brüt, Sedir (4+1) 186 m² brüt. <a class="baglanti" href="daire-tipleri.html">Daireleri oda oda görün</a></p></details><details><summary>Fiyatlar nereden başlıyor?</summary><p>Fidan ₺4.950.000, Çınar ₺7.400.000, Meşe ₺10.200.000, Sedir ₺14.800.000.</p></details><details><summary>Otopark var mı?</summary><p>Evet, 360 araçlık kapalı otopark var.</p></details></div>
+<section class="bolum">
+  <div class="kap genis iki-sutun">
+    <h2 class="buyuk">Sık sorulanlar</h2>
+    <div class="sorular"><details><summary>Daireler ne zaman teslim edilecek?</summary><p><span data-canli="teslimCevabi">Planlanan teslim 2028. Son bloğun tahmini bitişi Haziran 2028.</span> <a class="baglanti" href="santiye-durumu.html">Şantiye durumunu görün</a></p></details><details><summary>Hangi bloklarda takvim kaydı?</summary><p><span data-canli="kaymaCevabi">C blok Mart 2028 yerine Nisan 2028, E blok Mart 2028 yerine Haziran 2028 tarihinde bitecek. Diğer dört blok planda.</span></p></details><details><summary>Kaç daire satışta?</summary><p><span data-canli="satis">168 konut satışta, 36 konut rezerve, 108 konut satıldı.</span></p></details><details><summary>En küçük ve en büyük daire kaç m²?</summary><p>Fidan (1+1) 68 m² brüt, Sedir (4+1) 186 m² brüt. <a class="baglanti" href="daire-tipleri.html">Daireleri oda oda görün</a></p></details><details><summary>Fiyatlar nereden başlıyor?</summary><p>Fidan ₺4.950.000, Çınar ₺7.400.000, Meşe ₺10.200.000, Sedir ₺14.800.000.</p></details><details><summary>Otopark var mı?</summary><p>Evet, 360 araçlık kapalı otopark var.</p></details></div>
+  </div>
 </section>
 </main>
 <footer class="alt-bilgi koyu">
-  <div class="kap">
+  <div class="kap genis">
     <div class="ust">
       <div>
         <a class="logo" href="index.html" aria-label="Yeşilsırt Konutları, ana sayfa"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M2 30v-2.5l28-9V30zM15 3h11v14.6l-11 3.5zM18 6.5v3h5v-3zM18 12.5v3h5v-3z"/><path d="M7.7 18h1.6v5.2l-1.6.5z"/><circle cx="8.5" cy="14.5" r="4.5"/></svg><span>YEŞİLSIRT</span></a>

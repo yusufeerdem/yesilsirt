@@ -1,19 +1,22 @@
-<section class="sayfa-basi dar kap">
-  <h1>Sorunuzu yazın, size dönelim</h1>
-  <p class="giris-metni">Formu doldurun ya da satış ofisine gelin.</p>
-</section>
-
-<section class="kap iletisim-izgara" id="talep">
-  <div class="kart iletisim-formu"><h2>Talep formu</h2>{{form:iletisim}}</div>
-  <div>
-    <h2>Satış ofisi</h2>
-    <p class="ofis-durumu" data-ofis-durumu hidden></p>
-    <dl class="kunye">{{bolum:ofisBilgisi}}</dl>
-    <a class="baglanti" href="konum.html">Konumu haritada görün</a>
+<section class="koyu-zemin koyu koyu-bas" id="talep">
+  <div class="kap genis talep-izgara ofisli">
+    <div>
+      <h1>Sorunuzu yazın, size dönelim</h1>
+      <p class="alt-metin">Formu doldurun ya da satış ofisine gelin.</p>
+    </div>
+    <div class="form-yuzeyi">{{form:iletisim}}</div>
+    <div class="ofis">
+      <h2>Satış ofisi</h2>
+      <p class="ofis-durumu" data-ofis-durumu hidden></p>
+      <dl class="kunye">{{bolum:ofisBilgisi}}</dl>
+      <a class="baglanti" href="konum.html">Konumu haritada görün</a>
+    </div>
   </div>
 </section>
 
-<section class="bolum kap iki-sutun">
-  <h2>Sık sorulanlar</h2>
-  <div class="sorular">{{bolum:sorular}}</div>
+<section class="bolum">
+  <div class="kap genis iki-sutun">
+    <h2 class="buyuk">Sık sorulanlar</h2>
+    <div class="sorular">{{bolum:sorular}}</div>
+  </div>
 </section>

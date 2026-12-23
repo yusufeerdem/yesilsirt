@@ -51,12 +51,6 @@ export const planlar = {
     ['Hol', 0, 4.4, 16, 1.3], ['İkinci oda', 0, 5.7, 3.8, 3.8, 'ust', 2.4], ['Üçüncü oda', 3.8, 5.7, 3.8, 3.8, 'ust', 4.2], ['Banyo', 7.6, 5.7, 2.4, 3.8, 'ust', 8.4], ['Dördüncü oda', 10, 5.7, 3.6, 3.8, 'ust', 10.4], ['Çamaşır odası', 13.6, 5.7, 2.4, 3.8, 'ust', 14.2]] },
 };
 
-// Projenin künyesi (marka dosyası + onaylanan otopark)
-export const kunye = [
-  ['Konum', 'Kuzeykent, Yeşilsırt mahallesi'], ['Blok', '6 (A–F)'], ['Konut', '312'],
-  ['Toplam inşaat alanı', '51.434 m²'], ['Brüt konut alanı', '35.472 m²'], ['Park ve peyzaj', '22 dönüm'],
-  ['Kapalı otopark', `${otopark} araç`], ['Planlanan teslim', '2028'],
-];
 export const vaziyetYerleri = ['Site girişi', 'Kapalı otopark girişi', 'Park ve peyzaj', 'Yürüyüş yolu', 'Çocuk oyun alanları', 'Spor salonu'];
 
 // Şantiye ayrıntıları (22 Aralık 2026 tarihinde onaylandı)

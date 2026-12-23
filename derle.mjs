@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bolumler, disFoto } from './kaynak/bolumler.mjs';
+import { bolumler, disFoto, tamFoto } from './kaynak/bolumler.mjs';
 
 const kok = dirname(fileURLToPath(import.meta.url));
 const oku = (...yol) => readFileSync(join(kok, 'kaynak', ...yol), 'utf8').trim();
@@ -14,10 +14,10 @@ const altDizin = '/yesilsirt/';
 
 const sayfalar = [
   { ad: 'Ana sayfa', dosya: 'index', koyuGiris: true, bolumlu: true, betik: 'ana-sayfa', baslik: 'Yeşilsırt Konutları', aciklama: 'Ormana bakan yamaçta 6 blok, 312 konut ve 22 dönüm park. 1+1\'den 4+1\'e dört daire tipi, planlanan teslim 2028.' },
-  { ad: 'Proje', dosya: 'proje', bolumlu: true, betik: 'nedenler', aciklama: 'Yeşilsırt Konutları\'nın yerleşimi, peyzajı ve sosyal olanakları.' },
-  { ad: 'Daire tipleri', dosya: 'daire-tipleri', bolumlu: true, aciklama: 'Fidan, Çınar, Meşe ve Sedir: brüt ve net m², adet ve başlangıç fiyatları.' },
+  { ad: 'Proje', dosya: 'proje', koyuGiris: true, bolumlu: true, betik: 'nedenler', aciklama: 'Yeşilsırt Konutları\'nın yerleşimi, peyzajı ve sosyal olanakları.' },
+  { ad: 'Daire tipleri', dosya: 'daire-tipleri', koyuGiris: true, bolumlu: true, aciklama: 'Fidan, Çınar, Meşe ve Sedir: brüt ve net m², adet ve başlangıç fiyatları.' },
   { ad: 'Şantiye durumu', dosya: 'santiye-durumu', bolumlu: true, aciklama: 'A\'dan F\'ye altı bloğun inşaat ilerlemesi ve plan durumu.' },
-  { ad: 'Konum', dosya: 'konum', bolumlu: true, aciklama: 'Kuzeykent ilçesi, Yeşilsırt mahallesi: projenin yeri ve çevresi.' },
+  { ad: 'Konum', dosya: 'konum', koyuGiris: true, bolumlu: true, aciklama: 'Kuzeykent ilçesi, Yeşilsırt mahallesi: projenin yeri ve çevresi.' },
   { ad: 'İletişim', dosya: 'iletisim', bolumlu: true, aciklama: 'Yeşilsırt Konutları için bilgi talebi ve satış ofisi.' },
 ];
 
@@ -63,7 +63,6 @@ function derle(sayfa) {
     aciklama: sayfa.aciklama,
     icerik: oku('sayfalar', `${sayfa.dosya}.html`),
     'ust-menu-sinifi': sayfa.koyuGiris ? ' seffaf' : '',
-    genislik: sayfa.koyuGiris ? ' genis' : '',
     'baglantilar:kisa': baglantilar(sayfalar.slice(1), sayfa),
     'baglantilar:tam': baglantilar(sayfalar, sayfa),
     'satis-ofisi': bolumler.ofis(),
@@ -73,6 +72,8 @@ function derle(sayfa) {
   const doldur = (metin) => metin.replace(/\{\{([^}]+)\}\}/g, (_, ad) => {
     if (ad.startsWith('parca:')) return doldur(oku('parcalar', `${ad.slice(6)}.html`));
     if (ad.startsWith('bolum:')) return bolumler[ad.slice(6)]();
+    if (ad.startsWith('tam:')) return tamFoto(ad.slice(4));
+    if (ad.startsWith('hero:')) return tamFoto(ad.slice(5), true);
     if (ad.startsWith('dis:')) return disFoto(ad.slice(4));
     if (ad.startsWith('form:')) return oku('parcalar', 'talep-formu.html').replaceAll('{{onek}}', ad.slice(5));
     if (!(ad in degerler)) throw new Error(`${sayfa.dosya}: bilinmeyen alan {{${ad}}}`);

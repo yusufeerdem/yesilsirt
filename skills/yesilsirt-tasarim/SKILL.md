@@ -11,7 +11,7 @@ Proje bilgileri, renkler ve üslup `yesilsirt-marka` skill'indedir; önce onu ok
 **Akşam ışığı.** Koyu, sinema gibi ve sakin: ekranı kaplayan fotoğraflar, büyük serif başlıklar, az söz. Güveni süs değil, somut bilgi verir.
 - Ana sayfa kısa bir hikâyedir; ayrıntı iç sayfalardadır. Aynı bilgi ana sayfada iki kez geçmez.
 - Ritim üç zeminden kurulur: mürekkep, tam ekran fotoğraf, taş. Mürekkep ağır basar, taş nefes aldırır.
-- İç sayfalar bilgi okunan yerlerdir: zemin çoğunlukla taş ve beyaz, başlık yazısı ve üst menü ana sayfayla aynı, sayfa başına en çok bir tam ekran fotoğraf.
+- İç sayfalar aynı dili konuşur: fotoğraflı ya da koyu giriş, büyük serif başlık, mürekkep ve taş zeminler.
 
 ## Sayfa düzeni (ana sayfa, yukarıdan aşağı)
 1. **Üst menü:** solda iki çizgi ve "Menü", ortada logo, sağda "Bilgi alın"; geniş ekranda da böyle, sayfa bağlantıları menünün içinde. Telefonda logo solda, "Menü" sağda. Girişin üstünde şeffaf, aşağı inince mürekkep zemin ve ince açık alt çizgi.
@@ -24,12 +24,13 @@ Proje bilgileri, renkler ve üslup `yesilsirt-marka` skill'indedir; önce onu ok
 8. **Alt bilgi (mürekkep):** logo, kısa cümle, sayfa bağlantıları, satış ofisi saatleri, hayali proje notu.
 - "Bilgi alın" formu yan panelde açar: geniş ekranda üst menüde, telefonda altta sabit düğme. Yan kenarda sekme yok.
 
-## İç sayfalara ait bölümler
-Bunlar ana sayfada tekrarlanmaz:
-- **Proje:** bilgi şeridi (4 kutu), "Neden Yeşilsırt" ve üç kanıtı, sosyal olanakların tamamı, galeri.
-- **Daire tipleri:** tip süzgeci, kat planları, oda görselleri.
-- **Şantiye durumu:** blok blok ilerleme çubuğu ve durum rengi.
-- **Konum:** yakın yerlerin tam listesi ve uzaklıklar.
+## İç sayfalar
+Ana sayfayla aynı dil: koyu ya da fotoğraflı giriş, büyük serif başlık, sırayla gelen mürekkep ve taş zeminler. Beyaz zeminli bölüm yok; yan yana iki bölüm aynı zemini kullanmaz. Aşağıdaki bölümler ana sayfada tekrarlanmaz.
+- **Proje:** cephe fotoğraflı giriş; rakamlar ve tip dağılımı, vaziyet planı, yarım sayfa balkon, "Neden Yeşilsırt" ve üç kanıtı, sosyal olanaklar, yarım sayfa salon, galeri.
+- **Daire tipleri:** salon fotoğraflı giriş ve dört tipe giden adlar; her tip kendi bölümünde (oda görselleri, kat planı, oda listesi), malzemeler, karşılaştırma tablosu.
+- **Şantiye durumu:** fotoğrafsız koyu giriş (yüzde ve altı blok kulesi); bitiş takvimi, blok blok durum, durumların anlamı.
+- **Konum:** akşam fotoğraflı giriş; harita ve yakın yerlerin tam listesi, yarım sayfa yamaç, satış ofisi.
+- **İletişim:** fotoğrafsız koyu giriş (başlık, form, satış ofisi); sık sorulanlar.
 
 ## Renk rolleri
 | Değişken | Değer | Rol |
@@ -43,6 +44,8 @@ Bunlar ana sayfada tekrarlanmaz:
 | --cizgi | rgba(28, 35, 33, .12) | Kart kenarı, ayırıcı |
 | --safran | #E0A526 | Tek vurgu: seçili olanın üstündeki 2 px çizgi ve "Riskli" durumu. Metin rengi olarak kullanılmaz |
 | --kiremit | #B5452E | Yalnızca hata ve gecikme |
+| --yosun-acik | #7FA58C | Mürekkep üstünde "Planda" |
+| --kiremit-acik | #DB7861 | Mürekkep üstünde "Gecikmiş" |
 Kontrast: metin en az 4,5:1, büyük metin 3:1. Safran beyaz zemin üstünde metin için yetersizdir, yalnızca çizgi ve zemin olarak kullanılır. Mor–mavi geçiş, cam efekti ve renkli başlık metni yok. Fotoğraf üstündeki yazının altında mürekkebe inen perde bulunur; yazısız fotoğrafa perde konmaz.
 
 ## Yazı
@@ -61,13 +64,13 @@ Kontrast: metin en az 4,5:1, büyük metin 3:1. Safran beyaz zemin üstünde met
 | gövde | Manrope | 17 px | 1,65 | 400 | 0 |
 | küçük | Manrope | 14 px | 1,5 | 500 | 0 |
 
-"Ekran" boyu yalnızca ana sayfa girişindedir; iç sayfa başlığı "büyük başlık" olur. Alt alta gelen fiyat ve m² değerleri Manrope tabular-nums ile yazılır.
+"Ekran" boyu yalnızca ana sayfa sloganında ve şantiye yüzdesindedir; sayfa ve bölüm başlıkları "büyük başlık", yarım sayfa ve alt başlıklar "başlık" olur. "m²" serif başlıkta yazılmaz. Alt alta gelen fiyat ve m² değerleri Manrope tabular-nums ile yazılır.
 Metin satırı en çok 68 karakter. Büyük harfli etiket yok; tek istisna logodaki YEŞİLSIRT yazısıdır.
 
 ## Boşluk ve ızgara
 - 8 tabanlı ölçek: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px
 - Bölümler arası: telefonda 64, geniş ekranda 128 px
-- Kenar boşluğu telefonda 20, 760 px üstünde 56 px. İçerik ana sayfada en çok 1600, iç sayfalarda en çok 1240 px
+- Kenar boşluğu telefonda 20, 760 px üstünde 56 px. İçerik en çok 1600 px
 - Tam ekran fotoğraf kenardan kenaradır: geniş ekranda yaklaşık 760, telefonda 440 px yükseklik. Fotoğrafla ona bağlı metin arasında boşluk bırakılmaz
 - 12 sütunlu ızgara, ara 24 px; kırılma noktaları 760 ve 1100 px
 - Başlıklar sola yaslı
@@ -78,7 +81,9 @@ Metin satırı en çok 68 karakter. Büyük harfli etiket yok; tek istisna logod
 
 ## Bileşenler
 - **Ana düğme (koyu zemin):** beyaz zemin, mürekkep yazı; üzerine gelince --tas.
-- **Fotoğraf sahnesi:** tam ekran fotoğraf, altında yan yana dört ad (telefonda alt alta); seçilinin üstünde 2 px safran çizgi ve beyaz yazı, ötekiler %65 opaklık. Klavyeyle de seçilir.
+- **Fotoğraf sahnesi:** tam ekran fotoğraf, altında yan yana dört ad (telefonda alt alta); seçilinin üstünde 2 px safran çizgi ve beyaz yazı, ötekiler %65 opaklık. 5 saniyede bir kendiliğinden geçer, çizgi dolarak süreyi gösterir; ada dokununca o alan açılır ve 10 saniye kalır. Fotoğrafa dokunmak bekletir. Hareket azaltma açıksa kendiliğinden geçmez. Klavyeyle de seçilir.
+- **Bölüm başı:** solda büyük başlık, sağda en çok iki cümle ve bir bağlantı; telefonda alt alta.
+- **Yarım sayfa:** fotoğraf kenardan ekranın yarısına kadar, öteki yarıda başlık ve kısa metin; telefonda fotoğraf üstte.
 - **Ana düğme (açık zemin):** --yosun zemin, beyaz yazı, 600, yükseklik 52 px, yanlarda 28 px; üzerine gelince --yosun-koyu; odakta 2 px safran çizgi + 2 px boşluk; pasifken %45 opaklık.
 - **İkincil düğme:** şeffaf zemin, 1 px mürekkep kenar; koyu zeminde beyaz kenar.
 - **Sessiz bağlantı:** altı çizili metin, üzerine gelince çizgi kalınlaşır. Bağlantı metnine ok işareti eklenmez.

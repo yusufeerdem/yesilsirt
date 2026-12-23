@@ -145,11 +145,11 @@ html:has(dialog[open]) { overflow: hidden; }
   .alt-bilgi .ust { grid-template-columns: 5fr 4fr 3fr; gap: var(--b-24); }
 }
 
-/* Alt sayfaların başlığı */
-.sayfa-basi { padding-block: calc(var(--ust-menu) + var(--b-64)) var(--bolum); min-height: 72svh; }
-.sayfa-basi h1 { max-width: 18ch; }
+/* Bulunamayan sayfa */
+.sayfa-basi { padding-block: calc(var(--ust-menu) + var(--b-96)) var(--bolum); min-height: 72svh; }
 .sayfa-basi .giris-metni { margin-top: var(--b-24); max-width: 52ch; font-size: var(--yazi-kucuk-baslik); line-height: 1.5; }
 .sayfa-basi .dugme { margin-top: var(--b-32); }
+main:has(.sayfa-basi) { background: var(--murekkep); color: var(--beyaz); }
 
 /* JavaScript kapalıysa menü sayfayla kayar, çalışmayacak düğmeler görünmez */
 @media (scripting: none) {

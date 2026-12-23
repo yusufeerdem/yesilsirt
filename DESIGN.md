@@ -50,7 +50,19 @@ Ana sayfadan çıkanlar ve yeni yerleri:
 
 ### İç sayfalar
 
-Bilgi okunan yerlerdir, bu yüzden zemin çoğunlukla taş ve beyazdır. Akşam ışığı buraya başlık yazısıyla, aynı üst menüyle ve sayfa başına en çok bir tam ekran fotoğrafla taşınır. Proje bilgi şeridi (4 kutu) Proje sayfasında, başlığın altındadır.
+Ana sayfayla aynı dili konuşur: koyu ya da fotoğraflı giriş, büyük serif başlık, solda başlık ve sağda kısa metinle açılan bölümler, sırayla gelen mürekkep ve taş zeminler. Beyaz zeminli bölüm yoktur; beyaz yalnızca form alanı, harita ve plan gibi yüzeylerdedir. Yan yana iki bölüm aynı zemini kullanmaz.
+
+| Sayfa | Giriş | Bölümler (zemin) |
+|---|---|---|
+| Proje | Cephe fotoğrafı | Rakamlar ve tip dağılımı (mürekkep), vaziyet planı (taş), yarım sayfa balkon (mürekkep), Neden Yeşilsırt (taş), sosyal olanaklar (mürekkep), yarım sayfa salon (taş), galeri (mürekkep) |
+| Daire tipleri | Sedir salonu; altında dört tipe giden adlar | Fidan (taş), Çınar (mürekkep), Meşe (taş), Sedir (mürekkep), malzeme (taş), karşılaştırma (mürekkep) |
+| Şantiye durumu | Fotoğrafsız koyu giriş: yüzde ve altı blok kulesi | Bitiş takvimi (taş), blok blok durum (mürekkep), durumların anlamı (taş) |
+| Konum | Akşam görünümü | Harita ve yerler (taş), yarım sayfa yamaç (mürekkep), satış ofisi (taş) |
+| İletişim | Fotoğrafsız koyu giriş: başlık, form, satış ofisi | Sık sorulanlar (taş) |
+
+- Fotoğraflı giriş ekranın %82'sidir; başlık `--yazi-buyuk`, altında bilgi satırı.
+- Malzemeler renk kutusuyla değil, daire fotoğraflarından kesilen gerçek ayrıntılarla gösterilir.
+- Şantiye fotoğrafı yoktur, yerine kuleler kullanılır.
 
 ## 3. Renkler
 
@@ -67,6 +79,8 @@ Bilgi okunan yerlerdir, bu yüzden zemin çoğunlukla taş ve beyazdır. Akşam 
 | `--cizgi-acik` | `rgba(255, 255, 255, .18)` | Koyu zeminde ayırıcı |
 | `--safran` | `#E0A526` | Tek vurgu: seçili olanın üstündeki 2 px çizgi, "Riskli". Metin rengi olmaz |
 | `--kiremit` | `#B5452E` | Yalnızca hata ve "Gecikmiş" |
+| `--yosun-acik` | `#7FA58C` | Mürekkep üstünde "Planda" çubuğu ve kulesi |
+| `--kiremit-acik` | `#DB7861` | Mürekkep üstünde "Gecikmiş" |
 
 Metin karşıtlığı en az 4,5:1, büyük metin 3:1. Durum rengi her zaman yazıyla birlikte gösterilir.
 
@@ -92,7 +106,7 @@ Libre Caslon Display'in ince çizgileri küçük boyda kaybolur; **28 px altınd
 | `--yazi-kucuk` | Manrope | 14 px | 1,5 | 500 | 0 |
 
 - Giriş sloganı 760 px üstünde tek satırdır: `min(120px, (100vw - 112px) / 10.5)`. Altında iki satırdır ve ekran genişliğinin %14,8'idir (390 px telefonda 58 px). Daha büyüğü fotoğrafı örtüyordu.
-- İç sayfalarda sayfa başlığı `--yazi-buyuk`, bölüm başlıkları `--yazi-baslik` olur; `--yazi-ekran` yalnızca ana sayfa girişindedir.
+- Sayfa ve bölüm başlıkları `--yazi-buyuk`, yarım sayfa ve alt başlıklar `--yazi-baslik` olur. `--yazi-ekran` yalnızca ana sayfa sloganında ve şantiye yüzdesindedir.
 - "m²" serif başlıkta yazılmaz; üst simge fazla büyük kalır. Gerekirse birim Manrope ile yazılır.
 - Alt alta gelen fiyat ve m² değerleri eşit genişlikte rakamla (Manrope, tabular-nums) yazılır.
 
@@ -103,7 +117,7 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; 
 - Ölçek: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px (`--b-4` … `--b-128`)
 - Bölüm arası `--bolum`: telefonda 64, geniş ekranda 128 px
 - Kenar telefonda 20, 760 px üstünde 56 px
-- Ana sayfada içerik iki kenar arasını doldurur, en çok 1600 px. İç sayfalarda en çok 1240 px
+- İçerik bütün sayfalarda iki kenar arasını doldurur, en çok 1600 px
 - Tam ekran fotoğraf kenardan kenaradır, köşesi düzdür: geniş ekranda yaklaşık 760, telefonda 440 px yükseklik
 - Fotoğrafla ona bağlı metin arasında boşluk bırakılmaz; bölüm boşluğu yalnızca konu değişince konur
 - 12 sütun, ara 24 px; kırılma noktaları 760 ve 1100 px
@@ -121,6 +135,8 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; 
 | Ana düğme, açık zemin | Yosun zemin, beyaz yazı, 600, 52 px yükseklik, yanlarda 28 px |
 | Ana düğme, koyu zemin | Beyaz zemin, mürekkep yazı, aynı ölçü; üzerine gelince taş |
 | Fotoğraf sahnesi | Tam ekran fotoğraf, altında yan yana dört ad (telefonda alt alta). Seçilinin üstünde 2 px safran çizgi, yazısı beyaz; ötekiler %65 opaklık. Fotoğraflar 5 saniyede bir kendiliğinden geçer; safran çizgi dolarak süreyi gösterir. Ada dokununca o alan açılır ve 10 saniye kalır. Fotoğrafa dokunmak, fareyle üzerine gelmek ya da klavye odağı bekletir. Hareket azaltma açıksa kendiliğinden geçmez |
+| Bölüm başı | Solda `--yazi-buyuk` başlık, sağda en çok iki cümle ve bir bağlantı; telefonda alt alta |
+| Yarım sayfa | Fotoğraf kenardan ekranın yarısına kadar, öteki yarıda başlık ve kısa metin; telefonda fotoğraf üstte |
 | Bilgi satırı | Girişte sloganın altında: ince açık çizgi, solda bir satır yazı, sağda düğme |
 | İkincil düğme | Şeffaf zemin, 1 px mürekkep kenar; koyu zeminde beyaz kenar |
 | Sessiz bağlantı | Altı çizili, üzerine gelince çizgi kalınlaşır, ok işareti yok |
@@ -131,7 +147,7 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; 
 
 ### Ortak parçalar
 
-- **Üst menü:** solda iki çizgi ve "Menü", ortada logo, sağda "Bilgi alın". Geniş ekranda da böyledir; sayfa bağlantıları menünün içindedir. Telefonda logo solda, "Menü" sağdadır. Girişin üstünde şeffaf ve 104 px; kaydırınca 72 px, mürekkep zemin ve ince açık alt çizgi. İç sayfalarda baştan mürekkep zemin.
+- **Üst menü:** solda iki çizgi ve "Menü", ortada logo, sağda "Bilgi alın". Geniş ekranda da böyledir; sayfa bağlantıları menünün içindedir. Telefonda logo solda, "Menü" sağdadır. Girişin üstünde şeffaf ve 104 px; kaydırınca 72 px, mürekkep zemin ve ince açık alt çizgi. Fotoğraflı girişi olan her sayfada böyledir; Şantiye durumu ve İletişim'de baştan mürekkep zemin.
 - **Açılan menü:** her ekranda aynı; tam ekran mürekkep zemin, Libre Caslon Display ile büyük sayfa adları, "Kapat". Esc kapatır, odak içeride kalır, kapanınca düğmeye döner.
 - **Bilgi alın:** geniş ekranda üst menünün sağında, telefonda altta sabit düğme (girişte ve sayfadaki talep formu ekrandayken görünmez). Sağ kenardaki dikey sekme kalktı. Formu yan panelde açar.
 - **Talep formu:** hatalar alanın altında yazılır, odak ilk hataya gider. Sonuç metni yalnızca "Mesajınız alındı". Gönderilirken düğme "Gönderiliyor" yazar; gönderilemezse neden düğmenin üstünde yazılır ve alanlar dolu kalır.
@@ -148,7 +164,7 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; 
 
 - Fotogerçekçi mimari render: orta yükseklikte bloklar, açık taş cephe, ahşap ayrıntı, geniş balkon, orman manzarası, doğal ışık. Tabela, logo, okunur yazı yok.
 - Girişte 16:9 (telefonda 9:16), kartlarda 4:3. WebP; küçük 640 px, büyük 1152–1248 px.
-- Tam ekran kullanılan fotoğraf en az 1920 px, tercihen 2560 px geniştir. Yamaç, yürüyüş yolu, oyun alanı, spor salonu ve Sedir balkonu Real-ESRGAN ile büyütüldü; `-1920.webp` ve `-2560.webp` sürümleri vardır.
+- Tam ekran kullanılan fotoğraf en az 1920 px, tercihen 2560 px geniştir. Yamaç, yürüyüş yolu, oyun alanı, spor salonu, cephe, akşam görünümü, Sedir balkonu ve salonu, Fidan balkonu, Meşe salonu Real-ESRGAN ile büyütüldü; `-1920.webp` ve `-2560.webp` sürümleri vardır.
 - Aynı fotoğraf ana sayfada iki kez kullanılmaz.
 - İlk ekran dışında `loading="lazy"`, her görselde anlamlı alt metin.
 - Simgeler tek set: 24 px, çizgi, 1,5 px kalınlık. Emoji yok.

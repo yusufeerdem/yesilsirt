@@ -1,37 +1,38 @@
-<section class="sayfa-basi dar kap">
-  <h1>Yamaçta altı blok, 22 dönüm park</h1>
-  <p class="giris-metni">Yeşilsırt Konutları, Kuzeykent ilçesinde ormana bakan hafif eğimli bir yamaca kuruluyor. Planlanan teslim 2028.</p>
+<section class="giris alt-giris koyu">
+  {{hero:cephe}}
+  <div class="kap genis">
+    <h1>Yamaçta altı blok, 22 dönüm park</h1>
+    <div class="giris-satiri"><p>Kuzeykent ilçesinde, ormana bakan hafif eğimli bir yamaç.</p><a class="dugme acik-dugme" href="#vaziyet">Vaziyet planını görün</a></div>
+  </div>
 </section>
 
-<section class="kap proje-bilgileri" aria-label="Proje bilgileri"><dl class="serit">{{bolum:serit}}</dl></section>
-
-<section class="kap" aria-label="Vaziyet planı">
-  {{bolum:vaziyet}}
-  <ol class="vaziyet-yerler">{{bolum:vaziyetYerleri}}</ol>
-  <p class="kucuk ikincil dipnot">Şematik vaziyet planı, ölçekli değildir.</p>
-</section>
-
-<section class="bolum kap iki-sutun">
-  <h2>Proje künyesi</h2>
-  <div>
-    <dl class="kunye">{{bolum:kunye}}</dl>
+<section class="koyu-zemin koyu ilk-bolum" aria-labelledby="rakam-basligi">
+  <div class="kap genis">
+    <div class="bas"><h2 id="rakam-basligi">Yapı, rakamlarla.</h2></div>
+    <dl class="rakamlar"><div><dt>m² toplam inşaat alanı</dt><dd>51.434</dd></div><div><dt>m² brüt konut alanı</dt><dd>35.472</dd></div><div><dt>araçlık kapalı otopark</dt><dd>360</dd></div><div><dt>planlanan teslim</dt><dd>2028</dd></div></dl>
     <div class="dagilim"><h3>312 konutun tiplere dağılımı</h3><ul>{{bolum:dagilim}}</ul></div>
   </div>
 </section>
 
-<section class="beyaz-zemin">
-  <div class="bolum kap hakkinda">
-    {{dis:cephe}}
-    <div>
-      <h2>Açık taş, ahşap ve geniş balkon</h2>
-      <p>Bloklar orta yükseklikte ve sade. Cephe açık taş renkli, balkon korkulukları dikey ahşap çıtalı.</p>
-      <p>Salonlar balkona açılıyor ve ormana bakıyor.</p>
-    </div>
+<section class="bolum" id="vaziyet">
+  <div class="kap genis">
+    <div class="bas"><h2>Park ortada, bloklar çevresinde.</h2><div><p>Şematik vaziyet planı, ölçekli değildir.</p></div></div>
+    {{bolum:vaziyet}}
+    <ol class="vaziyet-yerler">{{bolum:vaziyetYerleri}}</ol>
+  </div>
+</section>
+
+<section class="yarim koyu-zemin koyu">
+  {{tam:fidan-5}}
+  <div>
+    <h2>Açık taş, ahşap ve geniş balkon.</h2>
+    <p>Bloklar orta yükseklikte ve sade. Cephe açık taş renkli, balkon korkulukları dikey ahşap çıtalı.</p>
+    <p>Salonlar balkona açılıyor ve ormana bakıyor.</p>
   </div>
 </section>
 
 <section class="nedenler" data-nedenler>
-  <div class="kap nedenler-sahne">
+  <div class="kap genis nedenler-sahne">
     <h2>Neden Yeşilsırt</h2>
     <ol>
       <li class="etkin">
@@ -54,9 +55,9 @@
   </div>
 </section>
 
-<section class="beyaz-zemin" id="olanaklar">
-  <div class="bolum kap">
-  <div class="bolum-basi"><h2>Sosyal olanaklar</h2><p>Yürüyüş yolu, oyun alanları ve spor salonu projenin içinde. Kapalı otopark 360 araçlık.</p></div>
+<section class="koyu-zemin koyu bolum" id="olanaklar">
+  <div class="kap genis">
+    <div class="bas"><h2>Hepsi projenin içinde.</h2><div><p>Yürüyüş yolu, oyun alanları ve spor salonuna site dışına çıkmadan gidilir.</p></div></div>
   <div class="olanak-izgara">
     <article>{{dis:yuruyus-yolu}}<h3>Yürüyüş yolu</h3><p>22 dönümlük park ve peyzaj alanının içinden geçer.</p></article>
     <article>{{dis:oyun-alani}}<h3>Çocuk oyun alanları</h3><p>Park ve peyzaj alanının içinde yer alır.</p></article>
@@ -65,20 +66,18 @@
   </div>
 </section>
 
-<section>
-  <div class="bolum kap hakkinda ters">
-    {{bolum:salonFoto}}
-    <div>
-      <h2>Dört tipte aynı iç mekân dili</h2>
-      <p>Meşe zemin, yosun yeşili mutfak ve siyah ince doğrama Fidan'dan Sedir'e bütün dairelerde aynı.</p>
-      <a class="baglanti" href="daire-tipleri.html">Daireleri oda oda görün</a>
-    </div>
+<section class="yarim ters">
+  {{tam:mese-2}}
+  <div>
+    <h2>Dört tipte aynı iç mekân dili.</h2>
+    <p>Meşe zemin, yosun yeşili mutfak ve siyah ince doğrama Fidan'dan Sedir'e bütün dairelerde aynı.</p>
+    <a class="baglanti" href="daire-tipleri.html">Daireleri oda oda görün</a>
   </div>
 </section>
 
-<section class="bolum galeri koyu">
-  <div class="kap">
-    <h2>Galeri</h2>
+<section class="bolum galeri koyu-zemin koyu">
+  <div class="kap genis">
+    <h2 class="buyuk">Galeri</h2>
     {{bolum:galeri}}
   </div>
 </section>
