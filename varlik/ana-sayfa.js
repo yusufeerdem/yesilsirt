@@ -26,56 +26,66 @@
   }
 }
 
-/* Sayfadaki tanıtım filmi: ekrana gelince sessiz başlar (tarayıcılar sesli başlatmaya izin vermez), ekrandan çıkınca durur.
-   Ses ilk açıldığında film başa döner. Hareket azaltma ya da veri tasarrufu açıksa kendiliğinden başlamaz. */
+/* Sayfadaki tanıtım filmi: ekrana girince kendiliğinden, sessiz başlar; ekrandan çıkınca durur. Her ekranda yataydır,
+   telefonda rozetleri büyütülmüş "mobil" sürüm oynar. Sessizken ses izi olmayan hafif dosya oynar; ses açılınca sesli
+   dosya baştan başlar, bitince sessiz döngüye dönülür. Başlatma düğmesi yoktur; filme dokunmak duraklatır ya da sürdürür.
+   Tarayıcı videoyu engellerse (iPhone düşük güç modu) aynı dosya Safari'de hareketli görsel olarak oynar.
+   Hareket azaltma ya da veri tasarrufu açıksa kendiliğinden başlamaz, ses düğmesiyle başlar. */
 {
   const kutu = document.querySelector('[data-film]');
   const film = kutu.querySelector('video');
   const ses = kutu.querySelector('[data-film-ses]');
-  const oynatici = kutu.querySelector('[data-film-oynat]');
-  const dik = matchMedia('(max-width: 759px) and (orientation: portrait)');
+  const dar = matchMedia('(max-width: 759px)');
   const buyuk = document.getElementById('film-penceresi');
   let istenen = !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
-  let gorunur = false, sesAcildi = false;
-  const durum = (dugme, acik) => dugme.querySelectorAll('[data-durum]').forEach((x) => { x.hidden = (x.dataset.durum === 'acik') !== acik; });
-  const yaz = () => {
-    durum(ses, !film.muted);
-    durum(oynatici, !film.paused);
-    oynatici.setAttribute('aria-label', film.paused ? 'Filmi oynatın' : 'Filmi duraklatın');
-    film.loop = film.muted; // sesli izlenen film sonunda durur
-  };
+  let gorunur = false, sesli = false, yedek = null;
+  const yaz = () => ses.querySelectorAll('[data-durum]').forEach((x) => { x.hidden = (x.dataset.durum === 'acik') !== sesli; });
   const sec = () => {
-    const surum = dik.matches ? 'dikey' : 'yatay';
+    const surum = (dar.matches ? 'mobil' : 'yatay') + (sesli ? '' : 'Sessiz');
     if (film.dataset.surum === surum) return;
-    const an = film.currentTime;
+    const an = film.dataset.surum?.endsWith('Sessiz') === !sesli ? film.currentTime : 0; // yalnızca ekran değiştiyse kaldığı yer korunur
     film.dataset.surum = surum;
+    film.muted = !sesli;
+    film.loop = !sesli;
     film.preload = 'auto';
     film.src = film.dataset[surum];
     if (an) film.addEventListener('loadedmetadata', () => { film.currentTime = an; }, { once: true });
   };
-  const uygula = () => {
-    if (istenen && gorunur && !document.hidden && !buyuk.open) { sec(); film.play().catch(() => { /* düşük güç modu: oynat düğmesi görünür */ }); } else film.pause();
+  const yedekKaldir = () => { yedek?.remove(); yedek = null; };
+  const yedekAc = () => {
+    if (yedek || sesli) return;
+    yedek = new Image();
+    yedek.className = 'film-yedek';
+    yedek.alt = '';
+    yedek.onerror = yedekKaldir; // mp4 görselini yalnızca Safari açar; ötekilerde kapak kalır
+    yedek.src = film.dataset[film.dataset.surum];
+    film.before(yedek);
   };
-  film.muted = true;
-  kutu.querySelector('[data-film-dugmeler]').hidden = false;
-  ['play', 'pause', 'volumechange'].forEach((o) => film.addEventListener(o, yaz));
-  film.addEventListener('playing', () => kutu.classList.add('basladi'));
-  film.addEventListener('ended', () => { istenen = false; yaz(); });
-  ses.addEventListener('click', () => {
-    film.muted = !film.muted;
-    if (film.muted) return;
+  const uygula = () => {
+    if (!istenen || !gorunur || document.hidden || buyuk.open) { film.pause(); return; }
     sec();
-    if (!sesAcildi) film.currentTime = 0;
-    sesAcildi = true;
-    istenen = gorunur = true;
+    if (film.paused) film.play().catch((hata) => { if (hata.name === 'NotAllowedError') yedekAc(); });
+  };
+  const sesAyarla = (acik) => { sesli = acik; sec(); yaz(); uygula(); };
+  film.defaultMuted = film.muted = true;
+  kutu.querySelector('[data-film-dugmeler]').hidden = false;
+  film.addEventListener('playing', () => { kutu.classList.add('basladi'); yedekKaldir(); });
+  film.addEventListener('ended', () => sesAyarla(false));
+  ses.addEventListener('click', () => { istenen = gorunur = true; sesAyarla(!sesli); });
+  film.addEventListener('click', () => {
+    if (yedek) { uygula(); return; }
+    istenen = film.paused;
     uygula();
   });
-  oynatici.addEventListener('click', () => { istenen = film.paused; if (istenen) gorunur = true; uygula(); });
-  new IntersectionObserver(([g]) => { gorunur = g.intersectionRatio >= .4; uygula(); }, { threshold: [0, .4] }).observe(kutu);
-  dik.addEventListener('change', () => { if (film.dataset.surum) { sec(); uygula(); } });
+  // Kaydırma başlar başlamaz iner, film ekrana geldiğinde hazır olur
+  if (istenen) addEventListener('scroll', sec, { once: true, passive: true });
+  // Engellenen video ilk dokunuşta yeniden denenir
+  ['touchend', 'click'].forEach((o) => addEventListener(o, (olay) => { if (yedek && !kutu.contains(olay.target)) uygula(); }, { passive: true }));
+  new IntersectionObserver(([g]) => { gorunur = g.intersectionRatio >= .1; uygula(); }, { threshold: [0, .1] }).observe(kutu);
+  dar.addEventListener('change', () => { if (film.dataset.surum) { yedekKaldir(); sec(); uygula(); } });
   document.addEventListener('visibilitychange', uygula);
   // Tam ekran pencere açılınca buradaki film durur, kapanınca sessiz sürer
-  document.querySelector('[data-ac="film-penceresi"]').addEventListener('click', () => { film.muted = true; film.pause(); });
+  document.querySelector('[data-ac="film-penceresi"]').addEventListener('click', () => { sesAyarla(false); film.pause(); });
   buyuk.addEventListener('close', uygula);
   yaz();
 }
