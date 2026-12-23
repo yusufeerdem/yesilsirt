@@ -91,20 +91,20 @@
       gozcu.unobserve(g.target);
     }), { rootMargin: '0px 0px -8% 0px' });
     hepsi('main > section:not(.giris) > *, main > section > .kap > *').forEach((oge) => {
-      if (oge.closest('.giris') || oge.matches('.kap') || oge.getBoundingClientRect().top < innerHeight) return;
+      if (oge.closest('.giris') || oge.matches('.kap, .orman-doku') || oge.getBoundingClientRect().top < innerHeight) return;
       oge.classList.add('bekliyor');
       requestAnimationFrame(() => oge.classList.add('belirir'));
       gozcu.observe(oge);
     });
   }
 
-  // Konum: listeden seçilen yer haritada işaretlenir
+  // Konum: listeden ya da haritadan seçilen yer işaretlenir, projeden oraya giden yol çizilir
   const harita = bul('[data-harita]');
   if (harita) {
     const dugmeler = hepsi('button[data-yer]', harita);
     const sec = (no) => {
       dugmeler.forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.yer === no)));
-      hepsi('.nokta', harita).forEach((n) => n.classList.toggle('secili', n.dataset.yer === no));
+      hepsi('.nokta, .tarif', harita).forEach((n) => n.classList.toggle('secili', n.dataset.yer === no));
     };
     dugmeler.forEach((d) => d.addEventListener('click', () => {
       sec(d.getAttribute('aria-pressed') === 'true' ? null : d.dataset.yer);
@@ -115,6 +115,7 @@
       });
     }));
     hepsi('.nokta', harita).forEach((n) => n.addEventListener('click', () => sec(n.dataset.yer)));
+    sec('1'); // açılışta orman girişinin yolu görünür
   }
 
   // İletişim: ofis şu an açık mı (İstanbul saatiyle)

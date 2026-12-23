@@ -1,6 +1,7 @@
 // Veriden üretilen bölümler. Sayfada {{bolum:ad}} ile çağrılır.
 import { tipler, satis, bloklar, toplamIlerleme, onaylandi, otopark, satisOfisi, yakinYerler, planlar, vaziyetYerleri, santiye, santiyeOnaylandi, guncelleme, iletisim } from './veri.mjs';
 import { odaGorselleri, disGorseller } from './gorseller.mjs';
+import { harita } from './harita.mjs';
 import { simge } from './simgeler.mjs';
 import { cizimler } from './varlik/canli.mjs';
 
@@ -44,16 +45,8 @@ ${odalar.map(([ad, x, y, e, b], i) => `<rect data-oda-no="${i}" class="oda${/Ban
 ${odalar.map(kapi).join('')}${odalar.map(([, x, y, e, b], i) => `<text x="${(x + e / 2).toFixed(2)}" y="${(y + b / 2).toFixed(2)}">${i + 1}</text>`).join('')}</svg>`;
 }
 
-const harita = (adet) => `<svg class="harita" viewBox="0 0 640 560" role="img" aria-label="Şematik konum haritası: kuzeyde orman, ortada Yeşilsırt Konutları, çevresinde ${adet} numaralı yer">
-<rect class="zemin" width="640" height="560"/>
-<path class="orman" d="M0 0H640V214C560 236 520 176 440 180S330 128 262 168 120 262 0 232z"/>
-<path class="egim" d="M0 180C120 210 200 130 270 118S420 110 460 128 580 170 640 160M0 128C120 156 200 82 280 70S440 62 480 76 590 112 640 104"/>
-<path class="yol genis" d="M0 540C180 500 420 540 640 500"/>
-<path class="yol" d="M0 440C120 440 200 400 300 372S420 330 470 318 600 330 640 350M300 372C320 420 330 460 330 516M446 326C440 380 460 440 452 516M566 326V508M128 430V522M322 360C300 300 280 240 300 172"/>
-<g class="bloklar"><rect x="352" y="262" width="22" height="34"/><rect x="384" y="250" width="22" height="34"/><rect x="416" y="240" width="22" height="34"/><rect x="362" y="306" width="22" height="26"/><rect x="394" y="296" width="22" height="26"/><rect x="426" y="286" width="22" height="26"/></g>
-<text x="342" y="226" class="proje">Yeşilsırt Konutları</text><text x="70" y="76" class="orman-adi">Orman</text>
-${yakinYerler.slice(0, adet).map((y, i) => `<g class="nokta" data-yer="${i}"><circle cx="${y.x}" cy="${y.y}" r="17"/><text x="${y.x}" y="${y.y}">${i + 1}</text></g>`).join('')}</svg>`;
-const yerSatirlari = (adet) => yakinYerler.slice(0, adet).map((y, i) => `<li>${simge(y.simge)}<span class="yer-adi"><b>${i + 1}.</b> ${y.ad}</span><span class="uzaklik"><b>${y.uzaklik}</b><span>${y.sure}</span></span></li>`).join('');
+const tur = { durak: 'Ulaşım', metro: 'Ulaşım', yol: 'Ulaşım', agac: 'Doğa', okul: 'Eğitim', carsi: 'Alışveriş', hastane: 'Sağlık' };
+const yerSatiri = (y, i) => `<li><button type="button" data-yer="${i}" aria-pressed="false"><span class="yer-no">${i + 1}</span><span class="yer-adi"><b>${y.ad}</b><span>${tur[y.simge]}, ${y.sure}</span></span><span class="uzaklik">${y.uzaklik.replace(' ', '\u00a0')}</span></button></li>`;
 
 // Sayfada {{tam:cephe}} ya da {{tam:sedir-11}}; {{hero:...}} ilk ekrandadır, hemen iner
 export const tamFoto = (ad, hero = false) => {
@@ -125,7 +118,7 @@ ${nokta.map(([x, y], i) => `<g class="nokta"><circle cx="${x}" cy="${y}" r="21"/
   tipSatirlari: () => tipler.map((t) => `<li><a href="daire-tipleri.html#${kisa(t.ad)}"><b>${t.ad}</b><span class="oda">${t.oda}</span><span class="alan-bilgisi">${t.brut} m² brüt, ${t.net} m² net</span><span class="fiyat">₺${sayi(t.fiyat)}</span></a></li>`).join(''),
   balkonFoto: () => tamFoto('sedir-11'),
   haritaOzeti: () => harita(3),
-  yerOzeti: () => yerSatirlari(3),
+  yerOzeti: () => yakinYerler.slice(0, 3).map(yerSatiri).join(''),
 
   // Neden Yeşilsırt: maddelerin kanıtları (şantiye özeti canli.mjs'deki santiye çizimidir)
   yesilFoto: () => disFoto('yuruyus-yolu', '(min-width: 1100px) 700px, 100vw'),
@@ -142,7 +135,7 @@ ${nokta.map(([x, y], i) => `<g class="nokta"><circle cx="${x}" cy="${y}" r="21"/
   tamEkran: () => `<dialog class="tam-ekran koyu" id="tam-ekran" aria-label="Görsel, tam ekran"><div class="pencere-ust"><p data-buyuk-ad></p><button class="metin-dugme" type="button" data-kapat>Kapat ${simge('kapat')}</button></div><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1152" height="864"><div class="galeri-alt"><span class="sayac"><b data-buyuk-sira></b></span>${oklar()}</div></dialog>`,
 
   harita: () => harita(yakinYerler.length),
-  yerGruplari: () => [['Yürüyerek', 'yürüyüş'], ['Araçla', 'araçla']].map(([baslik, tur]) => `<h3>${baslik}</h3><ol class="yerler">${yakinYerler.map((y, i) => (y.sure.includes(tur) ? `<li><button type="button" data-yer="${i}" aria-pressed="false">${simge(y.simge)}<span class="yer-adi"><b>${i + 1}.</b> ${y.ad}</span><span class="uzaklik"><b>${y.uzaklik}</b><span>${y.sure.replace(/ (yürüyüş|araçla)$/, '')}</span></span></button></li>` : '')).join('')}</ol>`).join(''),
+  yerGruplari: () => [['Yürüyerek', 'yürüyüş'], ['Araçla', 'araçla']].map(([baslik, nasil]) => `<h3>${baslik}</h3><ol class="yerler">${yakinYerler.map((y, i) => (y.sure.includes(nasil) ? yerSatiri(y, i) : '')).join('')}</ol>`).join(''),
   ofisBilgisi: () => [['Adres', iletisim.adres], ['E-posta', iletisim.eposta], ...satisOfisi.map((s) => { const [gun, ...saat] = s.split(' '); return [gun, saat.join(' ')]; })].map(([ad, x]) => `<div><dt>${ad}</dt><dd>${x}</dd></div>`).join(''),
   sorular: () => {
     return [

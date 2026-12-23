@@ -26,10 +26,10 @@ export const iletisim = { firma: 'Yeşilsırt', adres: 'Yeşilsırt Mahallesi, K
 export const yakinYerler = [
   { ad: 'Yamaçbaşı otobüs durağı', simge: 'durak', uzaklik: '250 m', sure: '3 dk yürüyüş', x: 352, y: 352 },
   { ad: 'Kozalak Yolu orman girişi', simge: 'agac', uzaklik: '300 m', sure: '4 dk yürüyüş', x: 300, y: 172 },
-  { ad: 'Kozalaklı İlkokulu', simge: 'okul', uzaklik: '650 m', sure: '8 dk yürüyüş', x: 226, y: 372 },
+  { ad: 'Kozalaklı İlkokulu', simge: 'okul', uzaklik: '650 m', sure: '8 dk yürüyüş', x: 238, y: 392 },
   { ad: 'Sarnıçiçi Çarşısı', simge: 'carsi', uzaklik: '900 m', sure: '11 dk yürüyüş', x: 446, y: 420 },
   { ad: 'Sırtaltı metro istasyonu', simge: 'metro', uzaklik: '1,4 km', sure: '4 dk araçla', x: 330, y: 466 },
-  { ad: 'Karaçal Anadolu Lisesi', simge: 'okul', uzaklik: '1,8 km', sure: '5 dk araçla', x: 128, y: 414 },
+  { ad: 'Karaçal Anadolu Lisesi', simge: 'okul', uzaklik: '1,8 km', sure: '5 dk araçla', x: 128, y: 430 },
   { ad: 'Kuzeykent Yamaç Hastanesi', simge: 'hastane', uzaklik: '3,2 km', sure: '8 dk araçla', x: 566, y: 396 },
   { ad: 'Kuzey çevre yolu bağlantısı', simge: 'yol', uzaklik: '4,5 km', sure: '10 dk araçla', x: 560, y: 512 },
 ];

@@ -50,7 +50,7 @@ Ana sayfadan çıkanlar ve yeni yerleri:
 
 ### İç sayfalar
 
-Ana sayfayla aynı dili konuşur: koyu ya da fotoğraflı giriş, büyük serif başlık, solda başlık ve sağda kısa metinle açılan bölümler, sırayla gelen mürekkep ve taş zeminler. Beyaz zeminli bölüm yoktur; beyaz yalnızca form alanı, harita ve plan gibi yüzeylerdedir. Yan yana iki bölüm aynı zemini kullanmaz.
+Ana sayfayla aynı dili konuşur: koyu ya da fotoğraflı giriş, büyük serif başlık, solda başlık ve sağda kısa metinle açılan bölümler, sırayla gelen mürekkep ve taş zeminler. Taş bölümlerin arkasında saydam orman vardır (`orman-doku`, %20 yosun): sayfa kayarken yerinde durur, `derle.mjs` ekler. Beyaz zeminli bölüm yoktur; beyaz yalnızca form alanı, harita ve plan gibi yüzeylerdedir. Yan yana iki bölüm aynı zemini kullanmaz.
 
 | Sayfa | Giriş | Bölümler (zemin) |
 |---|---|---|
@@ -74,7 +74,7 @@ Ana sayfayla aynı dili konuşur: koyu ya da fotoğraflı giriş, büyük serif 
 | `--tas` | `#EEF0EC` | Açık bölümlerin zemini |
 | `--beyaz` | `#FFFFFF` | Koyu zeminde metin ve ana düğme; form alanı, harita ve plan yüzeyi |
 | `--beton` | `#9AA19B` | Koyu zeminde ikincil metin, ince çizgi |
-| `--beton-koyu` | `#59635C` | Açık zeminde ikincil metin |
+| `--beton-koyu` | `#4C5650` | Açık zeminde ikincil metin |
 | `--cizgi` | `rgba(28, 35, 33, .12)` | Kart kenarı, ayırıcı |
 | `--cizgi-acik` | `rgba(255, 255, 255, .18)` | Koyu zeminde ayırıcı |
 | `--safran` | `#E0A526` | Tek vurgu: seçili olanın üstündeki 2 px çizgi, "Riskli". Metin rengi olmaz |
@@ -137,6 +137,8 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; 
 | Fotoğraf sahnesi | Tam ekran fotoğraf, altında yan yana dört ad (telefonda alt alta). Seçilinin üstünde 2 px safran çizgi, yazısı beyaz; ötekiler %65 opaklık. Fotoğraflar 5 saniyede bir kendiliğinden geçer; safran çizgi dolarak süreyi gösterir. Ada dokununca o alan açılır ve 10 saniye kalır. Fotoğrafa dokunmak, fareyle üzerine gelmek ya da klavye odağı bekletir. Hareket azaltma açıksa kendiliğinden geçmez |
 | Bölüm başı | Solda `--yazi-buyuk` başlık, sağda en çok iki cümle ve bir bağlantı; telefonda alt alta |
 | Yarım sayfa | Fotoğraf kenardan ekranın yarısına kadar, öteki yarıda başlık ve kısa metin; telefonda fotoğraf üstte |
+| Konum haritası | `kaynak/harita.mjs` çizer: mürekkep zemin, ağaçlı orman, yollar, yapılar. Seçilen yerin yolu projeden safran çizgiyle uzanır; açılışta orman girişi seçilidir |
+| Yer listesi | Haritadakiyle aynı numara yuvarlak içinde, ad, altında tür ve süre, sağda büyük serif uzaklık; seçilinin üstünde safran çizgi |
 | Bilgi satırı | Girişte sloganın altında: ince açık çizgi, solda bir satır yazı, sağda düğme |
 | İkincil düğme | Şeffaf zemin, 1 px mürekkep kenar; koyu zeminde beyaz kenar |
 | Sessiz bağlantı | Altı çizili, üzerine gelince çizgi kalınlaşır, ok işareti yok |
@@ -208,6 +210,7 @@ kaynak/
   kalip.html           her sayfanın iskeleti
   veri.mjs             bütün rakamlar ve örnek değerler
   bolumler.mjs         veriden üretilen bölümler
+  harita.mjs           konum haritasının çizimi
   gorseller.mjs        görsellerin alt metinleri
   simgeler.mjs         simge seti
   parcalar/            menüler, alt bilgi, talep formu ve paneli, logo

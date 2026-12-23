@@ -25,7 +25,7 @@ Proje bilgileri, renkler ve üslup `yesilsirt-marka` skill'indedir; önce onu ok
 - "Bilgi alın" formu yan panelde açar: geniş ekranda üst menüde, telefonda altta sabit düğme. Sabit düğme girişte ve sayfadaki form ekrandayken gizlenir. Yan kenarda sekme yok.
 
 ## İç sayfalar
-Ana sayfayla aynı dil: koyu ya da fotoğraflı giriş, büyük serif başlık, sırayla gelen mürekkep ve taş zeminler. Beyaz zeminli bölüm yok; yan yana iki bölüm aynı zemini kullanmaz. Aşağıdaki bölümler ana sayfada tekrarlanmaz.
+Ana sayfayla aynı dil: koyu ya da fotoğraflı giriş, büyük serif başlık, sırayla gelen mürekkep ve taş zeminler. Taş bölümlerin arkasında saydam orman dokusu durur (yosun, %20), sayfa kayarken yerinde kalır. Beyaz zeminli bölüm yok; yan yana iki bölüm aynı zemini kullanmaz. Aşağıdaki bölümler ana sayfada tekrarlanmaz.
 - **Proje:** cephe fotoğraflı giriş; rakamlar ve tip dağılımı, vaziyet planı, yarım sayfa balkon, "Neden Yeşilsırt" ve üç kanıtı, sosyal olanaklar, yarım sayfa salon, galeri.
 - **Daire tipleri:** salon fotoğraflı giriş ve dört tipe giden adlar; her tip kendi bölümünde (oda görselleri, kat planı, oda listesi), malzemeler, karşılaştırma tablosu. Malzemeler renk kutusuyla değil, daire fotoğraflarından kesilen ayrıntılarla gösterilir.
 - **Şantiye durumu:** fotoğrafsız koyu giriş (yüzde ve altı blok kulesi); bitiş takvimi, blok blok durum, durumların anlamı.
@@ -40,7 +40,7 @@ Ana sayfayla aynı dil: koyu ya da fotoğraflı giriş, büyük serif başlık, 
 | --yosun-koyu | #2F4537 | Ana düğme üzerine gelince |
 | --tas | #EEF0EC | Açık bölümlerin zemini |
 | --beyaz | #FFFFFF | Koyu zeminde metin ve ana düğme; form alanı, harita ve plan yüzeyi |
-| --beton | #9AA19B | Koyu zeminde ikincil metin, ince çizgi (açık zeminde metin için #59635C) |
+| --beton | #9AA19B | Koyu zeminde ikincil metin, ince çizgi (açık zeminde metin için #4C5650) |
 | --cizgi | rgba(28, 35, 33, .12) | Kart kenarı, ayırıcı |
 | --safran | #E0A526 | Tek vurgu: seçili olanın üstündeki 2 px çizgi ve "Riskli" durumu. Metin rengi olarak kullanılmaz |
 | --kiremit | #B5452E | Yalnızca hata ve gecikme |
@@ -83,6 +83,8 @@ Metin satırı en çok 68 karakter. Büyük harfli etiket yok; tek istisna logod
 - **Ana düğme (koyu zemin):** beyaz zemin, mürekkep yazı; üzerine gelince --tas.
 - **Fotoğraf sahnesi:** tam ekran fotoğraf, altında yan yana dört ad (telefonda alt alta); seçilinin üstünde 2 px safran çizgi ve beyaz yazı, ötekiler %65 opaklık. 5 saniyede bir kendiliğinden geçer, çizgi dolarak süreyi gösterir; ada dokununca o alan açılır ve 10 saniye kalır. Fotoğrafa dokunmak bekletir. Hareket azaltma açıksa kendiliğinden geçmez. Klavyeyle de seçilir.
 - **Bölüm başı:** solda büyük başlık, sağda en çok iki cümle ve bir bağlantı; telefonda alt alta.
+- **Konum haritası:** kodla çizilir; mürekkep zemin, ağaçlı orman, yollar ve yapılar. Seçilen yerin yolu projeden safran çizgiyle uzanır.
+- **Yer listesi:** haritayla aynı numara yuvarlak içinde, ad, altında tür ve süre, sağda büyük serif uzaklık.
 - **Yarım sayfa:** fotoğraf kenardan ekranın yarısına kadar, öteki yarıda başlık ve kısa metin; telefonda fotoğraf üstte.
 - **Ana düğme (açık zemin):** --yosun zemin, beyaz yazı, 600, yükseklik 52 px, yanlarda 28 px; üzerine gelince --yosun-koyu; odakta 2 px safran çizgi + 2 px boşluk; pasifken %45 opaklık.
 - **İkincil düğme:** şeffaf zemin, 1 px mürekkep kenar; koyu zeminde beyaz kenar.

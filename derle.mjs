@@ -35,6 +35,9 @@ const bolme = (html) => html.replace(/(\d) (m²|dönüm|konut)/g, '$1\u00a0$2');
 const surumle = (html) => html.replace(/(["\s])(varlik\/(?:[\w-]+\.(?:css|m?js)|video\/[\w.-]+))(?=["\s])/g, (_, on, yol) =>
   `${on}${yol}?s=${createHash('md5').update(readFileSync(join(kok, 'kaynak', yol))).digest('hex').slice(0, 8)}`);
 
+// Açık zeminli bölümlere saydam orman dokusu eklenir
+const ormanla = (html) => html.replace(/<section class="(?:bolum(?: (?:konum|tip))?|nedenler|yarim ters)"[^>]*>/g, '$&\n  <span class="orman-doku" aria-hidden="true"></span>');
+
 const kokten = (html) => html.replace(/((?:href|src)=")(?=[\w-]+\.html|varlik\/)/g, `$1${altDizin}`);
 
 // Bağlantı mesajlaşma uygulamasında paylaşılınca görünen başlık, metin ve görsel
@@ -79,7 +82,7 @@ function derle(sayfa) {
     if (!(ad in degerler)) throw new Error(`${sayfa.dosya}: bilinmeyen alan {{${ad}}}`);
     return doldur(degerler[ad]);
   });
-  const html = surumle(bolme(doldur(oku('kalip.html'))));
+  const html = surumle(ormanla(bolme(doldur(oku('kalip.html')))));
   writeFileSync(join(kok, 'site', `${sayfa.dosya}.html`), (sayfa.kokten ? kokten(html) : html) + '\n');
 }
 
