@@ -5,7 +5,7 @@ description: "Yeşilsırt Konutları (hayali proje) web sitesi, sayfa ya da pane
 
 # Yeşilsırt Konutları tasarım sistemi
 
-Proje bilgileri, renkler ve üslup `yesilsirt-marka` skill'indedir; önce onu oku. Bu skill o kuralların sitede nasıl uygulanacağını anlatır. Var olan sitede çalışırken depodaki `DESIGN.md` en ayrıntılı kaynaktır; yeni bir projede bu içerikle kök klasöre `DESIGN.md` yaz. Değerler CSS değişkenlerindedir; sayfalarda ham renk ya da ölçü yazılmaz.
+Proje bilgileri, renkler ve üslup `yesilsirt-marka` skill'indedir; önce onu oku. Bu skill o kuralların sitede nasıl uygulanacağını anlatır. Var olan sitede çalışırken depodaki `DESIGN.md` en ayrıntılı kaynaktır. Başka bir konut projesi için bu skill değil, varsa `konut-projesi-sitesi` skill'i kullanılır. Değerler CSS değişkenlerindedir; sayfalarda ham renk ya da ölçü yazılmaz.
 
 ## Yön: Çam ve taş
 Derin çam yeşili ile açık taş zemin dönüşümlü gelir. Bilgi beyaz kartta, fotoğraf çerçevede durur. Sakin, ince ve düzenli.
@@ -20,11 +20,18 @@ Derin çam yeşili ile açık taş zemin dönüşümlü gelir. Bilgi beyaz kartt
 3. **Yaşam alanları (çam):** solda dört ad, sağda seçilenin fotoğrafı. Süre çizgisi adın altında dolar, 5 saniyede bir geçer. Adlar: Orta bahçe, Yürüyüş yolu, Oyun alanı, Spor salonu.
 4. **Daire tipleri (taş):** dört kart; fotoğraf, ad, oda, m², başlangıç fiyatı, "Kat planını görün".
 5. **Balkonlar (taş):** çerçeveli geniş fotoğraf, üstünde anlatan kart.
-6. **Konum (taş):** solda kodla çizilmiş harita, sağda yer listesi kartı. Seçilen yerin yolu haritada çizilir.
+6. **Konum (taş):** solda gerçek harita, sağda yer listesi kartı. Seçilen yerin gerçek yolu haritada çizilir.
 7. **Bilgi alın (çam):** satış ofisi bilgisi ve form kartı.
 8. **Alt bilgi (koyu):** logo, adres, sayfa bağlantıları, satış ofisi saatleri, zorunlu not.
 
 İç sayfalar (Proje, Daire tipleri, Şantiye durumu, Konum, İletişim) aynı dili konuşur: en çok 640 px yükseklikte fotoğraflı ya da çam zeminli giriş, küçük bölüm adı, başlık, kart ve çerçeveler. "Neden Yeşilsırt" ve galeri Proje sayfasındadır.
+
+## Kat planı, vaziyet planı, harita ve film
+- **Kat planı:** yukarıdan bakılan, mobilyalı 3B görsel. Ölçü `kaynak/veri.mjs`, eşya oda fotoğraflarından gelir. Odaya dokununca fotoğrafı açılır, köşedeki düğme planı büyütür. `araclar/kat_plani.py`, ardından `araclar/plan_yerlestir.py`.
+- **Vaziyet planı:** Proje sayfasında yatık kuş bakışı, gerçekçi 3B görsel. Üstünde yalnızca blok harfleri, numaralar ve safran seçim çizgisi vardır. `araclar/vaziyet_olcu.mjs`, ardından `araclar/vaziyet_3b.py`. Yeni görselin dosya adı değişir.
+- **Harita:** Leaflet ve OpenStreetMap. Altında "Temsili konum: proje hayalidir, burada satılık konut yoktur." yazar.
+- **Tanıtım filmi:** ekrana 100 px kala iner, sessiz ve kendiliğinden başlar; yalnızca ses düğmesi ve altında "Tam ekran izleyin" vardır. Telefon dosyaları 720p ve 5 MB'ın altındadır.
+- Düz çizgi kat planı ve kodla çizilmiş şematik harita kullanılmaz.
 
 ## Giriş videosu
 - Üç sahne: havadan akşam görünümü, park yolu, salon. Tek dosyada yumuşak geçişle birleşir, sonu başına bağlanır.
