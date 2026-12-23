@@ -224,3 +224,5 @@ site/                  yayımlanan sonuç (elle değiştirilmez)
 
 ## Vaziyet planı
 Proje sayfasındaki plan `kaynak/vaziyet.mjs` ile çizilir ve konum haritasıyla aynı dili kullanır: mürekkep zemin, ağaçlı orman, taş renkli bloklar, safran seçim. Yanındaki liste konum listesiyle aynı bileşendir; seçilen yer planda çizilir, açılışta yürüyüş yolu seçilidir.
+
+Ormanın üstüne gelen yazılar .3px (başlık ve büyük rakamlar .5–.7px) kendi renginde kenarla bir kademe kalın görünür; koyu bölümlerde ve düğmelerde uygulanmaz.
