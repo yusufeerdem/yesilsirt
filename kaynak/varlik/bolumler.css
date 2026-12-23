@@ -73,29 +73,29 @@ main { background: var(--tas); }
 .sahne-foto { position: relative; height: min(440px, 58svh); overflow: hidden; }
 .sahne-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; opacity: 0; scale: 1.05; transition: opacity .7s ease, scale 1.6s ease; }
 .sahne-foto img.etkin { opacity: 1; scale: 1; }
-.alanlar { padding: 0 var(--kenar) var(--b-32); }
-.alanlar li { position: relative; border-top: var(--ince) solid var(--cizgi-acik); }
-.alanlar li::before { content: ""; position: absolute; inset: -1px 0 auto; height: var(--kalin); background: var(--safran); scale: 0 1; transform-origin: left; }
+/* Yükseklik iki satırlık açıklamaya göre ayrılır; seçim değişince sayfa zıplamaz */
+.alanlar { min-height: calc(4 * 49px + 2.8125rem + var(--b-12) + var(--b-32)); padding: 0 var(--kenar) var(--b-32); }
+.alanlar li { position: relative; border-bottom: var(--ince) solid var(--cizgi-acik); }
+.alanlar li::before { content: ""; position: absolute; inset: auto 0 -1px; height: var(--kalin); background: var(--safran); scale: 0 1; transform-origin: left; }
 .alanlar li.etkin::before { scale: 1 1; animation: dolan 5s linear both paused; }
 .alanlar li.elle::before { animation-duration: 10s; }
 .oynuyor:not(.durdu, :has(:focus-visible)) .etkin::before { animation-play-state: running; }
 @media (hover: hover) { .oynuyor:hover .etkin::before { animation-play-state: paused; } }
 @keyframes dolan { from { scale: 0 1; } }
-.alanlar li:first-child { border-color: transparent; }
 .alanlar button { width: 100%; min-height: 48px; padding: var(--b-8) 0; border: 0; background: none; font: 400 1.75rem/1.1 var(--aile-baslik); letter-spacing: -.015em; text-align: left; opacity: .65; transition: opacity .3s ease; }
 .alanlar .etkin button { opacity: 1; }
 @media (hover: hover) { .alanlar button:hover { opacity: 1; } }
-.alanlar p { max-width: 34ch; min-height: calc(3em + var(--b-12)); padding-bottom: var(--b-12); font-size: .9375rem; line-height: 1.5; text-wrap: balance; }
+.alanlar p { max-width: 34ch; padding-bottom: var(--b-12); font-size: .9375rem; line-height: 1.5; text-wrap: balance; }
 .alanlar li:not(.etkin) p { display: none; }
 @media (min-width: 760px) {
   .sahne-foto { height: clamp(420px, 100svh - 250px, 760px); }
-  .alanlar { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--b-24); padding-bottom: var(--b-48); }
+  .alanlar { min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--b-24); padding-bottom: var(--b-48); }
   .alanlar button { padding: 28px 0 var(--b-8); font-size: clamp(1.75rem, 1.1rem + 1.4vw, 2.5rem); }
   .alanlar li:not(.etkin) p { display: block; opacity: .65; }
-  .alanlar p { padding: 0; }
+  .alanlar p { padding: 0 0 var(--b-16); }
 }
 /* Yatay telefon: açıklamalar gizlenir, fotoğraf görünür kalır */
-@media (orientation: landscape) and (max-height: 559px) { .sahne-foto { height: calc(100svh - 140px); } .alanlar { padding-bottom: var(--b-12); } .alanlar button { padding-top: var(--b-12); } .alanlar li p { display: none !important; } }
+@media (orientation: landscape) and (max-height: 559px) { .sahne-foto { height: calc(100svh - 140px); } .alanlar { min-height: 0; padding-bottom: var(--b-12); } .alanlar button { padding-top: var(--b-12); } .alanlar li p { display: none !important; } }
 
 /* Daire tipleri özeti */
 .tip-ozeti { display: grid; gap: var(--b-24); }
