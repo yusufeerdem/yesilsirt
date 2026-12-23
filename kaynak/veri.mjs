@@ -34,6 +34,13 @@ export const yakinYerler = [
   { ad: 'Kuzey çevre yolu bağlantısı', simge: 'yol', uzaklik: '4,5 km', sure: '10 dk araçla', x: 560, y: 512 },
 ];
 
+// Plan görseli araclar/kat_plani.py ile çizilir; numara: oda sırasıyla rozetlerin yeri (metre), son değer balkon
+export const planRozetleri = {
+  Fidan: [[3.3, 3.55], [6.7, 3.6], [4.6, 5.95], [6.5, 5.45], [1.5, -.8]],
+  'Çınar': [[1.7, 3.9], [7.55, 3.8], [4.7, 5.05], [1.7, 6.6], [5, 7.1], [7.7, 6.9], [4.3, -.45]],
+  'Meşe': [[1.6, 2], [7.7, 3.65], [11.3, 3.4], [1.8, 4.85], [2.7, 6.9], [4.9, 7.3], [8.6, 6.4], [11.25, 7.5], [5, -.6]],
+  Sedir: [[1.4, 3.7], [5.2, 3.85], [12.4, 2.6], [14.9, 2.75], [2.6, 5.05], [2.75, 6.95], [5.75, 6.75], [8.85, 7.4], [11.5, 6.6], [14.85, 7.5], [8, -.75]],
+};
 // Kat planları metre cinsindendir; dış ölçülerin çarpımı net alanı verir.
 // Oda: [ad, x, y, en, boy, kapı kenarı, kapının x konumu]
 export const planlar = {

@@ -1,5 +1,5 @@
 // Veriden üretilen bölümler. Sayfada {{bolum:ad}} ile çağrılır.
-import { tipler, satis, bloklar, toplamIlerleme, onaylandi, otopark, satisOfisi, yakinYerler, planlar, santiye, santiyeOnaylandi, guncelleme, iletisim } from './veri.mjs';
+import { tipler, satis, bloklar, toplamIlerleme, onaylandi, otopark, satisOfisi, yakinYerler, planlar, planRozetleri, santiye, santiyeOnaylandi, guncelleme, iletisim } from './veri.mjs';
 import { odaGorselleri, disGorseller } from './gorseller.mjs';
 import { harita } from './harita.mjs';
 import { vaziyet, vaziyetListesi } from './vaziyet.mjs';
@@ -28,22 +28,14 @@ export const disFoto = (ad, boyutlar = '(min-width: 1100px) 700px, 100vw', ek = 
 const tamEkranFoto = (html) => html.replace(/ srcset="([^"]+)"/, (_, l) => { const kok = l.match(/([^ ]+)-640\.webp/)[1]; return ` srcset="${l}, ${kok}-1920.webp 1920w, ${kok}-2560.webp 2560w"`; }).replace(/sizes="[^"]+"/, 'sizes="(max-width: 759px) 165vw, 100vw"');
 const iki = (x) => String(x).padStart(2, '0');
 
-function kapi([, x, y, en, boy, kenar, k]) {
-  const g = .9;
-  if (kenar === 'sol') return `<path class="bosluk" d="M${x} ${k}v${g}"/><path class="kanat" d="M${x} ${k}h${g}a${g} ${g} 0 0 1 ${-g} ${g}"/>`;
-  if (!kenar) return '';
-  const dy = kenar === 'alt' ? y + boy : y, yon = kenar === 'alt' ? -1 : 1;
-  return `<path class="bosluk" d="M${k} ${dy}h${g}"/><path class="kanat" d="M${k} ${dy}v${yon * g}a${g} ${g} 0 0 ${yon < 0 ? 1 : 0} ${g} ${-yon * g}"/>`;
-}
+// Üç boyutlu plan görseli; üstündeki saydam alanlar ve rozetler oda listesiyle birlikte seçilir
 function plan(tip) {
-  const { en, boy, balkon: [bx, be], giris, odalar } = planlar[tip.ad];
-  const pencere = odalar.filter(([, , y, , b]) => y === 0 || y + b > boy - .01).filter(([ad]) => !/Antre/.test(ad))
-    .map(([, x, y, e]) => `<path class="pencere" d="M${x + e * .28} ${y === 0 ? 0 : boy}h${e * .44}"/>`).join('');
-  return `<svg class="plan" viewBox="-.6 -1.9 ${en + 1.2} ${boy + 2.5}" role="img" aria-label="${tip.ad} kat planı: ${odalar.map((o) => o[0]).join(', ')}, balkon">
-<rect class="balkon" data-oda-no="${odalar.length}" x="${bx}" y="-1.4" width="${be}" height="1.4"/>
-${odalar.map(([ad, x, y, e, b], i) => `<rect data-oda-no="${i}" class="oda${/Banyo|banyo|Çamaşır/.test(ad) ? ' islak' : ''}" x="${x}" y="${y}" width="${e}" height="${b}"/>`).join('')}
-<rect class="dis" width="${en}" height="${boy}"/>${pencere}<path class="bosluk" d="M${tip.ad === 'Fidan' ? '1 6.5h1' : `0 ${giris - .5}v1`}"/>
-${odalar.map(kapi).join('')}${odalar.map(([, x, y, e, b], i) => `<text x="${(x + e / 2).toFixed(2)}" y="${(y + b / 2).toFixed(2)}">${i + 1}</text>`).join('')}</svg>`;
+  const { en, boy, balkon: [bx, be], odalar } = planlar[tip.ad];
+  const g = +(en + .6).toFixed(2), y0 = +(boy + 1.85).toFixed(2), ad = kisa(tip.ad), r = +(en * .027).toFixed(2);
+  const alanlar = [...odalar.map(([, x, y, e, b]) => [x, y, e, b]), [bx, -1.4, be, 1.3]];
+  return `<div class="plan" style="--oran:${(g / y0).toFixed(3)}"><img src="varlik/daire/plan-${ad}.webp" alt="${tip.ad} kat planı, yukarıdan ve mobilyalı: ${odalar.map((o) => o[0]).join(', ')}, balkon" width="${Math.round(g * 110)}" height="${Math.round(y0 * 110)}" loading="lazy" decoding="async">
+<svg viewBox="-.3 -1.55 ${g} ${y0}" aria-hidden="true">${alanlar.map(([x, y, e, b], i) => `<g data-oda-no="${i}"><rect x="${x}" y="${y}" width="${e}" height="${b}"/><circle cx="${planRozetleri[tip.ad][i][0]}" cy="${planRozetleri[tip.ad][i][1]}" r="${r}"/><text x="${planRozetleri[tip.ad][i][0]}" y="${planRozetleri[tip.ad][i][1]}" font-size="${(r * 1.15).toFixed(2)}">${i < odalar.length ? i + 1 : 'B'}</text></g>`).join('')}</svg>
+<button class="plan-buyut" type="button" data-plan="varlik/daire/plan-${ad}-buyuk.webp" data-ad="${tip.ad} kat planı" aria-label="${tip.ad} kat planını büyütün">${simge('alan')}</button></div>`;
 }
 
 const tur = { durak: 'Ulaşım', metro: 'Ulaşım', yol: 'Ulaşım', agac: 'Doğa', okul: 'Eğitim', carsi: 'Alışveriş', hastane: 'Sağlık' };

@@ -175,7 +175,7 @@ Başlık cümle düzenindedir, sonunda nokta yoktur (ana sayfa sloganı dışın
 3. **Ortak parçalar derlenir, tarayıcıda eklenmez.** Menü ve alt bilgi HTML'in içindedir; JavaScript kapalıyken de görünür, arama motorları okur.
 
 4. **Rakamlar tek dosyada.** Bütün sayfalar `kaynak/veri.mjs` dosyasından beslenir; aynı rakam iki sayfada farklı çıkamaz.
-5. **Kat planları orantılı.** Planlar koddan çizilir; dış ölçülerin çarpımı net m² değerine eşittir. Odalar numaralıdır, adları altta yazar; böylece telefonda da okunur.
+5. **Kat planları orantılı.** Planlar ölçülerden çizilir; dış ölçülerin çarpımı net m² değerine eşittir. Odalar numaralıdır, adları altta yazar; böylece telefonda da okunur.
 6. **Dış mekân tek yapıdan türedi.** Cephe, balkon görsellerini referans aldı; yamaç, yürüyüş yolu, oyun alanı, spor salonu ve giriş de cepheyi. Kat planı, vaziyet planı ve harita çizim olarak kalır, çünkü bilgi verirler.
 7. **Oda görselleri tek ana görselden türedi.** Fidan'ın salonu malzemeyi belirledi; diğer 31 görsel onu ya da ondan türeyen odaları referans aldı. Ortak malzemeler: mat meşe zemin ve kapı, yosun yeşili kapak, açık bej taş, mat siyah doğrama, ormana bakan ön cephe. Yeni oda görseli üretilirken aynı yol izlenir.
 8. **Görsel, plan ve oda listesi birlikte ilerler.** Daire tipleri sayfasında gösterilen oda kat planında safran zeminle, listede kalın yazıyla işaretlenir.
@@ -189,7 +189,8 @@ Başlık cümle düzenindedir, sonunda nokta yoktur (ana sayfa sloganı dışın
 14. **Yön: Çam ve taş (23 Aralık 2026).** "Akşam ışığı" dizüstünde kaba, düz ve açıklamasız kaldı. Kart, çerçeve, bölüm adı ve çam yeşili zemin geldi; başlıklar önce Gilda Display ile denendi.
 15. **Tek yazı tipi: Oswald (23 Aralık 2026).** Bütün sitede Oswald kullanılır. Dar bir yazı olduğu için gövde 18, küçük yazı 15 px oldu, eksi harf aralığı kaldırıldı.
 16. **Giriş videosunun ilk sahnesi (23 Aralık 2026).** Tek sıra bloklar yerine havadan görünümün akşam hâli geldi; altı blok her görselde parkın çevresinde.
-17. **Menü geniş ekranda da kapalı.** İlk ekran sade kalsın diye. Bedeli, iç sayfalara bir tık daha uzak olmaktır; Yaşam alanları, Daire tipleri ve Konum bölümlerindeki bağlantılar bunu karşılar.
+17. **Kat planları üç boyutlu (23 Aralık 2026).** Yukarıdan bakılan, mobilyalı görseller `araclar/kat_plani.py` ile Blender'da ücretsiz çizilir; ölçü `kaynak/veri.mjs`, eşya düzeni oda fotoğraflarından gelir (`araclar/kat_plani_esya.py`). Ardından `araclar/plan_yerlestir.py` çalışır. Plandaki odaya dokununca fotoğrafı açılır; köşedeki düğme planı büyütür.
+18. **Menü geniş ekranda da kapalı.** İlk ekran sade kalsın diye. Bedeli, iç sayfalara bir tık daha uzak olmaktır; Yaşam alanları, Daire tipleri ve Konum bölümlerindeki bağlantılar bunu karşılar.
 
 ## 12. Dosya düzeni
 

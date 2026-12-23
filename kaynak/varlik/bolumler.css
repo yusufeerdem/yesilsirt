@@ -32,16 +32,28 @@ video.giris-gorsel.oynuyor { opacity: 1; }
 .giriste, .giriste body { background: var(--murekkep); }
 main { background: var(--tas); }
 
-/* Kat planları */
-.plan { width: 100%; aspect-ratio: 4 / 3; padding: var(--b-16); }
-.plan .oda { fill: var(--beyaz); stroke: var(--murekkep); stroke-width: .1; }
-.plan .islak { fill: color-mix(in srgb, var(--beton) 28%, var(--beyaz)); }
-.plan .balkon { fill: color-mix(in srgb, var(--yosun) 18%, var(--tas)); stroke: var(--yosun); stroke-width: .06; }
-.plan .dis { fill: none; stroke: var(--murekkep); stroke-width: .24; }
-.plan .pencere { stroke: var(--beyaz); stroke-width: .1; }
-.plan .bosluk { stroke: var(--beyaz); stroke-width: .28; }
-.plan .kanat { fill: none; stroke: var(--beton-koyu); stroke-width: .05; }
-.plan text { font-size: .75px; font-weight: 500; fill: var(--yosun); text-anchor: middle; dominant-baseline: central; }
+/* Kat planları: üç boyutlu görsel, üstünde seçilebilen odalar ve numaralar */
+.plan { position: relative; width: 100%; aspect-ratio: var(--oran); margin-inline: auto; }
+.plan > img, .plan > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plan g { cursor: pointer; }
+.plan rect { fill: transparent; stroke: transparent; stroke-width: .09; transition: fill var(--gecis), stroke var(--gecis); }
+.plan circle { fill: var(--murekkep); stroke: var(--beyaz); stroke-width: .045; transition: fill var(--gecis); }
+.plan text { font-weight: 500; fill: var(--beyaz); text-anchor: middle; dominant-baseline: central; }
+.plan g:hover rect { fill: rgba(255, 255, 255, .16); }
+.plan .secili rect { fill: color-mix(in srgb, var(--safran) 20%, transparent); stroke: var(--safran); }
+.plan .secili circle { fill: var(--safran); }
+.plan .secili text { fill: var(--murekkep); }
+.plan-buyut { position: absolute; top: -20px; right: -16px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: var(--beyaz); color: var(--murekkep); border: var(--ince) solid var(--cizgi); border-radius: var(--kose); }
+.plan-buyut:hover { background: var(--tas); }
+.plan-buyut .simge { width: 20px; height: 20px; }
+/* Büyütülmüş plan: telefonda yana kaydırılarak gezilir */
+.tam-ekran.planda { overflow: auto; }
+.tam-ekran.planda .galeri-alt { display: none; }
+.tam-ekran.planda > img { margin-block: 0 var(--b-24); }
+@media (max-width: 759px) and (orientation: portrait) {
+  .tam-ekran.planda .pencere-ust { position: sticky; left: 0; flex: none; width: calc(100vw - 2 * var(--kenar)); }
+  .tam-ekran.planda > img { flex: none; width: auto; height: 68dvh; max-width: none; align-self: flex-start; border-radius: var(--kose); }
+}
 .dipnot { margin-top: var(--b-24); }
 
 /* Ana sayfa bölümleri: solda büyük başlık, sağda kısa metin */
@@ -299,9 +311,6 @@ button.kare { cursor: zoom-in; }
 .tip-izgara { display: grid; gap: var(--b-24); }
 .tip .kaydirma-alani { border-radius: var(--kose); }
 .tip .galeri-alt { margin-bottom: 0; }
-.tip-plan .plan { padding: 0; max-width: 440px; margin-inline: auto; aspect-ratio: auto; height: auto; }
-.tip-plan .oda, .tip-plan .balkon { transition: fill var(--gecis); }
-.tip-plan .secili { fill: color-mix(in srgb, var(--safran) 55%, var(--beyaz)); }
 .oda-secimi { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--b-16); margin: var(--b-16) 0 var(--b-24); padding: 0; list-style: none; }
 .oda-secimi button { display: flex; align-items: center; gap: var(--b-12); width: 100%; min-height: 44px; padding: 0; background: none; border: 0; border-bottom: var(--ince) solid var(--cizgi); font-size: 1rem; line-height: 1.3; text-align: left; }
 .oda-secimi span { flex: none; display: grid; place-items: center; width: var(--b-24); height: var(--b-24); border-radius: var(--kose); font-size: var(--yazi-kucuk); font-weight: 500; color: var(--yosun); }
@@ -309,7 +318,7 @@ button.kare { cursor: zoom-in; }
 .oda-secimi [aria-current="true"] span { background: var(--safran); color: var(--murekkep); }
 .tip-plan .dugme { width: 100%; }
 @media (min-width: 760px) { .tip-basi { grid-template-columns: 1fr auto; align-items: end; } .tip-rakam { grid-template-columns: repeat(4, auto); } }
-@media (min-width: 1100px) { .tip-izgara { grid-template-columns: 8fr 4fr; gap: var(--b-48); align-items: start; } .tip-plan .plan { max-width: none; } }
+@media (min-width: 1100px) { .tip-izgara { grid-template-columns: 8fr 4fr; gap: var(--b-48); align-items: start; } }
 .malzeme { display: grid; grid-template-columns: 1fr 1fr; gap: var(--b-24); }
 .malzeme img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: var(--b-16); border-radius: var(--kose); }
 .malzeme b { display: block; line-height: 1.4; }
@@ -451,7 +460,6 @@ button.kare { cursor: zoom-in; }
 
 /* Daire tipleri: büyük ad, koyu zeminde açık plan yüzeyi */
 .tip h2 { font-size: var(--yazi-buyuk); line-height: 1.12; }
-.koyu-zemin .tip-plan .plan { padding: var(--b-16); background: var(--tas); border-radius: var(--kose); }
 .koyu-zemin .oda-secimi button[aria-current="false"] span { color: var(--beton); }
 .koyu-zemin .tip-plan .dugme { background: var(--beyaz); border-color: var(--beyaz); color: var(--murekkep); }
 .koyu-zemin .tip-plan .dugme:hover { background: var(--tas); }
@@ -615,7 +623,6 @@ main > section:has(> .orman-doku) { position: relative; isolation: isolate; }
 @media (min-width: 760px) { .kanit-fiyat { padding: var(--b-32); } }
 .galeri .kaydirma, .tip .kaydirma-alani { border-radius: var(--kose-buyuk); }
 .tip-plan { padding: var(--b-24); background: var(--beyaz); color: var(--murekkep); border: var(--ince) solid rgba(18, 50, 42, .13); border-radius: var(--kose-buyuk); box-shadow: var(--golge); --cizgi: rgba(18, 50, 42, .13); }
-.koyu-zemin .tip-plan .plan { padding: 0; background: none; }
 .koyu-zemin .oda-secimi button[aria-current="false"] span { color: var(--yosun); }
 .koyu-zemin .tip-plan .dugme { background: var(--yosun); border-color: var(--yosun); color: var(--beyaz); }
 .koyu-zemin .tip-plan .dugme:hover { background: var(--yosun-koyu); }
@@ -631,7 +638,7 @@ main > section:has(> .orman-doku) { position: relative; isolation: isolate; }
   .tip-izgara { grid-template-columns: 7fr 5fr; gap: var(--b-32); align-items: stretch; }
   .tip .kare img { aspect-ratio: auto; height: clamp(440px, 100svh - 214px, 600px); }
   .tip-plan { display: flex; flex-direction: column; }
-  .tip-plan .plan { flex: 1; min-height: 0; max-height: 300px; }
+  .tip-plan .plan { width: min(100%, clamp(290px, 100svh - 430px, 380px) * var(--oran)); margin-block: auto; }
   .tip-plan .oda-secimi { margin-block: var(--b-12) var(--b-16); }
   .tip-plan .oda-secimi button { min-height: 38px; font-size: .9375rem; }
   .talep-izgara { gap: var(--b-64); align-items: center; }

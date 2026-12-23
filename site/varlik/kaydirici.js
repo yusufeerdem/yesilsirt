@@ -45,12 +45,15 @@
     hepsi('[data-git]', kok).forEach((d) => d.addEventListener('click', () => {
       git(Number(d.dataset.git));
     }));
+    // Plandaki odaya dokununca o odanın görseli gelir (klavyede aynı işi oda listesi yapar)
+    hepsi('.plan [data-oda-no]', kok).forEach((o) => o.addEventListener('click', () => git(Number(o.dataset.odaNo))));
     serit.addEventListener('keydown', (olay) => {
       const adim = { ArrowLeft: -1, ArrowRight: 1 }[olay.key];
       if (adim) { olay.preventDefault(); git(sira + adim); }
     });
 
     const buyut = (yeni) => {
+      pencere.classList.remove('planda');
       const no = (yeni + resimler.length) % resimler.length;
       const resim = bul('img', resimler[no]);
       buyuk.src = resim.getAttribute('src');
@@ -68,6 +71,14 @@
   });
 
   if (pencere) {
+    hepsi('[data-plan]').forEach((d) => d.addEventListener('click', () => {
+      acikGit = () => {};
+      buyuk.src = d.dataset.plan;
+      buyuk.alt = `${d.dataset.ad}, numaralı`;
+      bul('[data-buyuk-ad]', pencere).textContent = d.dataset.ad;
+      pencere.classList.add('planda');
+      pencere.showModal();
+    }));
     hepsi('[data-adim]', pencere).forEach((d) => d.addEventListener('click', () => acikGit(Number(d.dataset.adim))));
     pencere.addEventListener('keydown', (olay) => {
       const adim = { ArrowLeft: -1, ArrowRight: 1 }[olay.key];
