@@ -539,3 +539,7 @@ main > section:has(> .orman-doku) { position: relative; isolation: isolate; }
 .orman-doku { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
 .orman-doku::before { content: ""; display: block; position: sticky; top: 0; height: 100svh; background: url("dis/orman-yamac-dikey.webp") center / cover no-repeat; }
 @media (min-width: 760px) { .orman-doku::before { background-image: url("dis/orman-yamac.webp"); } }
+/* Ormanın üstüne gelen yazılar bir kademe kalın görünür: harflere kendi renginde ince kenar eklenir, satırlar kaymaz */
+main > section:has(> .orman-doku) { -webkit-text-stroke-width: .3px; }
+main > section:has(> .orman-doku) :is(h1, h2, .uzaklik, .tip-satirlari b, .tip-secimi b, .santiye-satiri > span) { -webkit-text-stroke-width: clamp(.5px, .4px + .02vw, .7px); }
+main > section:has(> .orman-doku) :is(.dugme, svg, input, select, textarea, .kanit-foto, .kaydirma-alani) { -webkit-text-stroke-width: 0; }
