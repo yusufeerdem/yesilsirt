@@ -1,7 +1,7 @@
 """OSRM yol çizgilerini sadeleştirip kaynak/veri.mjs içindeki yakinYerler listesini yazar"""
 rot={
 'orman':r"wsnyF_`dqD@r@C~@Qf@Kd@Qd@l@ZXHRHJHDL?`A?x@Bn@",
-'durak':r"wsnyF_`dqD@r@C~@Qf@Kd@Qd@l@ZXHRHJHDL?`A?x@Bp@Q?OFm@f@_@ZSNe@`@{Bb@g@FGRXj@HNVf@NZPr@lED??",
+'durak':r"wsnyF_`dqD@r@C~@Qf@Kd@Qd@l@ZXHRHJHDL?`AhAI",
 'vadi':r"wsnyF_`dqD@r@C~@Qf@Kd@Qd@l@ZXHRHJHDL?`A?x@Bp@`@Ll@A\?v@Er@Af@BXAREFEROPMVEVBn@Dd@BV@pAArAB^Lj@b@n@`Ab@`@v@\TLVJH_BL@@WRe@@@HBB?AB",
 'carsi':r"wsnyF_`dqD@r@C~@Qf@Kd@Qd@l@ZXHRHJHDL?`A?x@Bp@Q?OFm@f@_@ZSNe@`@{Bb@g@FGRXj@HNVf@WTM^Mt@EXu@pD^f@a@hAEH~@bAXZANI^ALdAt@t@d@ViALS@D",
 'okul':r"wsnyF_`dqDAQ?eEHgB@SDcB@iA?]?{@@UFMNEVDH^NT`@`@b@Pn@Pp@Br@Ft@Th@BpABXDh@N\Jz@X\BRCLCNe@LWTS\QfAGt@DpAj@f@TVBVClAUnAKb@@pAb@|@\QbEEzDp@CjAKz@KjA?lAChABh@Bh@?ChBEbBCvAClB?HEdA@d@?d@?H?dA?P?z@ABAB?D?D[`DWhCKn@UpAWrAgAjEYjAHLFLHDJ?b@S`@SP`@XTTRf@`@x@v@hAtA",
@@ -24,7 +24,7 @@ def sade(p,e=1.5e-5):
     (a,b),(c,d)=p[0],p[-1];n=((c-a)**2+(d-b)**2)**.5
     m=[abs((x-a)*(d-b)-(y-b)*(c-a))/n if n>1e-8 else ((x-a)**2+(y-b)**2)**.5 for x,y in p];k=max(range(len(p)),key=lambda i:m[i])
     return sade(p[:k+1])[:-1]+sade(p[k:]) if m[k]>e else [p[0],p[-1]]
-yer=[('orman','Çekmeköy Kent Ormanı','agac','250 m','3 dk yürüyüş'),('durak','Numan Caddesi otobüs durağı','durak','670 m','9 dk yürüyüş'),('vadi','Serindere Yaşam Vadisi','agac','890 m','12 dk yürüyüş'),('carsi','Köroğlu Caddesi dükkânları','carsi','950 m','13 dk yürüyüş'),('okul','Çekmeköy İlkokulu ve Ortaokulu','okul','2,5 km','5 dk araçla'),('metro','M5 Çekmeköy metro istasyonu','metro','4,1 km','7 dk araçla'),('yol','Kuzey Marmara Otoyolu bağlantısı','yol','5,9 km','10 dk araçla')]
+yer=[('orman','Çekmeköy Kent Ormanı','agac','250 m','3 dk yürüyüş'),('durak','Yeşiltepe otobüs durağı','durak','240 m','3 dk yürüyüş'),('vadi','Serindere Yaşam Vadisi','agac','890 m','12 dk yürüyüş'),('carsi','Köroğlu Caddesi dükkânları','carsi','950 m','13 dk yürüyüş'),('okul','Çekmeköy İlkokulu ve Ortaokulu','okul','2,5 km','5 dk araçla'),('metro','M5 Çekmeköy metro istasyonu','metro','4,1 km','7 dk araçla'),('yol','Kuzey Marmara Otoyolu bağlantısı','yol','5,9 km','10 dk araçla')]
 L=[]
 for k,ad,sm,u,su in yer:
     r=sade(coz(rot[k]));print(k,len(r),r[-1])

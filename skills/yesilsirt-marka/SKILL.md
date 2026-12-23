@@ -41,7 +41,7 @@ Toplam ilerleme: %55. Yüzdeler 23 Aralık 2026 tarihlidir; güncel değer Vaziy
 - Satış ofisi: Pazartesi–Cumartesi 09.00–18.00, Pazar 10.00–17.00
 - Kapalı otopark: 360 araç
 - Adres: Merkez Mahallesi, Numan Caddesi, Çekmeköy, İstanbul (kapı numarası yazılmaz). E-posta: bilgi@yesilsirt.example. Telefon verilmez.
-- Yakın yerler (OpenStreetMap yol verisi): Çekmeköy Kent Ormanı 250 m, Numan Caddesi otobüs durağı 670 m, Serindere Yaşam Vadisi 890 m, Köroğlu Caddesi dükkânları 950 m, Çekmeköy İlkokulu ve Ortaokulu 2,5 km, M5 Çekmeköy metro istasyonu 4,1 km, Kuzey Marmara Otoyolu bağlantısı 5,9 km
+- Yakın yerler (OpenStreetMap yol verisi): Çekmeköy Kent Ormanı 250 m, Yeşiltepe otobüs durağı 240 m, Serindere Yaşam Vadisi 890 m, Köroğlu Caddesi dükkânları 950 m, Çekmeköy İlkokulu ve Ortaokulu 2,5 km, M5 Çekmeköy metro istasyonu 4,1 km, Kuzey Marmara Otoyolu bağlantısı 5,9 km
 
 ## Renkler
 | Ad | Değer | Kullanım |

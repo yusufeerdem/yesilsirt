@@ -13,7 +13,7 @@
   const kur = () => {
     kutu.querySelector('.harita-bekle').remove();
     // Fare tekerleği ve tek parmak sayfayı kaydırır; harita tıklanınca ya da iki parmakla gezilir
-    const harita = L.map(kutu, { zoomControl: false, scrollWheelZoom: false, dragging: !dokunmatik, zoomSnap: .5, minZoom: 12 });
+    const harita = L.map(kutu, { zoomControl: false, scrollWheelZoom: false, dragging: !dokunmatik, minZoom: 12 });
     L.control.zoom({ position: 'bottomleft', zoomInTitle: 'Yakınlaştırın', zoomOutTitle: 'Uzaklaştırın' }).addTo(harita);
     harita.attributionControl.setPrefix('');
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, referrerPolicy: 'strict-origin-when-cross-origin', attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıcıları' }).addTo(harita);
@@ -41,7 +41,7 @@
       const sec = no === '' || no == null ? null : Number(no);
       const rota = sec === null ? [] : yerler[sec].rota;
       const alan = L.latLngBounds([proje, ...(sec === null ? yerler.slice(0, 4).map((y) => y.rota.at(-1)) : rota)]);
-      const ayar = { paddingTopLeft: [64, 72], paddingBottomRight: [64, 56], maxZoom: 16.5 };
+      const ayar = { paddingTopLeft: [64, 72], paddingBottomRight: [64, 56], maxZoom: 17 };
       if (canli && !sakin) harita.flyToBounds(alan, { ...ayar, duration: .9 });
       else harita.fitBounds(alan, { ...ayar, animate: false });
       cizgiler.forEach((c) => c.setLatLngs(rota));
