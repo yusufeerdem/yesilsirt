@@ -101,7 +101,7 @@ Fotoğraf üstündeki yazının altında mürekkebe inen koyu perde bulunur. Per
 | `--yazi-buyuk` | 32 → 51 → 54 px | 1,12 |
 | `--yazi-baslik` | 26 → 36 → 38 px | 1,18 |
 | `--yazi-rakam` | 36 → 52 px | 1,1 |
-| `--yazi-govde` | 18 px | 1,65 |
+| `--yazi-govde` | 18 px | 1,6 |
 
 Başlık cümle düzenindedir, sonunda nokta yoktur (ana sayfa sloganı dışında). Büyük harfli etiket yok; tek istisna logodaki YEŞİLSIRT.
 
@@ -121,13 +121,13 @@ Başlık cümle düzenindedir, sonunda nokta yoktur (ana sayfa sloganı dışın
 
 | Bileşen | Kural |
 |---|---|
-| Ana düğme, açık zemin | Yosun zemin, beyaz yazı, 600, 52 px yükseklik, yanlarda 28 px |
+| Ana düğme, açık zemin | Yosun zemin, beyaz yazı, 500, 52 px yükseklik, yanlarda 28 px |
 | Ana düğme, koyu zemin | Beyaz zemin, mürekkep yazı, aynı ölçü; üzerine gelince taş |
 | Fotoğraf sahnesi | Solda dört ad, sağda çerçeveli fotoğraf (telefonda üstte). Seçilinin altında safran çizgi dolar; ötekiler %68 opaklık. Fotoğraflar 5 saniyede bir kendiliğinden geçer; safran çizgi dolarak süreyi gösterir. Ada dokununca o alan açılır ve 10 saniye kalır. Fotoğrafa dokunmak, fareyle üzerine gelmek ya da klavye odağı bekletir. Hareket azaltma açıksa kendiliğinden geçmez |
 | Bölüm başı | Solda `--yazi-buyuk` başlık, sağda en çok iki cümle ve bir bağlantı; telefonda alt alta |
 | Fotoğraflı kart | Tek kartta bir yanda fotoğraf, bir yanda küçük ad, başlık ve kısa metin; telefonda fotoğraf üstte |
 | Konum haritası | `kaynak/harita.mjs` çizer: mürekkep zemin, ağaçlı orman, yollar, yapılar. Seçilen yerin yolu projeden safran çizgiyle uzanır; açılışta orman girişi seçilidir |
-| Yer listesi | Haritadakiyle aynı numara yuvarlak içinde, ad, altında tür ve süre, sağda büyük serif uzaklık; seçilinin üstünde safran çizgi |
+| Yer listesi | Haritadakiyle aynı numara yuvarlak içinde, ad, altında tür ve süre, sağda büyük uzaklık; seçilinin üstünde safran çizgi |
 | Bilgi satırı | Girişte sloganın altında: ince açık çizgi, solda bir satır yazı, sağda düğme |
 | İkincil düğme | Şeffaf zemin, 1 px mürekkep kenar; koyu zeminde beyaz kenar |
 | Sessiz bağlantı | Altı çizili, üzerine gelince çizgi kalınlaşır, ok işareti yok |
@@ -186,10 +186,10 @@ Başlık cümle düzenindedir, sonunda nokta yoktur (ana sayfa sloganı dışın
 11. **Seçilen şey ekrana gelir.** Telefonda "Kat planını görün" düğmesi ve konum listesindeki yerler, plan ya da harita ekran dışındaysa sayfayı oraya kaydırır.
 12. **Yatay telefonda ölçü küçülür.** Giriş ekrana sığsın diye başlık `--yazi-buyuk` olur; olanak görseli ekranın en çok yarısını kaplar, yazıyı örtmez.
 13. **Yön: Akşam ışığı (23 Aralık 2026).** İki taslak karşılaştırıldı: açık zeminli "Orman defteri" ve koyu zeminli "Akşam ışığı". İkincisi seçildi. Neden: denetimde ana sayfa çok uzun, bölümler birbirinin aynısı ve yazı fazla nötr çıktı; büyük fotoğraf yalnızca girişteydi.
-14. **Yön: Çam ve taş (23 Aralık 2026).** "Akşam ışığı" dizüstünde kaba, düz ve açıklamasız kaldı. Kart, çerçeve, bölüm adı ve çam yeşili zemin geldi; başlıklar Gilda Display oldu.
+14. **Yön: Çam ve taş (23 Aralık 2026).** "Akşam ışığı" dizüstünde kaba, düz ve açıklamasız kaldı. Kart, çerçeve, bölüm adı ve çam yeşili zemin geldi; başlıklar önce Gilda Display ile denendi.
 15. **Tek yazı tipi: Oswald (23 Aralık 2026).** Bütün sitede Oswald kullanılır. Dar bir yazı olduğu için gövde 18, küçük yazı 15 px oldu, eksi harf aralığı kaldırıldı.
 16. **Giriş videosunun ilk sahnesi (23 Aralık 2026).** Tek sıra bloklar yerine havadan görünümün akşam hâli geldi; altı blok her görselde parkın çevresinde.
-15. **Menü geniş ekranda da kapalı.** İlk ekran sade kalsın diye. Bedeli, iç sayfalara bir tık daha uzak olmaktır; Yaşam alanları, Daire tipleri ve Konum bölümlerindeki bağlantılar bunu karşılar.
+17. **Menü geniş ekranda da kapalı.** İlk ekran sade kalsın diye. Bedeli, iç sayfalara bir tık daha uzak olmaktır; Yaşam alanları, Daire tipleri ve Konum bölümlerindeki bağlantılar bunu karşılar.
 
 ## 12. Dosya düzeni
 

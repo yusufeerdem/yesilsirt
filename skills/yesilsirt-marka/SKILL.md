@@ -46,17 +46,18 @@ Toplam ilerleme: %55. Yüzdeler 23 Aralık 2026 tarihlidir; güncel değer Vaziy
 ## Renkler
 | Ad | Değer | Kullanım |
 |---|---|---|
-| Mürekkep | #1C2321 | Metin, koyu zeminler |
-| Yosun | #3F5A48 | Ana renk: düğme, bağlantı, seçili durum |
-| Taş | #EEF0EC | Sayfa zemini |
-| Beton | #9AA19B | İkincil metin, çizgiler |
-| Safran | #E0A526 | Tek vurgu rengi, az ve yerinde |
+| Mürekkep (çam) | #12322A | Metin, koyu zeminler |
+| Yosun | #2B5C48 | Ana renk: düğme, bağlantı, seçili durum |
+| Taş | #F3F4EF | Sayfa zemini |
+| Beton | #A3B0A8 | Koyu zeminde ikincil metin (açık zeminde #4A5B53) |
+| Pirinç | #86632C | Bölümlerin küçük adı ve çizgisi (koyu zeminde #D8BC8A) |
+| Safran | #E0A526 | Seçili olan ve "Riskli"; az ve yerinde, metin rengi olmaz |
 | Kiremit | #B5452E | Yalnızca hata ve gecikme |
 
 ## Yazı ve şekil
-- Yazı tipi: başlıklarda ve büyük rakamlarda Libre Caslon Display (28 px ve üstü), geri kalan her şeyde Manrope
-- Köşeler 6 px; gölge yok, ayırma için ince çizgi
-- Emoji yok, büyük harfli etiket yok
+- Yazı tipi: Oswald (tek aile); başlık ve gövde 400, vurgu 500
+- Köşeler: düğme 10 px, kart ve fotoğraf 20 px; kartta tek, yumuşak ve soluk gölge
+- Emoji yok, büyük harfli etiket yok (logodaki YEŞİLSIRT dışında)
 
 ## Üslup
 - Türkçe, sade ve net; kısa cümleler, etken çatı
@@ -66,6 +67,7 @@ Toplam ilerleme: %55. Yüzdeler 23 Aralık 2026 tarihlidir; güncel değer Vaziy
 
 ## Görsel üslubu (görsel ve video istemleri için)
 - Çağdaş, sade orta yükseklikte bloklar; açık taş renkli cephe, ahşap ayrıntılar, geniş balkonlar
+- Altı blok ortadaki parkın çevresinde durur, tek sıra dizilmez
 - Bol ağaçlı peyzaj, yamaçta orman manzarası; sabah ya da gün batımı doğal ışığı
 - Fotogerçekçi mimari render; tabela, logo, okunur yazı ve gerçek marka içermez
 
