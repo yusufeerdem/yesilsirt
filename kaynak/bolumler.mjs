@@ -99,12 +99,11 @@ export const bolumler = {
     const l = [['yamac', 'Orta bahçe', 'Altı bloğun arasında, ağaçlı ve çimenlik açık alan.'], ['yuruyus-yolu', 'Yürüyüş yolu', 'Çamların arasından, bankların önünden geçer.'], ['oyun-alani', 'Oyun alanı', 'Ahşap kule, salıncak ve denge parkuru.'], ['spor-salonu', 'Spor salonu', 'Koşu bantları ormana bakar.']];
     return `<div class="sahne-foto">${l.map(([g], i) => tamEkranFoto(disFoto(g, '', i ? '' : ' class="etkin"'))).join('')}</div><ul class="alanlar">${l.map(([, ad, m], i) => `<li${i ? '' : ' class="etkin"'}><button type="button" aria-pressed="${!i}">${ad}</button><p>${m}</p></li>`).join('')}</ul>`;
   },
-  // Ana sayfa: daire tipleri özeti. Her tip farklı bir odayla gösterilir
-  tipFotolari: () => [2, 4, 3, 1].map((no, i) => foto(odalar(tipler[i])[no - 1], '(min-width: 760px) 50vw, 100vw').replace('<img', i ? '<img' : '<img class="etkin"')).join(''),
-  tipSatirlari: () => tipler.map((t) => `<li><a href="daire-tipleri.html#${kisa(t.ad)}"><b>${t.ad}</b><span class="oda">${t.oda}</span><span class="alan-bilgisi">${t.brut} m² brüt, ${t.net} m² net</span><span class="fiyat">₺${sayi(t.fiyat)}</span></a></li>`).join(''),
+  // Ana sayfa: her tip kendi kartında; fotoğraf, oda sayısı, alan ve başlangıç fiyatı
+  tipKartlari: () => tipler.map((t, i) => `<a class="daire kutu" href="daire-tipleri.html#${kisa(t.ad)}"><span class="daire-foto">${foto(odalar(t)[[0, 0, 1, 1][i]], '(min-width: 1100px) 330px, (min-width: 620px) 50vw, 100vw')}</span><span class="daire-metin"><span class="daire-ad"><b>${t.ad}</b><span>${t.oda}</span></span><span class="daire-alan">${t.brut} m² brüt, ${t.net} m² net</span><span class="daire-fiyat"><small>Başlangıç fiyatı</small><strong>₺${sayi(t.fiyat)}</strong></span><span class="daire-git">Kat planını görün</span></span></a>`).join(''),
   balkonFoto: () => tamFoto('sedir-11'),
-  haritaOzeti: () => harita(3),
-  yerOzeti: () => yakinYerler.slice(0, 3).map(yerSatiri).join(''),
+  haritaOzeti: () => harita(4),
+  yerOzeti: () => yakinYerler.slice(0, 4).map(yerSatiri).join(''),
 
   // Neden Yeşilsırt: maddelerin kanıtları (şantiye özeti canli.mjs'deki santiye çizimidir)
   yesilFoto: () => disFoto('yuruyus-yolu', '(min-width: 1100px) 700px, 100vw'),
@@ -113,7 +112,7 @@ export const bolumler = {
   galeri: () => {
     const oda = (tip, no) => ({ ...odalar(tipler[tip])[no - 1], tip: tipler[tip].ad });
     const ic = [oda(3, 2), oda(2, 1), oda(3, 4), oda(1, 7), oda(2, 3)];
-    const g = [{ ad: 'Akşam görünümü', kucuk: 'varlik/dis/giris-640.webp', img: disFoto('giris', '100vw') }, ...ic.map((o) => ({ ad: `${o.tip}, ${o.ad.toLocaleLowerCase('tr')}`, kucuk: `${o.dosya}-640.webp`, img: foto(o, '100vw') }))];
+    const g = [{ ad: 'Yamaç ve orta bahçe', kucuk: 'varlik/dis/yamac-640.webp', img: disFoto('yamac', '100vw') }, ...ic.map((o) => ({ ad: `${o.tip}, ${o.ad.toLocaleLowerCase('tr')}`, kucuk: `${o.dosya}-640.webp`, img: foto(o, '100vw') }))];
     return `<div data-kaydirici><div class="kaydirma" tabindex="0" role="group" aria-label="Galeri görselleri">${g.map((x) => `<button class="kare" type="button" data-buyut data-ad="${x.ad}" aria-label="${x.ad}, tam ekran açın">${x.img}</button>`).join('')}</div>
 <div class="galeri-alt"><p><span class="sayac"><b data-sira>01</b> / ${iki(g.length)}</span><span data-gosterilen aria-live="polite">${g[0].ad}</span></p>${oklar()}</div>
 <div class="onizleme">${g.map((x, i) => `<button type="button" data-git="${i}" aria-current="${!i}" aria-label="${x.ad}"><img src="${x.kucuk}" width="640" height="480" alt="" loading="lazy"></button>`).join('')}</div></div>`;

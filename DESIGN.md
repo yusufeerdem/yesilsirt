@@ -4,12 +4,13 @@ Yeşilsırt Konutları hayali bir projedir ve portföy çalışmasıdır. Bu dos
 
 ## 1. Yön
 
-**Akşam ışığı.** Koyu, sinema gibi ve sakin: ekranı kaplayan fotoğraflar, büyük serif başlıklar, az söz. Güveni süs değil, somut bilgi verir.
+**Çam ve taş.** Derin çam yeşili ile açık taş zemin dönüşümlü gelir; bilgi beyaz kartta, fotoğraf çerçevede durur. Sakin, ince ve düzenli. (Önceki yön "Akşam ışığı" dizüstü ekranında kaba ve düz durduğu için bırakıldı.)
 
-- Ana sayfa kısa bir hikâyedir; ayrıntı iç sayfalardadır. **Aynı bilgi ana sayfada iki kez geçmez.**
-- Ritim üç zeminden kurulur: mürekkep, tam ekran fotoğraf, taş. Mürekkep ağır basar, taş nefes aldırır.
-- İki yazı ailesi: başlıkta Libre Caslon Display, geri kalan her şeyde Manrope.
-- Tek ana renk, tek vurgu rengi. Gölge yok; ayırmak için ince çizgi ve zemin farkı.
+- **Her bölüm ne olduğunu söyler:** başlığın üstünde pirinç çizgili küçük ad ("Daire tipleri", "Konum").
+- **Yazı zeminde yüzmez:** liste, tablo ve form kartın içindedir.
+- **Fotoğraf kenara yapışmaz, ekranı tek başına kaplamaz:** 20 px köşeli çerçevededir, yanında ya da üstünde ne olduğunu anlatan kısa metin bulunur. Tek istisna sayfa girişleridir.
+- **Bir bölüm bir ekrana sığar:** ölçü 1536×730 dizüstü ekranıdır.
+- İki yazı ailesi: başlıkta Gilda Display, geri kalan her şeyde Manrope.
 
 ## 2. Sayfalar
 
@@ -26,15 +27,15 @@ Ayrıca `404.html`: bulunmayan adreslerde görünür, ana sayfaya döndürür.
 
 ### Ana sayfanın bölüm sırası
 
-| Sıra | Bölüm | Zemin | İçerik | Ayrıntısı |
-|---|---|---|---|---|
-| 1 | Giriş | Tam ekran video | "Sırtınızı ormana yaslayın.", ince çizgi, bir satır yazı, "Projeyi keşfedin" | |
-| 2 | Proje | Mürekkep | Kısa metin, dört rakam (312, 6, 22, 2028), tanıtım filmi, tek satır şantiye özeti | Proje, Şantiye durumu |
-| 3 | Yaşam alanları | Mürekkep ve tam ekran fotoğraf | Fotoğraf sahnesi, altında dört ad: Park, Yürüyüş yolu, Oyun alanı, Spor salonu | Proje |
-| 4 | Daire tipleri özeti | Taş | Dört tip: ad, oda, m², başlangıç fiyatı. Süzgeç ve kat planı yok | Daire tipleri |
-| | Balkon | Tam ekran fotoğraf | Yazısız ara | |
-| 5 | Konum özeti | Taş | Çizilmiş harita ve en yakın üç yer | Konum |
-| 6 | İletişim | Mürekkep | Talep formu, hemen altında alt bilgi | İletişim |
+| Sıra | Bölüm | Zemin | İçerik |
+|---|---|---|---|
+| 1 | Giriş | Video | Slogan, bir satır, düğme; alt kenara binen künye kartı (312, 6, 22, 2028) |
+| 2 | Proje | Taş | Solda film, sağda başlık, metin, inşaat yüzdesi |
+| 3 | Yaşam alanları | Çam | Solda başlık ve dört ad, sağda seçilenin fotoğrafı; süre çizgisi adın altında dolar |
+| 4 | Daire tipleri | Taş | Dört kart: fotoğraf, ad, oda, m², başlangıç fiyatı, "Kat planını görün" |
+| 5 | Balkonlar | Taş | Çerçeveli geniş fotoğraf, üstünde anlatan kart |
+| 6 | Konum | Taş | Solda harita, sağda başlığı ve listesiyle kart |
+| 7 | Bilgi alın | Çam | Satış ofisi bilgisi ve form kartı |
 
 Ana sayfadan çıkanlar ve yeni yerleri:
 
@@ -50,7 +51,7 @@ Ana sayfadan çıkanlar ve yeni yerleri:
 
 ### İç sayfalar
 
-Ana sayfayla aynı dili konuşur: koyu ya da fotoğraflı giriş, büyük serif başlık, solda başlık ve sağda kısa metinle açılan bölümler, sırayla gelen mürekkep ve taş zeminler. Taş bölümlerin arkasında saydam bir ladin ormanı vardır: karşı yamaca yukarıdan bakış, üstte sırt çizgisi (`orman-doku`, en çok %31 canlı yosun #306244; `araclar/orman_doku.c` ve `.py` çizer): sayfa kayarken yerinde durur, `derle.mjs` ekler. Beyaz zeminli bölüm yoktur; beyaz yalnızca form alanı, harita ve plan gibi yüzeylerdedir. Yan yana iki bölüm aynı zemini kullanmaz.
+Aynı dili konuşur: fotoğraflı ya da çam zeminli giriş (en çok 640 px), küçük bölüm adı, başlık, kart ve çerçeveler. Açık bölümlerin dibinde ladin ormanı yükselir ve yukarı doğru silinir (`data-orman` yazan bölümde, sayfada bir ya da iki kez; `araclar/orman_doku.c` ve `.py` çizer, `derle.mjs` ekler); yazının arkasına girmez.
 
 | Sayfa | Giriş | Bölümler (zemin) |
 |---|---|---|
@@ -60,7 +61,7 @@ Ana sayfayla aynı dili konuşur: koyu ya da fotoğraflı giriş, büyük serif 
 | Konum | Akşam görünümü | Harita ve yerler (taş), yarım sayfa yamaç (mürekkep), satış ofisi (taş) |
 | İletişim | Fotoğrafsız koyu giriş: başlık, form, satış ofisi | Sık sorulanlar (taş) |
 
-- Fotoğraflı giriş ekranın %82'sidir; başlık `--yazi-buyuk`, altında bilgi satırı.
+- Fotoğraflı giriş ekranın %76'sı, en çok 640 px'tir; başlık `--yazi-buyuk` × 1,2, altında bilgi satırı.
 - Malzemeler renk kutusuyla değil, daire fotoğraflarından kesilen gerçek ayrıntılarla gösterilir.
 - Şantiye fotoğrafı yoktur, yerine kuleler kullanılır.
 
@@ -68,17 +69,18 @@ Ana sayfayla aynı dili konuşur: koyu ya da fotoğraflı giriş, büyük serif 
 
 | Değişken | Değer | Rol |
 |---|---|---|
-| `--murekkep` | `#1C2321` | Ana sayfanın ağırlıklı zemini; açık zeminde metin |
-| `--yosun` | `#3F5A48` | Açık zeminde ana düğme, bağlantı, seçili durum; "Planda". Mürekkep üstünde düğme olarak yalnızca telefondaki sabit "Bilgi alın" ve filmin ses düğmesi |
-| `--yosun-koyu` | `#2F4537` | Ana düğmenin üzerine gelince |
-| `--tas` | `#EEF0EC` | Açık bölümlerin zemini |
+| `--murekkep` | `#12322A` | Ana sayfanın ağırlıklı zemini; açık zeminde metin |
+| `--yosun` | `#2B5C48` | Açık zeminde ana düğme, bağlantı, seçili durum; "Planda". Mürekkep üstünde düğme olarak yalnızca telefondaki sabit "Bilgi alın" ve filmin ses düğmesi |
+| `--yosun-koyu` | `#1F4838` | Ana düğmenin üzerine gelince |
+| `--tas` | `#F3F4EF` | Açık bölümlerin zemini |
 | `--beyaz` | `#FFFFFF` | Koyu zeminde metin ve ana düğme; form alanı, harita ve plan yüzeyi |
-| `--beton` | `#9AA19B` | Koyu zeminde ikincil metin, ince çizgi |
-| `--beton-koyu` | `#4C5650` | Açık zeminde ikincil metin |
-| `--cizgi` | `rgba(28, 35, 33, .12)` | Kart kenarı, ayırıcı |
+| `--beton` | `#A3B0A8` | Koyu zeminde ikincil metin, ince çizgi |
+| `--beton-koyu` | `#4A5B53` | Açık zeminde ikincil metin |
+| `--cizgi` | `rgba(18, 50, 42, .13)` | Kart kenarı, ayırıcı |
 | `--cizgi-acik` | `rgba(255, 255, 255, .18)` | Koyu zeminde ayırıcı |
 | `--safran` | `#E0A526` | Tek vurgu: seçili olanın üstündeki 2 px çizgi, "Riskli". Metin rengi olmaz |
 | `--kiremit` | `#B5452E` | Yalnızca hata ve "Gecikmiş" |
+| `--pirinc` / `--pirinc-acik` | `#86632C` / `#D8BC8A` | Bölümün küçük adı ve çizgisi; açık / koyu zeminde |
 | `--yosun-acik` | `#7FA58C` | Mürekkep üstünde "Planda" çubuğu ve kulesi |
 | `--kiremit-acik` | `#DB7861` | Mürekkep üstünde "Gecikmiş" |
 
@@ -90,43 +92,30 @@ Fotoğraf üstündeki yazının altında mürekkebe inen koyu perde bulunur. Per
 
 | Aile | Değişken | Nerede |
 |---|---|---|
-| Libre Caslon Display (400) | `--aile-baslik` | 28 px ve üstü: başlıklar, daire ve alan adları, büyük rakamlar |
-| Manrope (değişken) | `--aile` | Gövde, menü, düğme, form, tablo, fiyat ve 28 px altındaki her başlık |
+| Gilda Display (400) | `--aile-baslik` | Başlıklar, daire ve alan adları, büyük rakamlar; 22 px altında kullanılmaz |
+| Manrope (değişken) | `--aile` | Gövde, menü, düğme, form, tablo, fiyat |
 
-Libre Caslon Display'in ince çizgileri küçük boyda kaybolur; **28 px altında kullanılmaz**. Tek kalınlığı vardır: kalın ya da eğik yazılmaz. Vurgu boyutla yapılır. Türkçe harfler ve ₺ için latin ve latin-ext dosyaları birlikte yüklenir; ikisi de siteden gelir (SIL Open Font License).
+| Değişken | Telefon → dizüstü → geniş | Satır |
+|---|---|---|
+| `--yazi-ekran` | 45 → 82 → 84 px | 1,08 |
+| `--yazi-buyuk` | 32 → 51 → 54 px | 1,12 |
+| `--yazi-baslik` | 26 → 36 → 38 px | 1,18 |
+| `--yazi-rakam` | 36 → 52 px | 1,1 |
+| `--yazi-govde` | 17 px | 1,65 |
 
-| Değişken | Aile | Telefon → geniş | Satır | Kalınlık | Harf aralığı |
-|---|---|---|---|---|---|
-| `--yazi-ekran` | Caslon | 58 → 120 px | 0,95 | 400 | -0,015em |
-| `--yazi-buyuk` | Caslon | 48 → 96 px | 0,98 | 400 | -0,015em |
-| `--yazi-baslik` | Caslon | 36 → 56 px | 1,05 | 400 | -0,015em |
-| `--yazi-rakam` | Caslon | 56 → 88 px | 1,0 | 400 | -0,015em |
-| `--yazi-kucuk-baslik` | Manrope | 19 → 22 px | 1,3 | 600 | -0,01em |
-| `--yazi-govde` | Manrope | 17 px | 1,65 | 400 | 0 |
-| `--yazi-kucuk` | Manrope | 14 px | 1,5 | 500 | 0 |
-
-- Giriş sloganı 760 px üstünde tek satırdır: `min(120px, (100vw - 112px) / 10.5)`. Altında iki satırdır ve ekran genişliğinin %14,8'idir (390 px telefonda 58 px). Daha büyüğü fotoğrafı örtüyordu.
-- Sayfa ve bölüm başlıkları `--yazi-buyuk`, yarım sayfa ve alt başlıklar `--yazi-baslik` olur. `--yazi-ekran` yalnızca ana sayfa sloganında ve şantiye yüzdesindedir.
-- "m²" serif başlıkta yazılmaz; üst simge fazla büyük kalır. Gerekirse birim Manrope ile yazılır.
-- Alt alta gelen fiyat ve m² değerleri eşit genişlikte rakamla (Manrope, tabular-nums) yazılır.
-
-Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; tek istisna logodaki YEŞİLSIRT yazısıdır (harf aralığı 0,14em).
+Başlık cümle düzenindedir, sonunda nokta yoktur (ana sayfa sloganı dışında). Büyük harfli etiket yok; tek istisna logodaki YEŞİLSIRT.
 
 ## 5. Boşluk ve ızgara
 
-- Ölçek: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px (`--b-4` … `--b-128`)
-- Bölüm arası `--bolum`: telefonda 64, geniş ekranda 128 px
-- Kenar telefonda 20, 760 px üstünde 56 px
-- İçerik bütün sayfalarda iki kenar arasını doldurur, en çok 1600 px
-- Tam ekran fotoğraf kenardan kenaradır, köşesi düzdür: geniş ekranda yaklaşık 760, telefonda 440 px yükseklik
-- Fotoğrafla ona bağlı metin arasında boşluk bırakılmaz; bölüm boşluğu yalnızca konu değişince konur
-- 12 sütun, ara 24 px; kırılma noktaları 760 ve 1100 px
+- Ölçek: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px
+- Bölüm arası `--bolum`: 64 → 112 px; içerik en çok 1360 px (`--genis`), üst menü de aynı hizadadır
+- Kırılma noktaları 760 ve 1100 px
 
 ## 6. Şekil
 
-- Köşe `--kose`: 6 px. `--kose-tam` (999 px) yalnızca yuvarlak ok ve menü düğmelerinde.
-- Tam ekran fotoğrafta köşe yuvarlanmaz.
-- Gölge yok.
+- `--kose` 10 px düğme ve alan; `--kose-buyuk` 20 px kart ve fotoğraf çerçevesi
+- `--golge`: beyaz kart ve çerçevede yumuşak, geniş ve soluk tek gölge
+- Çam zeminde sağ üstten gelen hafif ışık; düz renk değildir
 
 ## 7. Bileşenler
 
@@ -134,9 +123,9 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; 
 |---|---|
 | Ana düğme, açık zemin | Yosun zemin, beyaz yazı, 600, 52 px yükseklik, yanlarda 28 px |
 | Ana düğme, koyu zemin | Beyaz zemin, mürekkep yazı, aynı ölçü; üzerine gelince taş |
-| Fotoğraf sahnesi | Tam ekran fotoğraf, altında yan yana dört ad (telefonda alt alta). Seçilinin üstünde 2 px safran çizgi, yazısı beyaz; ötekiler %65 opaklık. Fotoğraflar 5 saniyede bir kendiliğinden geçer; safran çizgi dolarak süreyi gösterir. Ada dokununca o alan açılır ve 10 saniye kalır. Fotoğrafa dokunmak, fareyle üzerine gelmek ya da klavye odağı bekletir. Hareket azaltma açıksa kendiliğinden geçmez |
+| Fotoğraf sahnesi | Solda dört ad, sağda çerçeveli fotoğraf (telefonda üstte). Seçilinin altında safran çizgi dolar; ötekiler %68 opaklık. Fotoğraflar 5 saniyede bir kendiliğinden geçer; safran çizgi dolarak süreyi gösterir. Ada dokununca o alan açılır ve 10 saniye kalır. Fotoğrafa dokunmak, fareyle üzerine gelmek ya da klavye odağı bekletir. Hareket azaltma açıksa kendiliğinden geçmez |
 | Bölüm başı | Solda `--yazi-buyuk` başlık, sağda en çok iki cümle ve bir bağlantı; telefonda alt alta |
-| Yarım sayfa | Fotoğraf kenardan ekranın yarısına kadar, öteki yarıda başlık ve kısa metin; telefonda fotoğraf üstte |
+| Fotoğraflı kart | Tek kartta bir yanda fotoğraf, bir yanda küçük ad, başlık ve kısa metin; telefonda fotoğraf üstte |
 | Konum haritası | `kaynak/harita.mjs` çizer: mürekkep zemin, ağaçlı orman, yollar, yapılar. Seçilen yerin yolu projeden safran çizgiyle uzanır; açılışta orman girişi seçilidir |
 | Yer listesi | Haritadakiyle aynı numara yuvarlak içinde, ad, altında tür ve süre, sağda büyük serif uzaklık; seçilinin üstünde safran çizgi |
 | Bilgi satırı | Girişte sloganın altında: ince açık çizgi, solda bir satır yazı, sağda düğme |
@@ -150,7 +139,7 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; 
 ### Ortak parçalar
 
 - **Üst menü:** solda iki çizgi ve "Menü", ortada logo, sağda "Bilgi alın". Geniş ekranda da böyledir; sayfa bağlantıları menünün içindedir. Telefonda logo solda, "Menü" sağdadır. Girişin üstünde şeffaf ve 104 px; kaydırınca 72 px, mürekkep zemin ve ince açık alt çizgi. Fotoğraflı girişi olan her sayfada böyledir; Şantiye durumu ve İletişim'de baştan mürekkep zemin.
-- **Açılan menü:** her ekranda aynı; tam ekran mürekkep zemin, Libre Caslon Display ile büyük sayfa adları, "Kapat". Esc kapatır, odak içeride kalır, kapanınca düğmeye döner.
+- **Açılan menü:** her ekranda aynı; tam ekran mürekkep zemin, Gilda Display ile 26–44 px sayfa adları, "Kapat". Esc kapatır, odak içeride kalır, kapanınca düğmeye döner.
 - **Bilgi alın:** geniş ekranda üst menünün sağında, telefonda altta sabit düğme (girişte ve sayfadaki talep formu ekrandayken görünmez). Sağ kenardaki dikey sekme kalktı. Formu yan panelde açar.
 - **Talep formu:** hatalar alanın altında yazılır, odak ilk hataya gider. Sonuç metni yalnızca "Mesajınız alındı". Gönderilirken düğme "Gönderiliyor" yazar; gönderilemezse neden düğmenin üstünde yazılır ve alanlar dolu kalır.
 - **Alt bilgi:** mürekkep zemin; logo, adres, e-posta, geliştirici firma, sayfa bağlantıları, satış ofisi saatleri, zorunlu not.
@@ -197,7 +186,7 @@ Satır en çok 68 karakter. Büyük harfli etiket ve iki yana yaslı metin yok; 
 11. **Seçilen şey ekrana gelir.** Telefonda "Kat planını görün" düğmesi ve konum listesindeki yerler, plan ya da harita ekran dışındaysa sayfayı oraya kaydırır.
 12. **Yatay telefonda ölçü küçülür.** Giriş ekrana sığsın diye başlık `--yazi-buyuk` olur; olanak görseli ekranın en çok yarısını kaplar, yazıyı örtmez.
 13. **Yön: Akşam ışığı (23 Aralık 2026).** İki taslak karşılaştırıldı: açık zeminli "Orman defteri" ve koyu zeminli "Akşam ışığı". İkincisi seçildi. Neden: denetimde ana sayfa çok uzun, bölümler birbirinin aynısı ve yazı fazla nötr çıktı; büyük fotoğraf yalnızca girişteydi.
-14. **Tek yazı ailesi kuralı kalktı.** Başlıklar Libre Caslon Display oldu; metin Manrope kaldı.
+14. **Yön: Çam ve taş (23 Aralık 2026).** "Akşam ışığı" dizüstünde kaba, düz ve açıklamasız kaldı. Kart, çerçeve, bölüm adı ve çam yeşili zemin geldi; başlıklar Gilda Display oldu.
 15. **Menü geniş ekranda da kapalı.** İlk ekran sade kalsın diye. Bedeli, iç sayfalara bir tık daha uzak olmaktır; Yaşam alanları, Daire tipleri ve Konum bölümlerindeki bağlantılar bunu karşılar.
 
 ## 12. Dosya düzeni
@@ -224,5 +213,3 @@ site/                  yayımlanan sonuç (elle değiştirilmez)
 
 ## Vaziyet planı
 Proje sayfasındaki plan `kaynak/vaziyet.mjs` ile çizilir ve konum haritasıyla aynı dili kullanır: mürekkep zemin, ağaçlı orman, taş renkli bloklar, safran seçim. Yanındaki liste konum listesiyle aynı bileşendir; seçilen yer planda çizilir, açılışta yürüyüş yolu seçilidir.
-
-Ormanın üstüne gelen yazılar .5px (başlık ve büyük rakamlar .8–1px) kendi renginde kenarla bir kademe kalın görünür; koyu bölümlerde ve düğmelerde uygulanmaz.

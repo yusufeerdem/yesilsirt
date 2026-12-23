@@ -59,7 +59,7 @@ const vurgu = [
   [ciz([...cadde.filter(([x]) => x < giris[0]), giris]) + ciz(alle)], [ciz(rampa)], [ciz(park) + 'z'], [ciz(yuruyus) + 'z'],
   [oyun.map(([x, y, r]) => daire([x, y], r)).join('')], [sporYolu, `translate(${spor.x} ${spor.y}) rotate(${spor.a})`],
 ];
-const bilgi = ['Kozalak Yolu tarafında', '360 araçlık', '22 dönüm', 'Parkın içinde halka', 'Parkın içinde iki alan', 'Parkın kenarında'];
+const bilgi = ['Kozalak Yolu tarafında', '360 araçlık', '22 dönüm', 'Parkın içinde halka', 'Parkın içinde iki alan', 'Parkın içinde'];
 
 export const vaziyet = () => `<svg class="harita vaziyet" viewBox="0 0 ${EN} ${BOY}" role="img" aria-label="Şematik vaziyet planı: altı blok yarım halka biçiminde, ortada park, kuzeyde orman, güneyde site girişi">
 <defs><clipPath id="vaziyet-kirp"><rect width="${EN}" height="${BOY}"/></clipPath><path id="cadde-adi" d="${ciz(cadde)}"/></defs>

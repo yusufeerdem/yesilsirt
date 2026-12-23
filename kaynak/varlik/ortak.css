@@ -14,9 +14,9 @@ ul { list-style: none; }
 fieldset { border: 0; }
 h1, h2, h3 { text-wrap: balance; }
 /* Serif yalnızca 28 px ve üstünde kullanılır, tek kalınlığı vardır */
-h1, h2, .serif { font-family: var(--aile-baslik); font-weight: 400; letter-spacing: -.015em; font-synthesis: none; }
-h1 { font-size: var(--yazi-buyuk); line-height: .98; }
-h2 { font-size: var(--yazi-baslik); line-height: 1.05; }
+h1, h2, .serif { font-family: var(--aile-baslik); font-weight: 400; letter-spacing: -.01em; font-synthesis: none; }
+h1 { font-size: var(--yazi-buyuk); line-height: 1.12; }
+h2 { font-size: var(--yazi-baslik); line-height: 1.18; }
 h3 { font-size: var(--yazi-kucuk-baslik); line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
 p { max-width: var(--satir); }
 a { color: inherit; }
@@ -45,7 +45,7 @@ button { cursor: pointer; }
   min-height: var(--dugme); padding: 0 28px;
   border: var(--ince) solid var(--yosun); border-radius: var(--kose);
   background: var(--yosun); color: var(--beyaz);
-  font-size: 1rem; line-height: 1.2; font-weight: 600; text-decoration: none;
+  font-size: 1rem; line-height: 1.2; font-weight: 600; text-align: center; text-decoration: none;
   transition: background var(--gecis), border-color var(--gecis);
 }
 .dugme:hover { background: var(--yosun-koyu); border-color: var(--yosun-koyu); }
@@ -66,7 +66,7 @@ button { cursor: pointer; }
 
 /* Üst menü: solda Menü, ortada logo, sağda Bilgi alın. Telefonda logo solda, Menü sağda */
 .ust-menu { position: fixed; inset: 0 0 auto; z-index: 10; background: var(--murekkep); color: var(--beyaz); border-bottom: var(--ince) solid var(--cizgi-acik); transition: background var(--gecis), border-color var(--gecis); }
-.ust-menu .ic { display: grid; grid-template-columns: 1fr auto; align-items: center; height: var(--ust-menu); padding-inline: var(--kenar); transition: height var(--gecis); }
+.ust-menu .ic { display: grid; grid-template-columns: 1fr auto; align-items: center; height: var(--ust-menu); padding-inline: max(var(--kenar), (100% - var(--genis)) / 2); transition: height var(--gecis); }
 .ust-menu.seffaf { background: transparent; border-color: transparent; }
 .ust-menu .logo { order: -1; justify-self: start; }
 .ust-menu .bilgi-ac { display: none; }
@@ -125,7 +125,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .alan textarea { height: auto; min-height: 112px; padding-block: var(--b-12); line-height: 1.5; resize: vertical; }
 .alan :is(input, select, textarea) { scroll-margin-top: var(--b-48); }
 .alan :is(input, select, textarea):focus { border-color: var(--yosun); }
-.alan [aria-invalid="true"] { border-color: var(--kiremit); }
+.alan [aria-invalid="true"], .alan [aria-invalid="true"]:focus { border-color: var(--kiremit); }
 .hata { margin-top: var(--b-8); color: var(--kiremit); font-size: var(--yazi-kucuk); line-height: 1.5; font-weight: 600; }
 .onay label { display: flex; gap: var(--b-12); align-items: flex-start; padding-block: var(--b-12); font-size: var(--yazi-kucuk); line-height: 1.6; font-weight: 500; cursor: pointer; }
 .onay input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--yosun); }

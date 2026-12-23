@@ -91,7 +91,7 @@
       gozcu.unobserve(g.target);
     }), { rootMargin: '0px 0px -8% 0px' });
     hepsi('main > section:not(.giris) > *, main > section > .kap > *').forEach((oge) => {
-      if (oge.closest('.giris') || oge.matches('.kap, .orman-doku') || oge.getBoundingClientRect().top < innerHeight) return;
+      if (oge.closest('.giris') || oge.matches('.kap, .orman-doku') || oge.closest('.nedenler') || oge.getBoundingClientRect().top < innerHeight) return;
       oge.classList.add('bekliyor');
       requestAnimationFrame(() => oge.classList.add('belirir'));
       gozcu.observe(oge);

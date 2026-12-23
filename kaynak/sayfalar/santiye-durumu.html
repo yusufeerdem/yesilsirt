@@ -1,33 +1,34 @@
 <section class="koyu-zemin koyu koyu-bas">
   <div class="kap genis">
+    <p class="ust-yazi">Şantiye durumu</p>
     <h1 class="dev">İnşaatın <span data-canli="ilerlemeEki">{{bolum:ilerlemeEki}}</span> tamamlandı</h1>
     <div class="giris-satiri"><p>Altı bloğun ilerlemesini, gecikme nedenlerini ve tahmini bitiş tarihlerini burada yazıyoruz.</p><p class="kucuk ikincil"><span data-canli="guncelleme">{{bolum:guncelleme}}</span> {{bolum:santiyeTaslak}}</p></div>
     <ul class="kuleler" aria-label="Blokların ilerlemesi" data-canli="kuleler">{{bolum:kuleler}}</ul>
   </div>
 </section>
 
-<section class="bolum">
+<section class="bolum" data-orman>
   <div class="kap genis">
-    <div class="bas"><h2>Bloklar ne zaman bitiyor?</h2><div><p data-canli="sonBlok">{{bolum:sonBlok}}</p></div></div>
-    <div class="takvim-eksen" aria-hidden="true"><span><span>2027</span><span>2028</span></span></div>
-    <ul class="takvim" data-canli="bitisTakvimi">{{bolum:bitisTakvimi}}</ul>
+    <div class="bas"><div><p class="ust-yazi">Takvim</p><h2>Bloklar ne zaman bitiyor?</h2></div><div><p data-canli="sonBlok">{{bolum:sonBlok}}</p></div></div>
+    <div class="kutu ic-bosluk"><div class="takvim-eksen" aria-hidden="true"><span><span>2027</span><span>2028</span></span></div>
+    <ul class="takvim" data-canli="bitisTakvimi">{{bolum:bitisTakvimi}}</ul></div>
   </div>
 </section>
 
 <section class="koyu-zemin koyu bolum">
   <div class="kap genis">
-    <div class="bas"><h2>Blok blok durum.</h2><div><p>Her blokta ne yaptık, sırada ne var, neyi bekliyoruz.</p></div></div>
+    <div class="bas"><div><p class="ust-yazi">Ayrıntılar</p><h2>Blok blok durum</h2></div><div><p>Her blokta ne yaptık, sırada ne var, neyi bekliyoruz.</p></div></div>
     <div data-canli="blokAyrintilari">{{bolum:blokAyrintilari}}</div>
   </div>
 </section>
 
 <section class="bolum">
   <div class="kap genis">
-    <div class="bas"><h2>Durumlar ne anlama geliyor?</h2></div>
-    <dl class="durum-aciklama">
+    <div class="bas"><div><p class="ust-yazi">Açıklama</p><h2>Durumlar ne anlama geliyor?</h2></div></div>
+    <dl class="durum-aciklama kutu ic-bosluk">
     <div class="planda"><dt class="durum-yazisi">Planda</dt><dd>İşler takvime uygun ilerliyor.</dd></div>
-    <div class="riskli"><dt class="durum-yazisi">Riskli</dt><dd>Bir sorun takvimi zorluyor. Küçük bir kayma bekliyoruz.</dd></div>
-    <div class="gecikmis"><dt class="durum-yazisi">Gecikmiş</dt><dd>İlk bitiş tarihi tutmuyor, yeni tarih verildi.</dd></div>
+    <div class="riskli"><dt class="durum-yazisi">Riskli</dt><dd>Bir sorun takvimi zorluyor. Bitiş en çok bir ay kayıyor.</dd></div>
+    <div class="gecikmis"><dt class="durum-yazisi">Gecikmiş</dt><dd>Bitiş bir aydan uzun kaydı, yeni tarih verildi.</dd></div>
     </dl>
   </div>
 </section>

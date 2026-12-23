@@ -1,4 +1,4 @@
-<section class="giris koyu">
+<section class="giris ana-giris koyu">
   <picture>
     <source media="(max-width: 759px)" srcset="varlik/video/giris-dikey.webp">
     <img class="giris-gorsel" src="varlik/video/giris.webp" width="1920" height="1080" alt="Akşam ışığında yamaca sıralanmış bloklar, önde çam ağaçları, arkada orman" fetchpriority="high">
@@ -16,10 +16,11 @@
   </div>
 </section>
 
-<section class="koyu-zemin koyu ilk-bolum" id="proje">
-  <div class="kap genis">
-    <div class="bas"><h2>Taş, ahşap ve çam ağaçları.</h2><div><p>Bloklar parkın çevresine, hafif eğimli yamaca yerleşiyor. Cephe açık taş renkli, balkon korkulukları ahşap çıtalı. Salonlar balkona açılıyor ve ormana bakıyor.</p><a class="baglanti" href="proje.html">Projeyi inceleyin</a></div></div>
-    <dl class="rakamlar"><div><dt>konut</dt><dd>312</dd></div><div><dt>blok</dt><dd>6</dd></div><div><dt>dönüm park ve peyzaj</dt><dd>22</dd></div><div><dt>planlanan teslim</dt><dd>2028</dd></div></dl>
+<div class="ozet-serit"><div class="kap genis"><dl class="ozet kutu"><div><dt>konut</dt><dd>312</dd></div><div><dt>blok</dt><dd>6</dd></div><div><dt>dönüm park ve peyzaj</dt><dd>22</dd></div><div><dt>planlanan teslim</dt><dd>2028</dd></div></dl></div></div>
+
+<section class="bolum" id="proje" data-orman>
+  <div class="kap genis ikili">
+    <div class="film">
     <div class="film-kapak" data-film>
       <img src="varlik/dis/maket.webp" srcset="varlik/dis/maket-800.webp 800w, varlik/dis/maket.webp 1600w" sizes="(min-width: 1600px) 1600px, 100vw" width="1600" height="900" alt="Beyaz zeminde Yeşilsırt'ın mimari maketi: yamaçta altı blok, ortada park" loading="lazy">
       <video muted playsinline preload="none" disablepictureinpicture aria-label="Yeşilsırt tanıtım filmi" data-yatay="varlik/video/tanitim-yatay.mp4" data-yatay-sessiz="varlik/video/tanitim-yatay-sessiz.mp4" data-mobil="varlik/video/tanitim-mobil.mp4" data-mobil-sessiz="varlik/video/tanitim-mobil-sessiz.mp4"></video>
@@ -28,40 +29,50 @@
       </div>
     </div>
     <div class="film-alti"><p>Tanıtım filmi, 30 saniye</p><button class="dugme ikincil-dugme" type="button" data-ac="film-penceresi">Tam ekran izleyin</button></div>
-    <p class="santiye-satiri"><span>İnşaatın <span data-canli="ilerlemeEki">{{bolum:ilerlemeEki}}</span> tamamlandı.</span><a class="baglanti" href="santiye-durumu.html">Şantiye durumunu görün</a></p>
-  </div>
-</section>
-
-<section class="koyu-zemin koyu yasam" aria-labelledby="yasam-basligi">
-  <div class="kap genis"><div class="bas"><h2 id="yasam-basligi">Parkın çevresinde kurulan bir gün.</h2><div><p>Orta bahçe, yürüyüş yolu, oyun alanı ve spor salonu projenin içinde.</p><a class="baglanti" href="proje.html#olanaklar">Sosyal olanakları görün</a></div></div></div>
-  <div class="sahne" data-sahne>{{bolum:yasam}}</div>
-</section>
-
-<section class="bolum" id="daireler" data-tipler>
-  <div class="kap genis">
-    <div class="bas"><h2>Bir odadan dört odaya.</h2><div><p data-canli="satis">{{bolum:satis}}</p></div></div>
-    <div class="tip-ozeti">
-      <div class="tip-foto">{{bolum:tipFotolari}}</div>
-      <div><ul class="tip-satirlari">{{bolum:tipSatirlari}}</ul><a class="dugme" href="daire-tipleri.html">Kat planlarını görün</a></div>
+    </div>
+    <div class="ikili-metin">
+      <p class="ust-yazi">Proje</p>
+      <h2>Taş, ahşap ve çam ağaçları</h2>
+      <p>Bloklar parkın çevresine, hafif eğimli yamaca yerleşiyor. Cephe açık taş renkli, balkon korkulukları ahşap çıtalı.</p>
+      <div class="ilerleme-ozeti"><strong data-canli="ilerleme">{{bolum:ilerleme}}</strong><div><p>İnşaatın tamamlanan bölümü</p><a class="baglanti" href="santiye-durumu.html">Şantiye durumunu görün</a></div></div>
+      <div class="dugme-sirasi"><a class="dugme" href="proje.html">Projeyi inceleyin</a></div>
     </div>
   </div>
 </section>
 
-<div class="tam-foto">{{bolum:balkonFoto}}</div>
+<section class="koyu-zemin koyu bolum" aria-labelledby="yasam-basligi">
+  <div class="kap genis sahne" data-sahne>
+    <div class="bas"><div><p class="ust-yazi">Yaşam alanları</p><h2 id="yasam-basligi">Güne ağaçların arasında başlayın</h2></div></div>
+    {{bolum:yasam}}
+  </div>
+</section>
 
-<section class="bolum konum" data-harita>
+<section class="bolum" id="daireler">
   <div class="kap genis">
-    <div class="bas"><h2>Orman yürüyerek dört dakika.</h2><div><p>Uzaklıklar proje girişinden ölçülür.</p><a class="baglanti" href="konum.html">Bütün yakın yerleri görün</a></div></div>
+    <div class="bas"><div><p class="ust-yazi">Daire tipleri</p><h2>Size uygun daireyi seçin</h2></div><p data-canli="satis">{{bolum:satis}}</p></div>
+    <div class="kartlar">{{bolum:tipKartlari}}</div>
+  </div>
+</section>
+
+<section class="manzara">
+  <div class="kap genis">
+    <div class="cerceve">{{bolum:balkonFoto}}</div>
+    <div class="kutu"><p class="ust-yazi">Balkonlar</p><h2>Salonlar ağaçlara açılıyor</h2><p>Geniş balkonlar ormana ya da parka bakıyor, korkuluklar ahşap çıtalı. Fotoğraftaki balkon Sedir 4+1 dairesinin.</p></div>
+  </div>
+</section>
+
+<section class="bolum konum" data-harita data-orman>
+  <div class="kap genis">
     <div class="konum-izgara">
       <figure>{{bolum:haritaOzeti}}<figcaption class="kucuk ikincil">Şematik çizim, ölçekli değildir. Yer adları hayalidir.</figcaption></figure>
-      <ol class="yerler">{{bolum:yerOzeti}}</ol>
+      <div class="kutu"><p class="ust-yazi">Konum</p><h2>Orman yürüyerek dört dakika</h2><p>Bir yer seçin, yolu haritada çizilsin.</p><ol class="yerler">{{bolum:yerOzeti}}</ol><a class="baglanti" href="konum.html">Bütün yakın yerleri görün</a></div>
     </div>
   </div>
 </section>
 
 <section class="koyu-zemin koyu bolum" id="talep">
   <div class="kap genis talep-izgara">
-    <div><h2>Sorunuzu yazın, size dönelim.</h2><p>İlgilendiğiniz daire tipini seçin, merak ettiğinizi ekleyin.</p></div>
+    <div><p class="ust-yazi">Bilgi alın</p><h2>Sorunuzu yazın, size dönelim</h2><p>İlgilendiğiniz daire tipini seçin, merak ettiğinizi ekleyin.</p><dl class="kunye">{{bolum:ofisBilgisi}}</dl></div>
     <div class="form-yuzeyi">{{form:ana}}</div>
   </div>
 </section>

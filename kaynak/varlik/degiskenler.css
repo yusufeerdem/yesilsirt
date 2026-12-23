@@ -14,17 +14,17 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 @font-face {
-  font-family: "Libre Caslon Display";
+  font-family: "Gilda Display";
   font-weight: 400;
   font-display: swap;
-  src: url("yazi/libre-caslon-display-latin-ext-400-normal.woff2") format("woff2");
+  src: url("yazi/gilda-display-latin-ext-400-normal.woff2") format("woff2");
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 @font-face {
-  font-family: "Libre Caslon Display";
+  font-family: "Gilda Display";
   font-weight: 400;
   font-display: swap;
-  src: url("yazi/libre-caslon-display-latin-400-normal.woff2") format("woff2");
+  src: url("yazi/gilda-display-latin-400-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
@@ -32,30 +32,32 @@
 :root {
   color-scheme: light;
 
-  --murekkep: #1C2321;
-  --yosun: #3F5A48;
-  --yosun-koyu: #2F4537;
-  --tas: #EEF0EC;
+  --murekkep: #12322A;
+  --yosun: #2B5C48;
+  --yosun-koyu: #1F4838;
+  --tas: #F3F4EF;
   --beyaz: #FFFFFF;
-  --beton: #9AA19B;
-  --beton-koyu: #4C5650;
-  --cizgi: rgba(28, 35, 33, .12);
+  --beton: #A3B0A8;
+  --beton-koyu: #4A5B53;
+  --cizgi: rgba(18, 50, 42, .13);
   --cizgi-acik: rgba(255, 255, 255, .18);
-  --perde: rgba(28, 35, 33, .6);
+  --perde: rgba(9, 28, 23, .62);
   --safran: #E0A526;
   --kiremit: #B5452E;
+  --pirinc: #86632C;
+  --pirinc-acik: #D8BC8A;
   --yosun-acik: #7FA58C;
   --kiremit-acik: #DB7861;
 
   --aile: "Manrope", system-ui, sans-serif;
-  --aile-baslik: "Libre Caslon Display", Georgia, serif;
-  --yazi-ekran: 14.8vw;
-  --yazi-buyuk: clamp(2.75rem, 1.885rem + 4.57vw, 6rem);
-  --yazi-baslik: clamp(2.25rem, 1.785rem + 1.9vw, 3.5rem);
+  --aile-baslik: "Gilda Display", Georgia, serif;
+  --yazi-ekran: 11.6vw;
+  --yazi-buyuk: clamp(2rem, 1.63rem + 1.6vw, 3.375rem);
+  --yazi-baslik: clamp(1.625rem, 1.42rem + .85vw, 2.375rem);
   --yazi-kucuk-baslik: clamp(1.1875rem, 1.11rem + .34vw, 1.375rem);
   --yazi-govde: 1.0625rem;
   --yazi-kucuk: .875rem;
-  --yazi-rakam: clamp(3.5rem, 2.76rem + 3.05vw, 5.5rem);
+  --yazi-rakam: clamp(2.25rem, 1.9rem + 1.4vw, 3.25rem);
 
   --b-4: 4px;
   --b-8: 8px;
@@ -68,21 +70,23 @@
   --b-96: 96px;
   --b-128: 128px;
 
-  --bolum: clamp(64px, 36px + 7.2vw, 128px);
+  --bolum: clamp(64px, 40px + 3.8vw, 112px);
   --kenar: 20px;
   --genislik: 1240px;
-  --genis: 1600px;
+  --genis: 1360px;
   --satir: 68ch;
   --ust-menu: 72px;
   --dokunma: 48px;
   --dugme: 52px;
 
-  --kose: 6px;
+  --kose: 10px;
+  --kose-buyuk: 20px;
   --kose-tam: 999px;
+  --golge: 0 1px 2px rgba(18, 50, 42, .05), 0 22px 48px -26px rgba(18, 50, 42, .32);
   --ince: 1px;
   --kalin: 2px;
   --gecis: .2s ease;
 }
 
 /* Giriş sloganı telefonda iki, 760 px üstünde tek satırdır */
-@media (min-width: 760px) { :root { --kenar: 56px; --yazi-ekran: min(7.5rem, (100vw - 2 * var(--kenar)) / 10.5); } }
+@media (min-width: 760px) { :root { --kenar: 56px; --yazi-ekran: clamp(3.25rem, 1.4rem + 3.9vw, 5.25rem); } }

@@ -35,8 +35,8 @@ const bolme = (html) => html.replace(/(\d) (m²|dönüm|konut)/g, '$1\u00a0$2');
 const surumle = (html) => html.replace(/(["\s])(varlik\/(?:[\w-]+\.(?:css|m?js)|video\/[\w.-]+))(?=["\s])/g, (_, on, yol) =>
   `${on}${yol}?s=${createHash('md5').update(readFileSync(join(kok, 'kaynak', yol))).digest('hex').slice(0, 8)}`);
 
-// Açık zeminli bölümlere saydam orman dokusu eklenir
-const ormanla = (html) => html.replace(/<section class="(?:bolum(?: (?:konum|tip))?|nedenler|yarim ters)"[^>]*>/g, '$&\n  <span class="orman-doku" aria-hidden="true"></span>');
+// data-orman taşıyan bölümlere orman dokusu eklenir; her sayfada bir ya da iki bölüm
+const ormanla = (html) => html.replace(/(<section [^>]*?) data-orman([^>]*>)/g, '$1$2\n  <span class="orman-doku" aria-hidden="true"></span>');
 
 const kokten = (html) => html.replace(/((?:href|src)=")(?=[\w-]+\.html|varlik\/)/g, `$1${altDizin}`);
 

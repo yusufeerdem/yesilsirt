@@ -1,34 +1,36 @@
 <section class="giris alt-giris koyu">
-  {{hero:giris}}
+  {{hero:yamac}}
   <div class="kap genis">
     <h1>Ormana 300 m, metroya 1,4 km</h1>
     <div class="giris-satiri"><p>Kuzeykent ilçesi, Yeşilsırt mahallesi. Ormana bakan hafif eğimli bir yamaç.</p><a class="dugme acik-dugme" href="#harita">Haritayı görün</a></div>
   </div>
 </section>
 
-<section class="bolum konum" id="harita" data-harita="1">
+<section class="bolum konum" id="harita" data-harita="1" data-orman>
   <div class="kap genis">
-    <div class="bas"><h2>Yürüyerek ve araçla.</h2><div><p>Listeden bir yer seçin, haritada işaretlensin. Uzaklıklar proje girişinden ölçülür.</p></div></div>
-    <div class="konum-izgara genis-harita">
+    <div class="konum-izgara genis-harita uzunca">
       <figure>{{bolum:harita}}<figcaption class="kucuk ikincil">Şematik çizim, ölçekli değildir. Yer adları hayalidir.</figcaption></figure>
-      <div class="yer-gruplari">{{bolum:yerGruplari}}</div>
+      <div class="kutu yer-gruplari"><p class="ust-yazi">Yakın yerler</p><h2>Yürüyerek ve araçla</h2><p>Bir yer seçin, yolu haritada çizilsin. Uzaklıklar proje girişinden ölçülür.</p>{{bolum:yerGruplari}}</div>
     </div>
   </div>
 </section>
 
 <section class="yarim koyu-zemin koyu">
-  {{tam:yamac}}
+  <div class="yarim-ic kutu">
+  {{tam:cephe}}
   <div>
-    <h2>Arkada orman, önde yol.</h2>
-    <p>Orman yamacın üst tarafında başlıyor. Salonlar ve balkonlar bu yöne bakıyor.</p>
+    <p class="ust-yazi">Çevre</p>
+    <h2>Arkada orman, önde yol</h2>
+    <p>Orman yamacın üst tarafında başlıyor. Üst sıradaki blokların arkası doğrudan ağaçlık.</p>
     <p>Cadde, otobüs durağı ve site girişi yamacın alt tarafında. Okul ve çarşıya yürüyerek ulaşılıyor.</p>
+  </div>
   </div>
 </section>
 
 <section class="bolum">
   <div class="kap genis iki-sutun">
-    <h2 class="buyuk">Satış ofisine gelin.</h2>
-    <div>
+    <div><p class="ust-yazi">Satış ofisi</p><h2 class="buyuk">Yerinde görmek için ofisimize gelin</h2></div>
+    <div class="kutu ic-bosluk">
       <dl class="kunye">{{bolum:ofisBilgisi}}</dl>
       <a class="dugme ofis-dugmesi" href="iletisim.html">Talep formunu doldurun</a>
     </div>

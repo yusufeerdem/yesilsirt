@@ -167,12 +167,3 @@
   }, { rootMargin: '150% 0px' });
   yakin.observe(sahne);
 }
-
-/* Daire tipleri: üzerine gelinen ya da klavyeyle seçilen tipin fotoğrafı görünür */
-{
-  const kok = document.querySelector('[data-tipler]');
-  const resimler = [...kok.querySelectorAll('.tip-foto img')];
-  kok.querySelectorAll('.tip-satirlari a').forEach((satir, sira) => ['pointerenter', 'focus'].forEach((olay) => satir.addEventListener(olay, () => {
-    resimler.forEach((x, i) => { if (i === sira) x.loading = 'eager'; x.classList.toggle('etkin', i === sira); });
-  })));
-}
