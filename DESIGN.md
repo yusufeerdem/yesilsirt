@@ -50,7 +50,7 @@ Ana sayfadan çıkanlar ve yeni yerleri:
 
 ### İç sayfalar
 
-Ana sayfayla aynı dili konuşur: koyu ya da fotoğraflı giriş, büyük serif başlık, solda başlık ve sağda kısa metinle açılan bölümler, sırayla gelen mürekkep ve taş zeminler. Taş bölümlerin arkasında saydam bir ladin ormanı vardır: karşı yamaca yukarıdan bakış, üstte sırt çizgisi (`orman-doku`, en çok %24 yosun; `araclar/orman_doku.c` ve `.py` çizer): sayfa kayarken yerinde durur, `derle.mjs` ekler. Beyaz zeminli bölüm yoktur; beyaz yalnızca form alanı, harita ve plan gibi yüzeylerdedir. Yan yana iki bölüm aynı zemini kullanmaz.
+Ana sayfayla aynı dili konuşur: koyu ya da fotoğraflı giriş, büyük serif başlık, solda başlık ve sağda kısa metinle açılan bölümler, sırayla gelen mürekkep ve taş zeminler. Taş bölümlerin arkasında saydam bir ladin ormanı vardır: karşı yamaca yukarıdan bakış, üstte sırt çizgisi (`orman-doku`, en çok %31 canlı yosun #306244; `araclar/orman_doku.c` ve `.py` çizer): sayfa kayarken yerinde durur, `derle.mjs` ekler. Beyaz zeminli bölüm yoktur; beyaz yalnızca form alanı, harita ve plan gibi yüzeylerdedir. Yan yana iki bölüm aynı zemini kullanmaz.
 
 | Sayfa | Giriş | Bölümler (zemin) |
 |---|---|---|
@@ -225,4 +225,4 @@ site/                  yayımlanan sonuç (elle değiştirilmez)
 ## Vaziyet planı
 Proje sayfasındaki plan `kaynak/vaziyet.mjs` ile çizilir ve konum haritasıyla aynı dili kullanır: mürekkep zemin, ağaçlı orman, taş renkli bloklar, safran seçim. Yanındaki liste konum listesiyle aynı bileşendir; seçilen yer planda çizilir, açılışta yürüyüş yolu seçilidir.
 
-Ormanın üstüne gelen yazılar .3px (başlık ve büyük rakamlar .5–.7px) kendi renginde kenarla bir kademe kalın görünür; koyu bölümlerde ve düğmelerde uygulanmaz.
+Ormanın üstüne gelen yazılar .5px (başlık ve büyük rakamlar .8–1px) kendi renginde kenarla bir kademe kalın görünür; koyu bölümlerde ve düğmelerde uygulanmaz.
