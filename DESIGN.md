@@ -138,8 +138,8 @@ Başlık cümle düzenindedir, sonunda nokta yoktur (ana sayfa sloganı dışın
 
 ### Ortak parçalar
 
-- **Üst menü:** solda iki çizgi ve "Menü", ortada logo, sağda "Bilgi alın". Geniş ekranda da böyledir; sayfa bağlantıları menünün içindedir. Telefonda logo solda, "Menü" sağdadır. Girişin üstünde şeffaf ve 104 px; kaydırınca 72 px, mürekkep zemin ve ince açık alt çizgi. Fotoğraflı girişi olan her sayfada böyledir; Şantiye durumu ve İletişim'de baştan mürekkep zemin.
-- **Açılan menü:** her ekranda aynı; tam ekran mürekkep zemin, Oswald ile 26–44 px sayfa adları, "Kapat". Esc kapatır, odak içeride kalır, kapanınca düğmeye döner.
+- **Üst menü:** logo solda. 1000 px ve üstünde sayfa adları sağda açık ve yan yana, en sağda ince kenarlı "Bilgi alın"; bulunulan sayfanın altında safran çizgi. Daha dar ekranda yerlerine "Menü" düğmesi gelir. Girişin üstünde şeffaf ve 104 px; kaydırınca 72 px, mürekkep zemin ve ince açık alt çizgi. Şantiye durumu ve İletişim'de baştan mürekkep zemin.
+- **Açılan menü:** yalnızca telefon ve tablette; tam ekran mürekkep zemin, Oswald ile 26–44 px sayfa adları, "Kapat". Esc kapatır, odak içeride kalır, kapanınca düğmeye döner.
 - **Bilgi alın:** geniş ekranda üst menünün sağında, telefonda altta sabit düğme (girişte ve sayfadaki talep formu ekrandayken görünmez). Sağ kenardaki dikey sekme kalktı. Formu yan panelde açar.
 - **Talep formu:** hatalar alanın altında yazılır, odak ilk hataya gider. Sonuç metni yalnızca "Mesajınız alındı". Gönderilirken düğme "Gönderiliyor" yazar; gönderilemezse neden düğmenin üstünde yazılır ve alanlar dolu kalır.
 - **Alt bilgi:** mürekkep zemin; logo, adres, e-posta, geliştirici firma, sayfa bağlantıları, satış ofisi saatleri, zorunlu not.
@@ -191,7 +191,7 @@ Başlık cümle düzenindedir, sonunda nokta yoktur (ana sayfa sloganı dışın
 16. **Giriş videosunun ilk sahnesi (23 Aralık 2026).** Tek sıra bloklar yerine havadan görünümün akşam hâli geldi; altı blok her görselde parkın çevresinde.
 17. **Kat planları üç boyutlu (23 Aralık 2026).** Yukarıdan bakılan, mobilyalı görseller `araclar/kat_plani.py` ile Blender'da ücretsiz çizilir; ölçü `kaynak/veri.mjs`, eşya düzeni oda fotoğraflarından gelir (`araclar/kat_plani_esya.py`). Ardından `araclar/plan_yerlestir.py` çalışır. Plandaki odaya dokununca fotoğrafı açılır; köşedeki düğme planı büyütür.
 18. **Gerçek konum (23 Aralık 2026).** Hayali Kuzeykent yerine İstanbul, Çekmeköy; Numan Caddesi üstünde boş bir yamaç. Uzaklık ve yol çizgileri OpenStreetMap yol verisinden (`araclar/konum_verisi.py`). Proje hayali kaldığı için haritanın altında satılık konut olmadığı yazar.
-19. **Menü geniş ekranda da kapalı.** İlk ekran sade kalsın diye. Bedeli, iç sayfalara bir tık daha uzak olmaktır; Yaşam alanları, Daire tipleri ve Konum bölümlerindeki bağlantılar bunu karşılar.
+19. **Bilgisayarda menü açık (23 Aralık 2026).** Önce her ekranda kapalıydı; sayfalar ilk bakışta görünsün diye üstte yan yana dizildi, logo sola alındı.
 
 ## 12. Dosya düzeni
 

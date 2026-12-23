@@ -71,8 +71,8 @@ Tek aile: **Oswald** (değişken, siteden yüklenir). Başlık ve gövde 400, vu
 Oswald dar bir yazıdır: gövde 18, küçük yazı 15 px'in altına inmez, eksi harf aralığı verilmez. Gövdede harf aralığı 0,015em'dir. Satır en çok 68 karakter. Büyük harfli etiket yok; tek istisna logodaki YEŞİLSIRT.
 
 ## Menü
-- **Üst menü:** bilgisayarda solda iki ince çizgi ve "Menü", ortada logo, sağda "Bilgi alın". Telefonda logo solda, "Menü" sağda. Sayfa bağlantıları açılan menüdedir. Girişin üstünde şeffaf, kaydırınca çam zemin ve ince alt çizgi.
-- **Açılan menü:** tam ekran çam zemin. Sayfa adları ince (400) ve küçük tutulur: telefonda 26 px, bilgisayarda en çok 44 px. Bulunulan sayfa kısa safran çizgiyle belli olur. "Kapat" ve Esc kapatır, odak menüde kalır.
+- **Üst menü:** logo her ekranda solda. Bilgisayarda (1000 px ve üstü) sayfa adları açık ve yan yana, en sağda ince kenarlı "Bilgi alın"; bulunulan sayfanın altında safran çizgi. Telefon ve tablette sağda "Menü" düğmesi. Girişin üstünde şeffaf, kaydırınca çam zemin ve ince alt çizgi.
+- **Açılan menü (telefon ve tablet):** tam ekran çam zemin. Sayfa adları ince (400) ve küçük: 26 px, tablette en çok 44 px. "Kapat" ve Esc kapatır, odak menüde kalır.
 
 ## Boşluk, ızgara ve şekil
 - Ölçek: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px. Bölüm arası 64 → 112 px.
