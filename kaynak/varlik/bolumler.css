@@ -38,7 +38,7 @@ main { background: var(--tas); }
 .plan g { cursor: pointer; }
 .plan rect { fill: transparent; stroke: transparent; stroke-width: .09; transition: fill var(--gecis), stroke var(--gecis); }
 .plan circle { fill: var(--murekkep); stroke: var(--beyaz); stroke-width: .045; transition: fill var(--gecis); }
-.plan text { font-weight: 500; fill: var(--beyaz); text-anchor: middle; dominant-baseline: central; }
+.plan text { font-weight: 500; fill: var(--beyaz); text-anchor: middle; }
 .plan g:hover rect { fill: rgba(255, 255, 255, .16); }
 .plan .secili rect { fill: color-mix(in srgb, var(--safran) 20%, transparent); stroke: var(--safran); }
 .plan .secili circle { fill: var(--safran); }
@@ -492,8 +492,8 @@ button.kare { cursor: zoom-in; }
 .sahne-foto .kare { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
 .sahne-foto .kare.etkin { opacity: 1; }
 /* Kısa video, ilk karesinin tam üstünde durur; oynamaya başlayınca görünür */
-.kare img, .kare video, [data-kisa-kutu] img, [data-kisa-kutu] video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.kare img, .kare video { object-position: 50% 58%; }
+.sahne-foto .kare :is(img, video), [data-kisa-kutu] img, [data-kisa-kutu] video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sahne-foto .kare :is(img, video) { object-position: 50% 58%; }
 video[data-kisa] { opacity: 0; pointer-events: none; }
 video[data-kisa].basladi { opacity: 1; }
 .alanlar { min-height: calc(4 * 53px + 3rem + var(--b-16)); }

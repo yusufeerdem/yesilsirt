@@ -36,7 +36,7 @@ function plan(tip) {
   const g = +(en + .6).toFixed(2), y0 = +(boy + 1.85).toFixed(2), ad = kisa(tip.ad), r = +(en * .027).toFixed(2);
   const alanlar = [...odalar.map(([, x, y, e, b]) => [x, y, e, b]), [bx, -1.4, be, 1.3]];
   return `<div class="plan" style="--oran:${(g / y0).toFixed(3)}"><img src="varlik/daire/plan-${ad}.webp" alt="${tip.ad} kat planı, yukarıdan ve mobilyalı: ${odalar.map((o) => o[0]).join(', ')}, balkon" width="${Math.round(g * 110)}" height="${Math.round(y0 * 110)}" loading="lazy" decoding="async">
-<svg viewBox="-.3 -1.55 ${g} ${y0}" aria-hidden="true">${alanlar.map(([x, y, e, b], i) => `<g data-oda-no="${i}"><rect x="${x}" y="${y}" width="${e}" height="${b}"/><circle cx="${planRozetleri[tip.ad][i][0]}" cy="${planRozetleri[tip.ad][i][1]}" r="${r}"/><text x="${planRozetleri[tip.ad][i][0]}" y="${planRozetleri[tip.ad][i][1]}" font-size="${(r * 1.15).toFixed(2)}">${i < odalar.length ? i + 1 : 'B'}</text></g>`).join('')}</svg>
+<svg viewBox="-.3 -1.55 ${g} ${y0}" aria-hidden="true">${alanlar.map(([x, y, e, b], i) => `<g data-oda-no="${i}"><rect x="${x}" y="${y}" width="${e}" height="${b}"/><circle cx="${planRozetleri[tip.ad][i][0]}" cy="${planRozetleri[tip.ad][i][1]}" r="${r}"/><text x="${planRozetleri[tip.ad][i][0]}" y="${planRozetleri[tip.ad][i][1]}" dy=".36em" font-size="${(r * 1.15).toFixed(2)}">${i < odalar.length ? i + 1 : 'B'}</text></g>`).join('')}</svg>
 <button class="plan-buyut" type="button" data-plan="varlik/daire/plan-${ad}-buyuk.webp" data-ad="${tip.ad} kat planı" aria-label="${tip.ad} kat planını büyütün">${simge('alan')}</button></div>`;
 }
 
