@@ -384,6 +384,7 @@ button.kare { cursor: zoom-in; }
 .film-dugmeler span { display: flex; align-items: center; gap: var(--b-8); }
 .film-dugmeler .dugme { padding-inline: var(--b-16); }
 /* Telefonda da yatay; ekranı kenardan kenara kaplar ki rozetler okunsun */
+@media (max-width: 759px) { .film-kapak ~ .dugme, [data-film-ses] { min-height: 44px; } }
 @media (max-width: 759px) { .film-kapak { margin-inline: calc(50% - 50vw); border-inline: 0; border-radius: 0; }
   /* Düğme görüntüyü az kaplar, dokunma alanı 44 px kalır */
   .film-dugmeler .dugme { position: relative; min-height: 36px; height: 36px; padding-inline: var(--b-12); font-size: var(--yazi-kucuk); }

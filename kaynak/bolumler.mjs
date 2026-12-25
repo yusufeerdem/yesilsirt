@@ -25,7 +25,7 @@ export const disFoto = (ad, boyutlar = '(min-width: 1100px) 700px, 100vw', ek = 
   return `<img src="varlik/dis/${ad}.webp" srcset="varlik/dis/${ad}-640.webp 640w, varlik/dis/${ad}.webp ${en}w" sizes="${boyutlar}" width="${en}" height="${boy}" alt="${alt}" loading="lazy"${ek}>`;
 };
 // Sessiz kısa video ve altındaki ilk karesi. Video ekrana yaklaşınca iner, açılamazsa kare kalır (ana-sayfa.js)
-const kisaVideo = (ad, alt, dongu) => `<img src="varlik/video/${ad}-ilk.webp" srcset="varlik/video/${ad}-ilk-720.webp 720w, varlik/video/${ad}-ilk.webp 1280w" sizes="(min-width: 1000px) 800px, 100vw" width="1280" height="720" alt="${alt}" loading="lazy"><video data-kisa="varlik/video/${ad}.mp4" muted playsinline${dongu ? ' loop' : ''} preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>`;
+const kisaVideo = (ad, alt, dongu) => `<img src="varlik/video/${ad}-ilk.webp" srcset="varlik/video/${ad}-ilk-720.webp 720w, varlik/video/${ad}-ilk.webp 1280w" sizes="(min-width: 1000px) 800px, 100vw" width="1280" height="720" alt="${alt}" loading="lazy"><video data-kisa="varlik/video/${ad}.mp4" data-dar="varlik/video/${ad}-dar.mp4" muted playsinline${dongu ? ' loop' : ''} preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>`;
 // Tam ekran fotoğraf: 1920 ve 2560 px büyütülmüş sürümleri de vardır. Telefonda yükseklik ekranı aştığı için genişliği 165vw sayılır
 const tamEkranFoto = (html) => html.replace(/ srcset="([^"]+)"/, (_, l) => { const kok = l.match(/([^ ]+)-640\.webp/)[1]; return ` srcset="${l}, ${kok}-1920.webp 1920w, ${kok}-2560.webp 2560w"`; }).replace(/sizes="[^"]+"/, 'sizes="(max-width: 759px) 165vw, 100vw"');
 const iki = (x) => String(x).padStart(2, '0');
