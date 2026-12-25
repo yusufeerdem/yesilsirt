@@ -147,7 +147,7 @@
     if (!hareketli || video.src) return;
     video.defaultMuted = video.muted = true;
     video.preload = 'auto';
-    video.src = video.dataset.kisa;
+    video.src = matchMedia('(max-width: 480px)').matches ? video.dataset.dar : video.dataset.kisa;   // telefonda görünen kısma kırpılmış küçük dosya
     video.addEventListener('playing', () => video.classList.add('basladi'), { once: true });
   };
   // Düşük güç modunda iPhone videoyu engeller: aynı dosya Safari'de hareketli görsel olarak oynar
